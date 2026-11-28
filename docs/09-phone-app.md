@@ -25,5 +25,7 @@ pnpm ios               # or: pnpm android — a development build on your phone
   limp, auto get-up.
 - **Tilt mode** — the phone's motion sensor drives `lean`: tilt the phone, the robot balances on
   the edge of its base at the same angle (±30°). Stop tilting for a second and it returns upright.
+  *Not in the shipped catalogue yet: no `lean` policy has cleared its bar (see
+  [13](13-next-steps.md)); the app shows tilt mode as soon as the firmware's `hello` lists it.*
 - **Stats** — falls, get-ups, failures, last and best get-up time.
 - **Settings** — Wi-Fi, IMU level, servo trims, firmware info.

@@ -38,7 +38,14 @@ and 14° for both joints together per 20 ms tick.
    fall while every step earned a positive reward, so a fall cost the whole rest of the episode
    and "stay flat" was the only safe policy — it never leaned, at any target. The physics allowed
    it (a probe found propped poses at every angle from −85° to +105°). v3 never terminates and its
-   tracking term is ≤ 0.
+   tracking term is ≤ 0 — and **still stayed flat** (8 %). Getting from flat onto the "kickstand"
+   (arm pressed on the table, base on its edge) is a precise manoeuvre that random exploration
+   around a flat robot does not stumble into. `lean` therefore ships **unexported**: the firmware
+   answers `unavailable` and the app hides tilt mode. See [13 · Next steps](13-next-steps.md).
+5. **Split what one reward cannot teach.** `lie_down` v1–v3 had to learn "tip over *and* then lie
+   still" from one reward and never stopped twitching. v4 lets the policy own only the tip (the
+   episode ends on arrival, potential-based shaping, a small time cost) and the firmware's
+   supervisor holds the servos once it is down.
 
 ## Domain randomisation (`randomization.py`)
 Masses ±15 %, COM ±3 mm, friction 0.5–1.1, servo stall torque ±25 %, gain ±35 %, deadband ±60 %,

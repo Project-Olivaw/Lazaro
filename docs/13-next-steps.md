@@ -15,6 +15,19 @@ pack voltage.
   integer limiter exactly (the fixtures tell you when you got it right), and train with RSL-RL.
   Keep evaluating in this repo's MuJoCo + SITL: the robot runs *this* contract.
 
+## Open problem: `lean` (tilt mode)
+The physics allows holding any tilt from −85° to +105° with the arm as a kickstand
+(`sim/` probe in [07](07-train.md)), but three reward designs left PPO standing flat. Ideas, in
+the order I would try them:
+1. **Curriculum on the start state**: start every episode already on the kickstand at the target
+   (a pose search like the probe gives valid start configurations), then widen towards flat.
+2. **Two phases**, like `lie_down` v4: a "get onto the kickstand" policy that ends on arrival, and a
+   "hold and track" policy that only ever starts propped.
+3. **More samples**: thousands of parallel envs on the GPU (MJX / Isaac Lab) and longer runs.
+4. Reduce the range to ±20° first.
+The firmware, protocol and app already support `lean` end to end: export a policy that clears its
+bar and tilt mode appears in the app.
+
 ## Learning, properly
 - Write PPO from scratch (CleanRL style) and compare with SB3 on `getup` — same seeds, several runs.
 - Asymmetric actor-critic: give the value network privileged state (joint angles, true tilt) and

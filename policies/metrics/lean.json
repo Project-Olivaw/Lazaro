@@ -2,9 +2,9 @@
   "brownouts": 0,
   "episodes": 200,
   "policy": "float",
-  "return_median": 322.3538458120247,
-  "return_p90": 438.8697436660567,
-  "rms_error_deg_median": 14.506373361105993,
+  "return_median": -116.82226661118929,
+  "return_p90": 18.264462156671037,
+  "rms_error_deg_median": 14.625031735096673,
   "rms_error_deg_p90": 25.433671907819416,
   "skill": "lean",
   "success_rate": 0.08
