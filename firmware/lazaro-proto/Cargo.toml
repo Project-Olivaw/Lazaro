@@ -1,0 +1,20 @@
+[package]
+name = "lazaro-proto"
+description = "Wire protocol v1: newline-delimited JSON shared by WebSocket, USB CDC and SITL (no_std, no alloc)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+heapless.workspace = true
+serde.workspace = true
+serde-json-core.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

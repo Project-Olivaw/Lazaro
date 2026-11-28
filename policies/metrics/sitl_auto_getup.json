@@ -1,0 +1,10 @@
+{
+  "test": "sitl_auto_getup",
+  "episodes": 60,
+  "knocked_over": 44,
+  "success_rate": 0.9545454545454546,
+  "getup_ms_median": 720.0,
+  "getup_ms_p90": 1178.0,
+  "first_try_rate": 0.9545454545454546,
+  "faults": 0
+}

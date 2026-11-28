@@ -1,0 +1,16 @@
+# PPO hyper-parameters for one skill. Read by `uv run lazaro train getup`.
+skill = "wave"
+total_timesteps = 4_000_000
+n_envs = 8
+n_steps = 512
+batch_size = 2048
+n_epochs = 8
+learning_rate = 3e-4
+gamma = 0.99
+gae_lambda = 0.95
+clip_range = 0.2
+ent_coef = 0.0
+log_std_init = -0.7
+net_arch = [64, 64]
+randomize = 1.0
+seed = 1

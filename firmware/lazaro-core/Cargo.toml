@@ -1,0 +1,22 @@
+[package]
+name = "lazaro-core"
+description = "The robot's brain, hardware-free: supervisor (modes, fall detection, auto get-up, safety), skills, calibration, settings, stats, protocol handling"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+lazaro-params.workspace = true
+lazaro-policy.workspace = true
+lazaro-proto.workspace = true
+lazaro-imu.workspace = true
+heapless.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

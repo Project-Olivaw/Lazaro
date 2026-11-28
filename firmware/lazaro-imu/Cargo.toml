@@ -1,0 +1,21 @@
+[package]
+name = "lazaro-imu"
+description = "MPU-6500 / MPU-9250 / MPU-6050 driver over embedded-hal-async I2C, gyro/level calibration and integer tilt helpers"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+embedded-hal-async.workspace = true
+libm.workspace = true
+lazaro-params.workspace = true
+
+[dev-dependencies]
+embedded-hal-mock = { version = "0.11", default-features = false, features = ["eh1", "embedded-hal-async"] }
+embassy-futures = "0.1"
+
+[lints]
+workspace = true

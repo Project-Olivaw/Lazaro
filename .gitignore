@@ -1,0 +1,30 @@
+# Python / simulator
+sim/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+sim/runs/
+sim/runs-*.log
+*.npz
+
+# Rust
+firmware/target/
+firmware/target-xtensa/
+
+# App (native folders are build output)
+app/node_modules/
+app/ios/
+app/android/
+app/.expo/
+app/dist/
+
+# OS / editors
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Secrets
+secrets.toml
+.env

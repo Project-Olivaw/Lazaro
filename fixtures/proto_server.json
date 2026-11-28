@@ -1,0 +1,165 @@
+[
+ {
+  "json": "{\"t\":\"hello\",\"v\":1,\"name\":\"Lazaro\",\"fw\":\"0.1.0\",\"board\":\"Lolin S2 Mini\",\"imu\":\"MPU6500\",\"skills\":[{\"id\":0,\"name\":\"getup\",\"title\":\"Get up\",\"catalog\":true},{\"id\":3,\"name\":\"wave\",\"title\":\"Wave\",\"catalog\":false}]}",
+  "fields": {
+   "t": "hello",
+   "v": 1,
+   "name": "Lazaro",
+   "fw": "0.1.0",
+   "board": "Lolin S2 Mini",
+   "imu": "MPU6500",
+   "skills": [
+    {
+     "id": 0,
+     "name": "getup",
+     "title": "Get up",
+     "catalog": true
+    },
+    {
+     "id": 3,
+     "name": "wave",
+     "title": "Wave",
+     "catalog": false
+    }
+   ]
+  }
+ },
+ {
+  "json": "{\"t\":\"state\",\"ms\":123456,\"mode\":\"getting_up\",\"skill\":\"getup\",\"auto\":true,\"pitch_cdeg\":-8734,\"acc\":[-4012,12,690],\"gyr\":[3,-1520,0],\"tgt\":[4500,-9000],\"falls\":3,\"getups\":2,\"fails\":1,\"last_ms\":1840,\"best_ms\":1520,\"fault\":\"none\",\"infer_us\":412,\"rssi\":-57,\"reset\":\"poweron\"}",
+  "fields": {
+   "t": "state",
+   "ms": 123456,
+   "mode": "getting_up",
+   "skill": "getup",
+   "auto": true,
+   "pitch_cdeg": -8734,
+   "acc": [
+    -4012,
+    12,
+    690
+   ],
+   "gyr": [
+    3,
+    -1520,
+    0
+   ],
+   "tgt": [
+    4500,
+    -9000
+   ],
+   "falls": 3,
+   "getups": 2,
+   "fails": 1,
+   "last_ms": 1840,
+   "best_ms": 1520,
+   "fault": "none",
+   "infer_us": 412,
+   "rssi": -57,
+   "reset": "poweron"
+  }
+ },
+ {
+  "json": "{\"t\":\"state\",\"ms\":123456,\"mode\":\"idle\",\"skill\":\"\",\"auto\":false,\"pitch_cdeg\":0,\"acc\":[-4012,12,690],\"gyr\":[3,-1520,0],\"tgt\":[4500,-9000],\"falls\":3,\"getups\":2,\"fails\":1,\"last_ms\":1840,\"best_ms\":1520,\"fault\":\"brownout\",\"infer_us\":412,\"rssi\":0,\"reset\":\"brownout\"}",
+  "fields": {
+   "t": "state",
+   "ms": 123456,
+   "mode": "idle",
+   "skill": "",
+   "auto": false,
+   "pitch_cdeg": 0,
+   "acc": [
+    -4012,
+    12,
+    690
+   ],
+   "gyr": [
+    3,
+    -1520,
+    0
+   ],
+   "tgt": [
+    4500,
+    -9000
+   ],
+   "falls": 3,
+   "getups": 2,
+   "fails": 1,
+   "last_ms": 1840,
+   "best_ms": 1520,
+   "fault": "brownout",
+   "infer_us": 412,
+   "rssi": 0,
+   "reset": "brownout"
+  }
+ },
+ {
+  "json": "{\"t\":\"ack\",\"seq\":7,\"ok\":true,\"err\":\"\"}",
+  "fields": {
+   "t": "ack",
+   "seq": 7,
+   "ok": true,
+   "err": ""
+  }
+ },
+ {
+  "json": "{\"t\":\"ack\",\"seq\":8,\"ok\":false,\"err\":\"bad_skill\"}",
+  "fields": {
+   "t": "ack",
+   "seq": 8,
+   "ok": false,
+   "err": "bad_skill"
+  }
+ },
+ {
+  "json": "{\"t\":\"event\",\"ms\":99,\"kind\":\"fell\",\"a\":0}",
+  "fields": {
+   "t": "event",
+   "ms": 99,
+   "kind": "fell",
+   "a": 0
+  }
+ },
+ {
+  "json": "{\"t\":\"event\",\"ms\":1500,\"kind\":\"stood_up\",\"a\":1480}",
+  "fields": {
+   "t": "event",
+   "ms": 1500,
+   "kind": "stood_up",
+   "a": 1480
+  }
+ },
+ {
+  "json": "{\"t\":\"sample\",\"ms\":40,\"f\":[4096,0,0,0,0,0,0,0,0,0,0,0,0],\"tgt\":[0,0],\"mode\":\"hil\"}",
+  "fields": {
+   "t": "sample",
+   "ms": 40,
+   "f": [
+    4096,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "tgt": [
+    0,
+    0
+   ],
+   "mode": "hil"
+  }
+ },
+ {
+  "json": "{\"t\":\"pong\",\"ms\":77}",
+  "fields": {
+   "t": "pong",
+   "ms": 77
+  }
+ }
+]

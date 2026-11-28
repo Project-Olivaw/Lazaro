@@ -1,0 +1,18 @@
+[package]
+name = "lazaro-policy"
+description = "Fixed-point policy engine: observation frames, Q12 MLP with a tanh LUT, the joint-target limiter, skill command inputs, the exported catalogue"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+lazaro-params.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,27 @@
+[
+ {
+  "id": 0,
+  "name": "getup",
+  "title": "Get up"
+ },
+ {
+  "id": 1,
+  "name": "getup_gentle",
+  "title": "Gentle get up"
+ },
+ {
+  "id": 2,
+  "name": "lie_down",
+  "title": "Lie down"
+ },
+ {
+  "id": 3,
+  "name": "wave",
+  "title": "Wave"
+ },
+ {
+  "id": 4,
+  "name": "lean",
+  "title": "Lean (tilt mode)"
+ }
+]

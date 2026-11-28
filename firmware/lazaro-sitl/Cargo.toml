@@ -1,0 +1,18 @@
+[package]
+name = "lazaro-sitl"
+description = "Software-in-the-loop: the firmware's lazaro-core behind stdin/stdout, so MuJoCo (sim/lazaro_sim/sitl.py) can stand in for the hardware"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+lazaro-core.workspace = true
+lazaro-proto.workspace = true
+lazaro-policy.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

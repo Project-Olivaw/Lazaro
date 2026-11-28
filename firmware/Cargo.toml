@@ -1,0 +1,59 @@
+# Lázaro firmware: Lolin S2 Mini (ESP32-S2, no FPU) + 2× MG90S + MPU-6500-family IMU.
+#
+# Two kinds of members (the sesame-fw / olivaw-fw pattern):
+# - host-testable `no_std` libraries + the std `lazaro-sitl` — tested with stable Rust from here;
+# - the board crate and the `lazaro-fw` binary — built only for `xtensa-esp32s2-none-elf` from
+#   inside their own directories (each has a `rust-toolchain.toml` + `.cargo/config.toml`).
+#
+# Host gate:  cargo test && cargo clippy --all-targets -- -D warnings
+# Firmware:   cd lazaro-fw && cargo run --release        (flash + monitor; see docs/04-flash-firmware.md)
+[workspace]
+resolver = "2"
+members = [
+    "lazaro-params",
+    "lazaro-policy",
+    "lazaro-proto",
+    "lazaro-imu",
+    "lazaro-net",
+    "lazaro-core",
+    "lazaro-sitl",
+]
+exclude = ["lazaro-board", "lazaro-fw"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+repository = "https://github.com/Project-Olivaw/lazaro"
+
+[workspace.dependencies]
+lazaro-params = { path = "lazaro-params" }
+lazaro-policy = { path = "lazaro-policy" }
+lazaro-proto = { path = "lazaro-proto" }
+lazaro-imu = { path = "lazaro-imu" }
+lazaro-net = { path = "lazaro-net" }
+lazaro-core = { path = "lazaro-core" }
+heapless = { version = "0.9", features = ["serde"] }
+serde = { version = "1", default-features = false, features = ["derive"] }
+serde-json-core = "0.6"
+embedded-hal-async = "1.0"
+libm = "0.2"
+serde_json = "1"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+module_name_repetitions = "allow"
+cast_possible_truncation = "allow"
+cast_possible_wrap = "allow"
+cast_sign_loss = "allow"
+cast_lossless = "allow"
+
+[profile.dev]
+opt-level = 1

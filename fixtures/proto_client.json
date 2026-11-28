@@ -1,0 +1,188 @@
+[
+ {
+  "json": "{\"t\":\"cmd\",\"seq\":1,\"op\":\"skill\",\"skill\":\"getup\"}",
+  "fields": {
+   "t": "cmd",
+   "seq": 1,
+   "op": "skill",
+   "skill": "getup"
+  }
+ },
+ {
+  "json": "{\"t\":\"cmd\",\"seq\":2,\"op\":\"skill\",\"skill\":\"wave\",\"a\":1200,\"b\":800}",
+  "fields": {
+   "t": "cmd",
+   "seq": 2,
+   "op": "skill",
+   "skill": "wave",
+   "a": 1200,
+   "b": 800
+  }
+ },
+ {
+  "json": "{\"t\":\"cmd\",\"seq\":3,\"op\":\"skill\",\"skill\":\"lean\",\"a\":-450}",
+  "fields": {
+   "t": "cmd",
+   "seq": 3,
+   "op": "skill",
+   "skill": "lean",
+   "a": -450
+  }
+ },
+ {
+  "json": "{\"t\":\"cmd\",\"seq\":4,\"op\":\"skill\",\"skill\":\"lie_down\",\"a\":-1}",
+  "fields": {
+   "t": "cmd",
+   "seq": 4,
+   "op": "skill",
+   "skill": "lie_down",
+   "a": -1
+  }
+ },
+ {
+  "json": "{\"t\":\"cmd\",\"seq\":5,\"op\":\"stop\"}",
+  "fields": {
+   "t": "cmd",
+   "seq": 5,
+   "op": "stop"
+  }
+ },
+ {
+  "json": "{\"t\":\"cmd\",\"seq\":6,\"op\":\"limp\"}",
+  "fields": {
+   "t": "cmd",
+   "seq": 6,
+   "op": "limp"
+  }
+ },
+ {
+  "json": "{\"t\":\"cmd\",\"seq\":7,\"op\":\"wake\"}",
+  "fields": {
+   "t": "cmd",
+   "seq": 7,
+   "op": "wake"
+  }
+ },
+ {
+  "json": "{\"t\":\"cmd\",\"seq\":8,\"op\":\"auto\",\"on\":true}",
+  "fields": {
+   "t": "cmd",
+   "seq": 8,
+   "op": "auto",
+   "on": true
+  }
+ },
+ {
+  "json": "{\"t\":\"cmd\",\"seq\":0,\"op\":\"input\",\"a\":700}",
+  "fields": {
+   "t": "cmd",
+   "seq": 0,
+   "op": "input",
+   "a": 700
+  }
+ },
+ {
+  "json": "{\"t\":\"cmd\",\"seq\":9,\"op\":\"pose\",\"a\":-4500,\"b\":3000}",
+  "fields": {
+   "t": "cmd",
+   "seq": 9,
+   "op": "pose",
+   "a": -4500,
+   "b": 3000
+  }
+ },
+ {
+  "json": "{\"t\":\"cmd\",\"seq\":10,\"op\":\"calib\",\"what\":\"level\"}",
+  "fields": {
+   "t": "cmd",
+   "seq": 10,
+   "op": "calib",
+   "what": "level"
+  }
+ },
+ {
+  "json": "{\"t\":\"cmd\",\"seq\":11,\"op\":\"calib\",\"what\":\"trim\",\"j\":1,\"a\":-35}",
+  "fields": {
+   "t": "cmd",
+   "seq": 11,
+   "op": "calib",
+   "what": "trim",
+   "j": 1,
+   "a": -35
+  }
+ },
+ {
+  "json": "{\"t\":\"cmd\",\"seq\":12,\"op\":\"wifi\",\"ssid\":\"Casa 5G\",\"pass\":\"s3cr3t!\"}",
+  "fields": {
+   "t": "cmd",
+   "seq": 12,
+   "op": "wifi",
+   "ssid": "Casa 5G",
+   "pass": "s3cr3t!"
+  }
+ },
+ {
+  "json": "{\"t\":\"cmd\",\"seq\":13,\"op\":\"stats_reset\"}",
+  "fields": {
+   "t": "cmd",
+   "seq": 13,
+   "op": "stats_reset"
+  }
+ },
+ {
+  "json": "{\"t\":\"cmd\",\"seq\":14,\"op\":\"stream\",\"on\":false}",
+  "fields": {
+   "t": "cmd",
+   "seq": 14,
+   "op": "stream",
+   "on": false
+  }
+ },
+ {
+  "json": "{\"t\":\"cmd\",\"seq\":15,\"op\":\"hil\",\"on\":true}",
+  "fields": {
+   "t": "cmd",
+   "seq": 15,
+   "op": "hil",
+   "on": true
+  }
+ },
+ {
+  "json": "{\"t\":\"cmd\",\"seq\":16,\"op\":\"skill\",\"skill\":\"moonwalk\"}",
+  "fields": {
+   "t": "cmd",
+   "seq": 16,
+   "op": "skill",
+   "skill": "moonwalk"
+  }
+ },
+ {
+  "json": "{\"t\":\"cmd\",\"seq\":17,\"op\":\"dance\"}",
+  "fields": {
+   "t": "cmd",
+   "seq": 17,
+   "op": "dance"
+  }
+ },
+ {
+  "json": "{\"t\":\"ping\"}",
+  "fields": {
+   "t": "ping"
+  }
+ },
+ {
+  "json": "{\"t\":\"act\",\"a\":[1234,-4096],\"c\":[0,0,2048]}",
+  "fields": {
+   "t": "act",
+   "a": [
+    1234,
+    -4096
+   ],
+   "c": [
+    0,
+    0,
+    2048
+   ]
+  }
+ }
+]

@@ -1,0 +1,33 @@
+[package]
+name = "lazaro-board"
+description = "Board support for Lázaro on the Lolin S2 Mini (ESP32-S2): pin map, 2-channel LEDC servo driver, I2C for the IMU, USB OTG, flash storage, status LED, resets"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+publish = false
+
+# esp-* crates move together: pinned exactly, bumped as a set (same set as sesame-fw).
+[dependencies]
+esp-hal = { version = "=1.2.2", features = ["esp32s2", "unstable", "log-04"] }
+esp-storage = { version = "=0.10.0", features = ["esp32s2", "embedded-storage"] }
+esp-bootloader-esp-idf = { version = "=0.6.0", features = ["esp32s2"] }
+embassy-sync = "=0.8.0"
+embassy-embedded-hal = { version = "=0.6.0", default-features = false }
+embedded-hal = "1.0"
+embedded-hal-async = "1.0"
+embedded-storage = "0.3.1"
+sequential-storage = "=8.0.2"
+static_cell = "2.1.1"
+log = "0.4"
+lazaro-params = { path = "../lazaro-params" }
+
+[lints.rust]
+# `deny` (not `forbid`) so the one register poke in `system.rs` can opt in locally.
+unsafe_code = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
