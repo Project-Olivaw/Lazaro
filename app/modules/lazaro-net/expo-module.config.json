@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["LazaroNetModule"]
+  },
+  "android": {
+    "modules": ["co.grisu.lazaronet.LazaroNetModule"]
+  }
+}

@@ -1,0 +1,25 @@
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+.metro-health-check*
+*.tsbuildinfo
+.kotlin/
+
+# Build output: never edit, never commit (expo prebuild regenerates them).
+/ios
+/android
+modules/*/android/build/
+modules/*/android/.gradle/
+
+*.orig.*
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+.env*.local
+.DS_Store

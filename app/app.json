@@ -1,0 +1,86 @@
+{
+  "expo": {
+    "name": "Lázaro",
+    "slug": "lazaro",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "lazaro",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#0A0D10",
+    "primaryColor": "#A3B4FF",
+    "ios": {
+      "bundleIdentifier": "co.grisu.lazaro",
+      "buildNumber": "1",
+      "supportsTablet": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleDisplayName": "Lázaro",
+        "LSApplicationCategoryType": "public.app-category.utilities",
+        "NSLocalNetworkUsageDescription": "Lázaro talks to your robot over Wi-Fi: it finds it on your network, sends it skills and reads its live state.",
+        "NSBonjourServices": ["_lazaro._tcp"],
+        "NSAppTransportSecurity": { "NSAllowsLocalNetworking": true }
+      }
+    },
+    "android": {
+      "package": "co.grisu.lazaro",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#0A0D10",
+        "foregroundImage": "./assets/images/adaptive-icon.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.CHANGE_WIFI_STATE",
+        "android.permission.CHANGE_WIFI_MULTICAST_STATE"
+      ],
+      "blockedPermissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.CAMERA",
+        "com.google.android.gms.permission.AD_ID"
+      ]
+    },
+    "web": {
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-dev-client",
+      [
+        "expo-build-properties",
+        {
+          "ios": { "usePrecompiledModules": false },
+          "android": { "usesCleartextTraffic": true, "enableMinifyInReleaseBuilds": false }
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0A0D10",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 120
+        }
+      ],
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "Tilt mode reads your phone's roll to steer Lázaro's lean."
+        }
+      ],
+      "./plugins/withNetworkPermissions",
+      "./plugins/withHotspotEntitlement"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}

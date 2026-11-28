@@ -1,0 +1,2 @@
+<!-- Permissions are declared by the app (app.json + plugins), not by this module. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" />
