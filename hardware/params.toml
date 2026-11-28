@@ -24,16 +24,19 @@ version = 1
 length_x_mm = 50.0
 width_y_mm = 70.0
 thickness_mm = 4.0
-# Plate + S2 Mini + IMU + wiring + bulk capacitor + servo-1 riser (NOT servo 1 itself).
+# Printed base (CAD v1 estimate 14.3 g, incl. the J1 wall) + S2 Mini + IMU + wiring + capacitors
+# (≈ 15.7 g) — NOT servo 1. Weigh the assembled base without servo 1 and put the number here.
 mass_g = 30.0
-# Centre of mass of that lump, in the base frame.
-com_mm = [0.0, -6.0, 8.0]
+# Centre of mass of that lump, in the base frame (CAD print COM (0.2, 1.3, 3.6) mixed with the
+# electronics at about (0, −6, 8)).
+com_mm = [0.1, -2.5, 5.9]
 
 [servo1_mount]
 # Servo 1 sits on a riser at the middle of the plate, shaft along +y.
 # Its body is modelled as a box rigidly attached to the base.
-body_size_mm = [12.2, 22.5, 22.8]   # x (width), y (depth incl. horn boss), z (length)
-body_center_mm = [0.0, 0.0, 17.4]   # riser top at z = 6 mm
+# As built (CAD v1): the servo hangs from a vertical wall, shaft at z = 30 with a 5.9 mm offset.
+body_size_mm = [12.2, 26.5, 22.8]   # x (width), y (body 22.5 + output boss 4), z (length)
+body_center_mm = [0.0, -0.25, 24.5] # body spans z 13.1 … 35.9
 mass_g = 13.4                       # MG90S datasheet
 
 [j1]
@@ -44,10 +47,11 @@ range_deg = [-90.0, 90.0]
 [link1]
 # Bracket on servo-1's horn that carries servo 2. J1 → J2 along the link's +z.
 length_mm = 40.0
-size_mm = [14.0, 12.0, 52.0]      # x, y, z of the collision box (covers servo 2's body)
-box_center_mm = [0.0, 7.0, 22.0]  # relative to J1, link frame
-mass_g = 21.0                     # servo 2 (13.4) + bracket + horn + screws
-com_mm = [0.0, 8.0, 26.0]         # relative to J1, link frame
+# As built (CAD v1): J2's body sits mostly behind the 5.6 mm bracket (y 0.5 … 27 in the base frame).
+size_mm = [14.0, 26.5, 60.0]      # x, y, z of the collision box (covers servo 2's body)
+box_center_mm = [0.0, 0.75, 22.0] # relative to J1, link frame
+mass_g = 17.8                     # bracket ~3.6 (CAD est.) + servo 2 13.4 + horn + screws — weigh it
+com_mm = [0.0, 0.7, 30.9]         # relative to J1, link frame (CAD)
 
 [j2]
 # Servo-2 shaft, relative to J1 in link-1's frame.
@@ -61,7 +65,7 @@ width_mm = 10.0      # along x when the arm points up
 thickness_mm = 6.0   # along y
 y_mm = 6.0           # beam centre-plane offset from J2 along +y
 root_overhang_mm = 8.0   # how far the bar extends behind the J2 axis (the horn end)
-mass_g = 7.0
+mass_g = 6.0         # arm ~5.6 (CAD est.) + horn — weigh it
 
 [contact]
 friction = 0.8          # nominal PLA on a desk mat (randomised 0.5–1.1)

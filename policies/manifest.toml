@@ -18,6 +18,15 @@ success_bar = 0.9
 success_float = 0.985
 success_quantized = 0.975
 
+[skills.lie_down]
+id = 2
+title = "Lie down"
+file = "lie_down.json"
+catalog = false
+success_bar = 0.85
+success_float = 0.415
+success_quantized = 0.42
+
 [skills.wave]
 id = 3
 title = "Wave"

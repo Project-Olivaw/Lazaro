@@ -1,0 +1,5 @@
+{
+  "test": "sitl_lie_down",
+  "episodes": 20,
+  "success_rate": 0.8
+}
