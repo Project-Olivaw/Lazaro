@@ -34,7 +34,7 @@ simulation.
 |---|---|
 | Dimensions, masses, servo/IMU/power numbers, pins | `hardware/params.toml` |
 | What the robot observes and how actions are limited | `sim/src/lazaro_sim/obs.py`, `limits.py` (mirrored in `firmware/lazaro-policy`) |
-| What each skill is rewarded for | `sim/src/lazaro_sim/envs/skills.py` |
+| What each skill is rewarded for | `sim/src/lazaro_sim/envs/skills.py` · [training guide](training/README.md) |
 | What the robot decides (modes, fall detection, auto get-up, safety) | `firmware/lazaro-core/src/supervisor.rs` |
 | The wire protocol | [`protocol.md`](protocol.md) |
 | Which skills ship and how well they did | `policies/manifest.toml`, `policies/metrics/` |

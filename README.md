@@ -45,7 +45,7 @@ share is either generated from one file or pinned by **golden fixtures** both si
 | [04 · Flash the firmware](docs/04-flash-firmware.md) | the S2 Mini boot dance |
 | [05 · Calibrate](docs/05-calibrate.md) | IMU level, servo trims |
 | [06 · Simulate](docs/06-simulate.md) | the robot in MuJoCo, firmware-in-the-loop |
-| [07 · Train](docs/07-train.md) | PPO, rewards, domain randomisation |
+| [07 · Train](docs/07-train.md) | PPO, rewards, domain randomisation — **full [training guide](docs/training/README.md)**: train, watch (TensorBoard, live viewer, grids), evaluate, tune (Optuna), debug rewards |
 | [08 · Deploy a policy](docs/08-deploy-policy.md) | quantise → firmware, and hardware-in-the-loop first |
 | [09 · Phone app](docs/09-phone-app.md) | build it, connect, tilt mode |
 | [10 · Print and assemble](docs/10-print-and-assemble.md) | CAD prompt for Fusion, printing, assembly |
@@ -53,6 +53,12 @@ share is either generated from one file or pinned by **golden fixtures** both si
 | [12 · Troubleshooting](docs/12-troubleshooting.md) | brown-outs, IMU not found, it won't get up |
 | [13 · Next steps](docs/13-next-steps.md) | battery, Isaac Lab / MJX on a GPU, new skills |
 | [Protocol](docs/protocol.md) · [Shot list](docs/shot-list.md) | the wire protocol · photos/video to take |
+
+## Watch it learn
+Rows are checkpoints of one training run (0.5 M steps → final), columns the same five randomised
+robots — `uv run lazaro grid getup --progress`. More in the [training guide](docs/training/README.md).
+
+![learning to get up](docs/images/progress-getup.gif)
 
 ## Quick start (no hardware)
 ```bash

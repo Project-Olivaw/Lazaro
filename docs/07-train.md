@@ -1,5 +1,9 @@
 # 07 · Train
 
+> **The full, step-by-step [training guide](training/README.md)** covers training, watching
+> (TensorBoard, live viewer, grids), evaluating, tuning with Optuna and debugging rewards. This
+> page is the summary.
+
 ```bash
 cd sim
 uv run lazaro train getup                 # PPO, settings in configs/getup.toml
