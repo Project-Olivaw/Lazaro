@@ -84,10 +84,11 @@ def test_optuna_space_respects_the_contract():
             "w_smooth_w": 0.05,
             "w_impact_w": 0.0,
             "w_stand_bonus": 1.0,
+            "w_deep_start_p": 0.2,
         }
     )
     cfg = space(trial, base)
     assert cfg.net_arch == base.net_arch  # the firmware's 2×64 never changes
     assert cfg.batch_size <= cfg.n_steps * cfg.n_envs
-    assert set(cfg.overrides) == {"energy_w", "smooth_w", "impact_w", "stand_bonus"}
+    assert set(cfg.overrides) == {"energy_w", "smooth_w", "impact_w", "stand_bonus", "deep_start_p"}
     make_env("getup", overrides=cfg.overrides)  # overrides are valid

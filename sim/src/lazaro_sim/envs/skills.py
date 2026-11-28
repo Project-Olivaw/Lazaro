@@ -29,7 +29,11 @@ class GetUp(Skill):
     smooth_w = 0.02
     impact_w = 0.0
     stand_bonus = 1.0
+    deep_start_p = 0.0
+    """Curriculum: share of fallen starts rolled past 105° (the as-built robot can rest at ~145°).
+    Training-only — `lazaro eval` keeps the default distribution so success rates stay comparable."""
     TUNABLES = {
+        "deep_start_p": (0.0, 0.5),
         "energy_w": (0.0, 0.3),
         "smooth_w": (0.0, 0.2),
         "impact_w": (0.0, 0.1),
@@ -47,8 +51,9 @@ class GetUp(Skill):
         side = 1.0 if rng.random() < 0.5 else -1.0
         u = float(options.get("u", rng.random()))
         roll, yaw = float(rng.uniform(-0.08, 0.08)), float(rng.uniform(-math.pi, math.pi))
-        if u < 0.7:  # fallen on its side
-            pitch = side * float(rng.uniform(75.0, 105.0)) * DEG
+        if u < 0.7:  # fallen on its side (optionally "deep": rolled over onto the servo stack)
+            deep = rng.random() < self.deep_start_p
+            pitch = side * float(rng.uniform(105.0, 150.0) if deep else rng.uniform(75.0, 105.0)) * DEG
             return Pose(pitch, _random_joints(rng), roll, yaw, drop_m=float(rng.uniform(0.0, 0.01)))
         if u < 0.88:  # mid-fall: may land either way during the settle
             pitch = side * float(rng.uniform(20.0, 75.0)) * DEG

@@ -46,7 +46,16 @@ def read_scalars(run: Path) -> dict[str, tuple[list[int], list[float]]]:
     return out
 
 
-def plot_curves(skill: str, runs: list[Path], out: Path) -> Path:
+def ema(ys: list[float], alpha: float) -> list[float]:
+    """TensorBoard-style exponential smoothing (alpha = weight of the past, 0 = none)."""
+    out, acc = [], None
+    for y in ys:
+        acc = y if acc is None else alpha * acc + (1 - alpha) * y
+        out.append(acc)
+    return out
+
+
+def plot_curves(skill: str, runs: list[Path], out: Path, smooth: float = 0.95) -> Path:
     """One panel per tag present, one line per run."""
     data = {run: read_scalars(run) for run in runs}
     tags = [t for t in TAGS if any(t in d for d in data.values())]
@@ -57,7 +66,12 @@ def plot_curves(skill: str, runs: list[Path], out: Path) -> Path:
         for run, d in data.items():
             if tag in d:
                 xs, ys = d[tag]
-                ax.plot([x / 1e6 for x in xs], ys, label=run.name, lw=1.6)
+                x = [v / 1e6 for v in xs]
+                if tag.startswith("eval/"):
+                    ax.plot(x, ys, "o-", label=run.name, lw=1.6, ms=4)
+                else:
+                    (line,) = ax.plot(x, ema(ys, smooth), label=run.name, lw=1.8)
+                    ax.plot(x, ys, color=line.get_color(), alpha=0.15, lw=0.8)
         ax.set_title(TAGS[tag], fontsize=10)
         ax.set_xlabel("environment steps (millions)")
         ax.grid(alpha=0.3)
@@ -96,7 +110,7 @@ def progress(skill: str, run: Path, episodes: int, out: Path) -> Path:
 def cli_curves(a: argparse.Namespace) -> None:
     """`lazaro curves`."""
     runs = a.runs or [latest_run(a.skill)]
-    runs = [r if r.is_absolute() else RUNS_DIR / a.skill / r for r in runs]
+    runs = [r if r.exists() else RUNS_DIR / a.skill / r for r in runs]
     print(plot_curves(a.skill, runs, a.out or IMAGES / f"curves-{a.skill}.png"))
 
 

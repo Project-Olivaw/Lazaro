@@ -1,0 +1,22 @@
+# Fine-tune of `getup` for the as-built CAD geometry (2026-11-28): the new geometry can come to rest
+# rolled past 110° (diagnose: 4 of 5 failures), which the original start distribution rarely
+# produced. Train with 30 % "deep" fallen starts; evaluation uses the default distribution.
+#   uv run lazaro train getup --config configs/getup.cad-finetune.toml --init runs/getup/<run>/final.zip
+skill = "getup"
+total_timesteps = 3_000_000
+n_envs = 8
+n_steps = 512
+batch_size = 2048
+n_epochs = 8
+learning_rate = 2e-4
+gamma = 0.99
+gae_lambda = 0.95
+clip_range = 0.2
+ent_coef = 0.0
+log_std_init = -0.7
+net_arch = [64, 64]
+randomize = 1.0
+seed = 3
+eval_freq = 500_000
+eval_episodes = 20
+overrides = { deep_start_p = 0.3 }

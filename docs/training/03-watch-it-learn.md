@@ -6,7 +6,12 @@ Four ways to look at training, from numbers to robots.
 ```bash
 uv run tensorboard --logdir runs/          # all skills; or runs/getup for one
 ```
-Open http://localhost:6006. Each run logs:
+Open http://localhost:6006 (the *Time series* tab; type `success|ep_rew_mean` in the filter and
+set smoothing to ≈ 0.95):
+
+![TensorBoard](../images/tensorboard-scalars.png)
+
+Each run logs:
 
 | Section | Curve | Read it as |
 |---|---|---|
@@ -17,6 +22,9 @@ Open http://localhost:6006. Each run logs:
 | `train/` | `approx_kl`, `clip_fraction`, `entropy_loss`, `explained_variance`, `std` | PPO health: KL ≲ 0.02, clip fraction 0.05–0.3, `std` slowly shrinking, explained variance → 1 |
 
 ![learning curves](../images/curves-getup.png)
+
+*`lazaro curves` of the `getup` fine-tune on the as-built CAD geometry: the return dips when the
+robot changes, then recovers; the deterministic eval (20 robots every 250 k steps) stays at 90–100 %.*
 
 `lazaro curves getup --runs A B` draws the same panels for several runs into a PNG — handy for
 comparing two reward versions.
@@ -32,8 +40,12 @@ checkpoint as training writes it** (every 500 k steps) — the MuJoCo equivalent
 the Isaac Sim / PyBullet GUI while it trains. Close the window to stop; training is unaffected.
 
 ## 3. Evaluation videos — every 250 k steps
-`runs/<skill>/<run>/videos/step_000250000.mp4`, … one episode each (25 fps). Stitch them for a
-"learning" montage: `ffmpeg -f concat …` or drop them in any editor.
+`runs/<skill>/<run>/videos/step_000250000.mp4`, … one episode each (25 fps), and the same episode
+as a filmstrip in TensorBoard's *Images* tab (`eval/filmstrip`):
+
+![eval filmstrip](../images/eval-filmstrip-getup.png)
+
+Stitch the videos for a "learning" montage (`ffmpeg -f concat …`) or drop them in any editor.
 
 ## 4. Grids — many robots at once
 ```bash
