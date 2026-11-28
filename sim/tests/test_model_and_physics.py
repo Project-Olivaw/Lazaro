@@ -5,7 +5,7 @@ import math
 import numpy as np
 import pytest
 
-from lazaro_sim.model import build_model, combine, Lump
+from lazaro_sim.model import Lump, build_model, combine
 from lazaro_sim.params import load
 from lazaro_sim.power import PowerState
 from lazaro_sim.servo import ServoState, drive_torque, duty, supply_current
@@ -16,7 +16,9 @@ def test_masses_match_params():
     p = load()
     m = build_model(p)
     want = (
-        p.section("base")["mass_g"] + p.section("servo1_mount")["mass_g"] + p.section("link1")["mass_g"]
+        p.section("base")["mass_g"]
+        + p.section("servo1_mount")["mass_g"]
+        + p.section("link1")["mass_g"]
         + p.section("beam")["mass_g"]
     ) / 1000
     assert m.body_mass.sum() == pytest.approx(want, rel=1e-6)

@@ -1,5 +1,6 @@
 """The integer MLP tracks the float network it was quantised from."""
 
+import itertools
 import math
 
 import numpy as np
@@ -25,7 +26,7 @@ def test_tanh_lut():
 def test_random_network_quantises_within_one_percent():
     rng = np.random.default_rng(0)
     sizes = [39, 64, 64, 2]
-    ws = [rng.normal(0, 1 / math.sqrt(a), (b, a)) for a, b in zip(sizes, sizes[1:], strict=False)]
+    ws = [rng.normal(0, 1 / math.sqrt(a), (b, a)) for a, b in itertools.pairwise(sizes)]
     bs = [rng.normal(0, 0.1, b) for b in sizes[1:]]
     layers = [QLayer.quantize(w, b, tanh=i < 2) for i, (w, b) in enumerate(zip(ws, bs, strict=True))]
     qp = QuantPolicy("test", 39, layers, {})
