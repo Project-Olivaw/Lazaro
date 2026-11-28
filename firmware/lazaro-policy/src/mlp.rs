@@ -87,7 +87,7 @@ impl Mlp {
             }
             width = l.rows;
         }
-        if width != 2 { Err(MlpError::Shape) } else { Ok(()) }
+        if width == 2 { Ok(()) } else { Err(MlpError::Shape) }
     }
 
     /// Q12 observation → Q12 action (clamped to ±1).

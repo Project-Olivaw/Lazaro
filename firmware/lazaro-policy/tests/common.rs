@@ -1,5 +1,5 @@
 //! Fixture loading shared by the tests.
-#![allow(dead_code, missing_docs, clippy::unwrap_used, clippy::expect_used)]
+#![allow(clippy::pedantic, dead_code, missing_docs, clippy::unwrap_used, clippy::expect_used)]
 
 use std::path::PathBuf;
 

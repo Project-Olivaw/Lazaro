@@ -122,12 +122,14 @@ class LieDown(Skill):
         target = self.side * 90.0 * DEG
         lying = abs(pitch - target) < 20.0 * DEG and w < STILL
         self.lying_run = self.lying_run + self.dt if lying else 0.0
-        r = math.exp(-(((pitch - target) / 0.7) ** 2))
+        # Dense progress towards the commanded side (no flat region at upright: the old Gaussian on
+        # the distance to 90° had no gradient there and the policy never tipped), plus a bonus for
+        # resting there. Speed is only penalised above 3 rad/s: a tip must be allowed to start.
+        progress = float(np.clip(self.side * pitch / (90.0 * DEG), -0.5, 1.1))
+        r = progress + 0.5 * math.exp(-(((pitch - target) / 0.3) ** 2))
         if lying:
             r += 1.0
-        if pitch * self.side < -30.0 * DEG:
-            r -= 1.0  # wrong side
-        r -= 0.03 * max(0.0, w - 2.0) ** 2
+        r -= 0.03 * max(0.0, w - 3.0) ** 2
         r -= power_penalty(s, SERVO_BUDGET_A, 0.02) + smooth_penalty(s, 0.02)
         return r, False, {}
 
@@ -233,7 +235,8 @@ class Lean(Skill):
         fell = abs(s.sim.pitch) > 70.0 * DEG
         self.fell |= fell
         w = float(np.linalg.norm(s.sim.base_angvel))
-        r = math.exp(-((err / 0.15) ** 2)) + 0.3 * math.exp(-((err / 0.05) ** 2)) - 0.02 * w * w
+        # Linear term keeps a gradient all the way out to ±30°; the narrow one rewards precision.
+        r = 1.0 - min(abs(err) / (40.0 * DEG), 1.0) + 0.5 * math.exp(-((err / 0.06) ** 2)) - 0.02 * w * w
         r -= power_penalty(s, SERVO_BUDGET_A, 0.02) + smooth_penalty(s, 0.02)
         if fell:
             r -= 10.0

@@ -1,5 +1,5 @@
 //! Auto get-up with the exported policy (requires `policies/getup.json` to be exported).
-#![allow(missing_docs, clippy::unwrap_used)]
+#![allow(clippy::pedantic, missing_docs, clippy::unwrap_used)]
 
 mod harness;
 

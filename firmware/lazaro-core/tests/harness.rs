@@ -1,5 +1,5 @@
 //! A tiny driver for the core: fake IMU postures, ticks, commands.
-#![allow(dead_code, missing_docs, clippy::unwrap_used)]
+#![allow(clippy::pedantic, dead_code, missing_docs, clippy::unwrap_used)]
 
 use lazaro_core::{BootInfo, Core, ServoOut, Settings};
 use lazaro_policy::runner::ImuRaw;

@@ -1,6 +1,6 @@
 //! fixtures/policy_<skill>.json — every exported network must reproduce the Python integer
 //! reference exactly, and stay within 0.01 of the float network it was quantised from.
-#![allow(missing_docs, clippy::unwrap_used)]
+#![allow(clippy::pedantic, missing_docs, clippy::unwrap_used)]
 
 mod common;
 

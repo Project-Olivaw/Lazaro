@@ -1,5 +1,5 @@
 //! Safety contract — never weaken these.
-#![allow(missing_docs, clippy::unwrap_used)]
+#![allow(clippy::pedantic, missing_docs, clippy::unwrap_used)]
 
 mod harness;
 

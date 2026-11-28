@@ -1,5 +1,5 @@
 //! fixtures/obs.json — observation frames must match the simulator bit for bit.
-#![allow(missing_docs, clippy::unwrap_used)]
+#![allow(clippy::pedantic, missing_docs, clippy::unwrap_used)]
 
 mod common;
 

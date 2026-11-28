@@ -1,0 +1,54 @@
+# Lázaro — el robot que aprendió solo a levantarse
+
+> *«Lázaro, levántate y anda.»* Dos micro servos, una IMU y un ESP32-S2. Sin movimientos
+> programados a mano: cada comportamiento es una red neuronal entrenada con **aprendizaje por
+> refuerzo en MuJoCo** y convertida a **aritmética entera** para correr en un chip sin FPU.
+
+![Lázaro levantándose en simulación](docs/images/sim-getup.gif)
+
+**[English](README.md)** · Parte de Project Olivaw · Licencia MIT
+
+## Qué hace
+- **Se levanta solo.** Lo tumbas, detecta la caída, espera a quedarse quieto y usa el brazo como
+  palanca para volver a su base. En simulación, el mismo código del firmware lo logra en
+  **0,7 s de mediana, el 95 % de las veces al primer intento**.
+- **Catálogo de habilidades aprendidas** (una política por habilidad): levantarse, levantarse
+  suave, acostarse, saludar e inclinarse (equilibrio sobre el borde de la base: inclinas el
+  teléfono y el robot se inclina contigo).
+- **App móvil** (Expo, iOS/Android): gemelo digital 2-D en vivo, botones de habilidades, modo
+  inclinación, cronómetro de levantadas, estadísticas, Wi-Fi y calibración. Funciona con el robot
+  real o con el simulador.
+- **Se alimenta del USB del computador** — sin batería en la versión de banco. El límite de
+  corriente del puerto está modelado en el simulador, así que las políticas aprenden a no
+  provocar un *brown-out*.
+
+## Cómo funciona
+`hardware/params.toml` es la única fuente de verdad: de ahí salen el modelo de MuJoCo (con
+modelos del servo MG90S, la IMU MPU-6500 y la alimentación USB) y las constantes del firmware.
+PPO entrena cada habilidad con *domain randomization*; la política se cuantiza a enteros de 16
+bits con una tabla de `tanh`, **idéntica bit a bit** en Python y en Rust (lo prueban archivos
+*golden* compartidos). El núcleo del firmware (`lazaro-core`, Rust `no_std`) decide todo:
+modos, detección de caídas, auto-levantarse y seguridad. El mismo núcleo corre dentro de MuJoCo
+(SITL) antes de tocar el hardware.
+
+## La guía paso a paso
+La guía completa está en inglés en [`docs/`](docs/00-overview.md): materiales, herramientas,
+cableado en el banco (antes de imprimir nada), flasheo, calibración, simulación, entrenamiento,
+despliegue, app, impresión y ensamblaje, identificación del sistema, solución de problemas y
+siguientes pasos (batería, Isaac Lab / MJX en GPU).
+
+## Inicio rápido (sin hardware)
+```bash
+./scripts/setup.sh
+./scripts/verify.sh
+cd sim && uv run lazaro sitl getup      # el firmware, tumbado 60 veces en MuJoCo
+uv run lazaro sim-server                # robot simulado para la app
+```
+
+## Materiales (≈ 25 USD)
+Lolin S2 Mini · 2× MG90S · GY-6500 (MPU-6500) o GY-91 (MPU-9250) o GY-521 (MPU-6050) ·
+condensador 1000 µF + 100 nF · cable USB-C de datos · cables Dupont · tornillos M2 · ≈ 35 g de PLA.
+Detalle en [`hardware/bom.md`](hardware/bom.md).
+
+**Estado honesto:** todo está verificado en simulación y con pruebas; todavía no ha corrido en un
+robot real. El siguiente paso es la puesta en marcha en el banco.

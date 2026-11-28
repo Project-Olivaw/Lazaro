@@ -1,6 +1,7 @@
 //! Minimal SHA-1 and base64 for the WebSocket accept key (`no_std`, no alloc).
 
 /// SHA-1 of the concatenation of `parts`.
+#[must_use]
 pub fn sha1(parts: &[&[u8]]) -> [u8; 20] {
     let mut h: [u32; 5] = [
         0x6745_2301,
@@ -81,6 +82,7 @@ fn compress(h: &mut [u32; 5], block: &[u8; 64]) {
 const B64: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
 /// Standard padded base64 of 20 bytes (always 28 characters).
+#[must_use]
 pub fn base64_20(input: &[u8; 20]) -> [u8; 28] {
     let mut out = [b'='; 28];
     for (chunk_i, chunk) in input.chunks(3).enumerate() {

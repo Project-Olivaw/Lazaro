@@ -43,7 +43,7 @@ def render(p: Params) -> str:
     out = HEADER.format(cmd="codegen", src="hardware/params.toml")
     out += f'''//! Robot constants shared with the simulator. Regenerate with `cd sim && uv run lazaro codegen`.
 #![no_std]
-#![allow(clippy::unreadable_literal)]
+#![allow(clippy::unreadable_literal, clippy::doc_markdown)]
 
 /// Robot name (Wi-Fi SSID prefix, mDNS host).
 pub const ROBOT_NAME: &str = "{p.section("robot")["name"]}";

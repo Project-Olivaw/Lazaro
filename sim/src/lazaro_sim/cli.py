@@ -76,6 +76,7 @@ def main(argv: list[str] | None = None) -> None:
     r.add_argument("--episodes", type=int, default=3)
     r.add_argument("--quantized", action="store_true")
     r.add_argument("--seed", type=int, default=0)
+    r.add_argument("--model", type=Path, help="a specific SB3 zip (e.g. an early checkpoint)")
     r.set_defaults(func=_lazy("lazaro_sim.render", "cli"))
 
     v = sub.add_parser("view", help="interactive MuJoCo viewer running a policy")

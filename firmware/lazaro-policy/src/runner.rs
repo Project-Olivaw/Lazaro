@@ -68,7 +68,7 @@ impl PolicyRunner {
 
     /// Build this tick's frame and push it into the history.
     pub fn observe(&mut self, imu: ImuRaw, gyro_bias: [i16; 3], mount: &MountQ14) -> Frame {
-        let generated = self.cmd.next();
+        let generated = self.cmd.step();
         let command_q12 = self.cmd_override.unwrap_or(generated);
         let frame = build_frame(
             &FrameInputs {

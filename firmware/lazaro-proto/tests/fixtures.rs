@@ -1,5 +1,5 @@
 //! fixtures/proto_*.json — the same files the Python tools and the app assert.
-#![allow(missing_docs, clippy::unwrap_used, clippy::too_many_lines)]
+#![allow(clippy::pedantic, missing_docs, clippy::unwrap_used, clippy::too_many_lines)]
 
 use lazaro_proto::encode::{self, SliceWriter};
 use lazaro_proto::{Calib, ClientMsg, Command, ErrCode, EventKind, Fault, Mode, ParseError, ResetReason, SkillInfo, StateMsg, parse};

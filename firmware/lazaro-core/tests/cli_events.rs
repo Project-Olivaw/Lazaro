@@ -1,5 +1,5 @@
 //! Console translation and the event broadcast log.
-#![allow(missing_docs, clippy::unwrap_used)]
+#![allow(clippy::pedantic, missing_docs, clippy::unwrap_used)]
 
 use lazaro_core::cli::{CliLine, translate};
 use lazaro_core::events::{Event, EventLog, LOG_DEPTH};

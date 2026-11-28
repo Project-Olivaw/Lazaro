@@ -2,7 +2,7 @@
 //!
 //! wave  → (sin φ, cos φ, amplitude), φ advancing at the requested frequency
 //! lean  → (target tilt ÷ 30°, 0, 0), updated live by the phone
-//! lie_down → (side ±1, 0, 0)
+//! `lie_down` → (side ±1, 0, 0)
 
 use lazaro_params::{N_COMMAND, POLICY_HZ, SINE_LEN, SINE_Q12};
 
@@ -51,7 +51,7 @@ impl CommandGen {
     }
 
     /// Advance one tick and return the inputs for the frame built now.
-    pub fn next(&mut self) -> [i16; N_COMMAND] {
+    pub fn step(&mut self) -> [i16; N_COMMAND] {
         match self.skill {
             WAVE => {
                 self.phase = self.phase.wrapping_add(self.phase_step);

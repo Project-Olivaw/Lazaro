@@ -59,7 +59,8 @@ def record(skill: str, policy: Policy, episodes: int, seed: int, out: Path, rand
 def cli(a: argparse.Namespace) -> None:
     """`lazaro render <skill>`."""
     out = a.out or IMAGES / f"sim-{a.skill}{'-quant' if a.quantized else ''}.gif"
-    print(record(a.skill, load_policy(a.skill, a.quantized), a.episodes, a.seed, out))
+    policy = sb3_policy(a.model) if a.model else load_policy(a.skill, a.quantized)
+    print(record(a.skill, policy, a.episodes, a.seed, out))
 
 
 def view(a: argparse.Namespace) -> None:

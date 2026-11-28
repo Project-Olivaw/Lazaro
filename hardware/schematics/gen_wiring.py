@@ -135,7 +135,7 @@ def draw(step: int, title: str, out: str) -> None:
     if step >= 3:
         servo(ax, 1.0, "J2", pins["j2"], PINS["servo_j2_gpio"])
     notes = {
-        1: "Step 1 — IMU only. Flash, then `imu` / `status` on the console must show ~[0,0,4096] flat.",
+        1: "Step 1 — IMU only. Flash, then `status` on the console must show acc ≈ [0,0,4096] lying flat.",
         2: "Step 2 — servo rail + J1. Capacitor first (mind the polarity). `wake`, then `pose 3000 0`.",
         3: "Step 3 — J2. Everything runs from USB: keep the cable short and good (see docs/03).",
     }

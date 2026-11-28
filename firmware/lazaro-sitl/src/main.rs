@@ -29,7 +29,7 @@ fn i16x3(v: &serde_json::Value) -> Option<[i16; 3]> {
 }
 
 fn main() -> std::io::Result<()> {
-    let auto = std::env::args().any(|a| a == "--no-auto").then_some(false).unwrap_or(true);
+    let auto = !std::env::args().any(|a| a == "--no-auto");
     let settings = Settings { auto_getup: auto, ..Settings::default() };
     let mut core = Core::new(
         settings,

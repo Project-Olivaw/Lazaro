@@ -1,5 +1,5 @@
 //! HTTP head parsing and WebSocket framing.
-#![allow(missing_docs, clippy::unwrap_used)]
+#![allow(clippy::pedantic, missing_docs, clippy::unwrap_used)]
 
 use lazaro_net::http::{self, Parse};
 use lazaro_net::ws::{self, Decode, Frame};

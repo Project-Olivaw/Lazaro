@@ -1,5 +1,5 @@
 //! The driver against a scripted I2C bus.
-#![allow(missing_docs, clippy::unwrap_used)]
+#![allow(clippy::pedantic, missing_docs, clippy::unwrap_used)]
 
 use embassy_futures::block_on;
 use embedded_hal_mock::eh1::delay::NoopDelay;

@@ -1,5 +1,5 @@
 //! Calibration and tilt maths.
-#![allow(missing_docs, clippy::unwrap_used)]
+#![allow(clippy::pedantic, missing_docs, clippy::unwrap_used)]
 
 use lazaro_imu::calib::{Averager, CalibError, gyro_bias, level_mount};
 use lazaro_imu::tilt::{CosSq, beyond, pitch_cdeg, side, within};

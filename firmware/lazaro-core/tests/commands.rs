@@ -1,5 +1,5 @@
 //! Command handling, settings and telemetry.
-#![allow(missing_docs, clippy::unwrap_used)]
+#![allow(clippy::pedantic, missing_docs, clippy::unwrap_used)]
 
 mod harness;
 

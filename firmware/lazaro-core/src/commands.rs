@@ -92,7 +92,7 @@ impl Core {
                 }
                 self.state = State::Idle { goal: lazaro_policy::limits::Limits::ROBOT.clamp(t) };
             }
-            Command::Calib(c) => return self.calib(c, calibrating),
+            Command::Calib(c) => return self.calib(&c, calibrating),
             Command::Wifi { ssid, pass } => self.effect(Effect::WifiConnect { ssid, pass }),
             Command::StatsReset => self.stats = Stats::default(),
             Command::Stream(on) => self.streaming = on,
@@ -140,7 +140,7 @@ impl Core {
         ErrCode::None
     }
 
-    fn calib(&mut self, c: Calib, calibrating: bool) -> ErrCode {
+    fn calib(&mut self, c: &Calib, calibrating: bool) -> ErrCode {
         if calibrating {
             return ErrCode::Busy;
         }
@@ -150,11 +150,11 @@ impl Core {
                 if !self.imu_ok() {
                     return ErrCode::Unavailable;
                 }
-                let kind = if c == Calib::Level { CalKind::Level } else { CalKind::Gyro };
+                let kind = if *c == Calib::Level { CalKind::Level } else { CalKind::Gyro };
                 self.state = State::Calibrating { kind, avg: Averager::default(), after, tries: 0 };
             }
             Calib::Trim { joint, us } => {
-                self.settings.trims_us[usize::from(joint)] = us.clamp(-TRIM_MAX_US, TRIM_MAX_US) as i16;
+                self.settings.trims_us[usize::from(*joint)] = (*us).clamp(-TRIM_MAX_US, TRIM_MAX_US) as i16;
             }
             Calib::Save => self.effect(Effect::SaveSettings(self.settings)),
             Calib::Clear => {
