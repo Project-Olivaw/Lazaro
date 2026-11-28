@@ -11,7 +11,13 @@ from pathlib import Path
 def _cmd_train(a: argparse.Namespace) -> None:
     from lazaro_sim.train import TrainConfig, train
 
-    cfg = TrainConfig.load(a.skill)
+    cfg = TrainConfig.load(a.config or a.skill)
+    if cfg.skill != a.skill:
+        raise SystemExit(f"{a.config} is a config for {cfg.skill!r}, not {a.skill!r}")
+    if a.no_eval:
+        import dataclasses
+
+        cfg = dataclasses.replace(cfg, eval_freq=0)
     print(train(cfg, timesteps=a.timesteps, init=a.init))
 
 
@@ -55,6 +61,8 @@ def main(argv: list[str] | None = None) -> None:
     t.add_argument("skill", choices=list(SKILLS))
     t.add_argument("--timesteps", type=int)
     t.add_argument("--init", type=Path, help="fine-tune from this SB3 zip instead of starting from scratch")
+    t.add_argument("--config", type=Path, help="a config file instead of configs/<skill>.toml (e.g. a tuned one)")
+    t.add_argument("--no-eval", action="store_true", help="skip the periodic evaluations/videos (faster)")
     t.set_defaults(func=_cmd_train)
 
     e = sub.add_parser("eval", help="success rate + metrics over randomised episodes")
@@ -126,6 +134,53 @@ def main(argv: list[str] | None = None) -> None:
     sy = sub.add_parser("sysid", help="fit servo speed / latency from a step-test log")
     sy.add_argument("log", type=Path)
     sy.set_defaults(func=_lazy("lazaro_sim.sysid", "cli"))
+
+    wa = sub.add_parser("watch", help="live viewer that follows a run's newest checkpoint while it trains")
+    wa.add_argument("skill", choices=list(SKILLS))
+    wa.add_argument("--run", type=Path, help="run directory (default: the newest)")
+    wa.add_argument("--randomize", type=float, default=1.0)
+    wa.add_argument("--slowmo", type=float, default=1.0, help="2 = half speed")
+    wa.set_defaults(func=_lazy("lazaro_sim.watch", "cli"))
+
+    g = sub.add_parser("grid", help="video of many randomised robots; --progress: rows = checkpoints")
+    g.add_argument("skill", choices=list(SKILLS))
+    g.add_argument("--model", type=Path)
+    g.add_argument("--run", type=Path, help="run directory for --progress (default: the newest)")
+    g.add_argument("--progress", action="store_true")
+    g.add_argument("--rows", type=int, default=4)
+    g.add_argument("--cols", type=int, default=6)
+    g.add_argument("--randomize", type=float, default=1.0)
+    g.add_argument("--out", type=Path, help=".mp4 or .gif (default: docs/images/grid-<skill>.mp4)")
+    g.set_defaults(func=_lazy("lazaro_sim.grid", "cli"))
+
+    cu = sub.add_parser("curves", help="learning curves from TensorBoard logs → PNG")
+    cu.add_argument("skill", choices=list(SKILLS))
+    cu.add_argument("--runs", type=Path, nargs="*", help="run dirs (or names under runs/<skill>/); default newest")
+    cu.add_argument("--out", type=Path)
+    cu.set_defaults(func=_lazy("lazaro_sim.curves", "cli_curves"))
+
+    pr = sub.add_parser("progress", help="evaluate every checkpoint of a run → success vs steps plot")
+    pr.add_argument("skill", choices=list(SKILLS))
+    pr.add_argument("--run", type=Path)
+    pr.add_argument("--episodes", type=int, default=50)
+    pr.add_argument("--out", type=Path)
+    pr.set_defaults(func=_lazy("lazaro_sim.curves", "cli_progress"))
+
+    dg = sub.add_parser("diagnose", help="episode-by-episode behaviour and failure modes")
+    dg.add_argument("skill", choices=list(SKILLS))
+    dg.add_argument("--model", type=Path)
+    dg.add_argument("--episodes", type=int, default=20)
+    dg.add_argument("--seed", type=int, default=500)
+    dg.set_defaults(func=_lazy("lazaro_sim.diagnose", "cli"))
+
+    tu = sub.add_parser("tune", help="Optuna search over PPO settings + reward weights")
+    tu.add_argument("skill", choices=list(SKILLS))
+    tu.add_argument("--trials", type=int, default=20)
+    tu.add_argument("--timesteps", type=int, default=1_500_000, help="budget per trial")
+    tu.add_argument("--eval-freq", type=int, default=250_000)
+    tu.add_argument("--eval-episodes", type=int, default=20)
+    tu.add_argument("--study", help="study name (default: the skill)")
+    tu.set_defaults(func=_lazy("lazaro_sim.tune", "cli"))
 
     k = sub.add_parser("check-model", help="print the model's masses, COM and support margins")
     k.set_defaults(func=_lazy("lazaro_sim.model_report", "cli"))

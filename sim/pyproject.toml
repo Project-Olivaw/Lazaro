@@ -18,6 +18,8 @@ dependencies = [
     "websockets>=13",
     "cobs>=1.2",
     "tensorboard>=2.17",
+    "optuna>=4.0",
+    "optuna-dashboard>=0.17",
 ]
 
 [project.scripts]

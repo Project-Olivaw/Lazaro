@@ -50,6 +50,8 @@ class Skill(ABC):
     episode_s: float = 5.0
     settle_s: float = 0.4
     dt: float = 0.02
+    TUNABLES: dict[str, tuple[float, float]] = {}
+    """Reward weights `lazaro tune` may search: name → (low, high). Never the success metric."""
 
     @abstractmethod
     def begin(self, rng: np.random.Generator, options: dict[str, Any]) -> Pose:

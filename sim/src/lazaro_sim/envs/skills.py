@@ -28,6 +28,13 @@ class GetUp(Skill):
     energy_w = 0.02
     smooth_w = 0.02
     impact_w = 0.0
+    stand_bonus = 1.0
+    TUNABLES = {
+        "energy_w": (0.0, 0.3),
+        "smooth_w": (0.0, 0.2),
+        "impact_w": (0.0, 0.1),
+        "stand_bonus": (0.5, 2.0),
+    }
 
     def begin(self, rng: np.random.Generator, options: dict[str, Any]) -> Pose:
         self.rng = rng
@@ -65,7 +72,7 @@ class GetUp(Skill):
         self.brownout |= s.brownout
         r = 0.5 * (up + 1.0)
         if standing:
-            r += 1.0 + 0.5 * math.exp(-float(np.sum(s.targets_rad**2)) / 0.3)
+            r += self.stand_bonus + 0.5 * math.exp(-float(np.sum(s.targets_rad**2)) / 0.3)
         r -= power_penalty(s, SERVO_BUDGET_A, self.energy_w)
         r -= smooth_penalty(s, self.smooth_w)
         r -= self.impact_w * max(0.0, w - 4.0) ** 2

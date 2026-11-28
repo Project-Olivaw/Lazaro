@@ -132,6 +132,7 @@ class LazaroEnv(gym.Env[np.ndarray, np.ndarray]):
             self._cam.distance = 0.36
             self._cam.azimuth = 90.0
             self._cam.elevation = -8.0
+        self._cam.azimuth = self.sim.yaw_deg + 90.0  # side-on to the plane of motion
         self._cam.lookat[0] = float(self.sim.d.qpos[0])
         self._cam.lookat[1] = float(self.sim.d.qpos[1])
         self._renderer.update_scene(self.sim.d, self._cam)

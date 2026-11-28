@@ -144,6 +144,12 @@ class Sim:
         return math.atan2(r[0, 2], r[2, 2])
 
     @property
+    def yaw_deg(self) -> float:
+        """Heading of the base's x axis in the world (deg) — cameras use it to stay side-on."""
+        r = self.base_rot
+        return math.degrees(math.atan2(r[1, 0], r[0, 0]))
+
+    @property
     def uprightness(self) -> float:
         """cos(tilt) of the base normal vs. world up, in [-1, 1]."""
         return float(self.base_rot[2, 2])
