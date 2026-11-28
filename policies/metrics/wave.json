@@ -1,0 +1,11 @@
+{
+  "brownouts": 0,
+  "episodes": 200,
+  "policy": "float",
+  "return_median": 266.6961218975914,
+  "return_p90": 339.36751289990565,
+  "rms_error_deg_median": 5.188661773335484,
+  "rms_error_deg_p90": 8.14892421938413,
+  "skill": "wave",
+  "success_rate": 0.965
+}

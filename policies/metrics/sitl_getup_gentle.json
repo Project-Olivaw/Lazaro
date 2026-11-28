@@ -1,0 +1,5 @@
+{
+  "test": "sitl_getup_gentle",
+  "episodes": 30,
+  "success_rate": 1.0
+}

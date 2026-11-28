@@ -1,0 +1,15 @@
+{
+  "brownouts": 0,
+  "episodes": 200,
+  "peak_angvel_rad_s_median": 11.8152827849351,
+  "peak_angvel_rad_s_p90": 17.096278781522496,
+  "peak_current_a_median": 0.2685936031695426,
+  "peak_current_a_p90": 1.1542775306054747,
+  "policy": "quantized",
+  "return_median": 541.7467950521684,
+  "return_p90": 581.2776591656625,
+  "skill": "getup_gentle",
+  "success_rate": 0.975,
+  "time_to_stand_s_median": 0.7200000000000006,
+  "time_to_stand_s_p90": 1.9240000000000015
+}

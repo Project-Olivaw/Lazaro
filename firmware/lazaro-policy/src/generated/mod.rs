@@ -6,8 +6,12 @@
 use crate::catalog::Entry;
 
 pub mod getup;
+pub mod getup_gentle;
+pub mod wave;
 
 /// Every exported policy, flagged whether it passed the catalogue bar.
 pub static ENTRIES: &[Entry] = &[
     Entry { id: 0, name: "getup", catalog: true, policy: &getup::POLICY },
+    Entry { id: 1, name: "getup_gentle", catalog: true, policy: &getup_gentle::POLICY },
+    Entry { id: 3, name: "wave", catalog: true, policy: &wave::POLICY },
 ];

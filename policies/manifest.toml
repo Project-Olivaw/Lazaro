@@ -8,3 +8,21 @@ catalog = true
 success_bar = 0.95
 success_float = 0.965
 success_quantized = 0.96
+
+[skills.getup_gentle]
+id = 1
+title = "Gentle get up"
+file = "getup_gentle.json"
+catalog = true
+success_bar = 0.9
+success_float = 0.985
+success_quantized = 0.975
+
+[skills.wave]
+id = 3
+title = "Wave"
+file = "wave.json"
+catalog = true
+success_bar = 0.85
+success_float = 0.965
+success_quantized = 0.94

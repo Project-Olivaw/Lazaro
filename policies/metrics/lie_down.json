@@ -1,0 +1,15 @@
+{
+  "brownouts": 0,
+  "episodes": 200,
+  "final_pitch_deg_median": 46.72407050702232,
+  "final_pitch_deg_p90": 49.093267862272995,
+  "peak_angvel_rad_s_median": 11.297505636948245,
+  "peak_angvel_rad_s_p90": 14.546857279754217,
+  "peak_current_a_median": 0.46963764965292343,
+  "peak_current_a_p90": 1.1753033534285213,
+  "policy": "float",
+  "return_median": 96.47040274962691,
+  "return_p90": 102.95735709033283,
+  "skill": "lie_down",
+  "success_rate": 0.0
+}

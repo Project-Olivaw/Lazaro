@@ -215,7 +215,16 @@ class Lean(Skill):
         self.fell = False
         self.brownout = False
         self.fixed = options.get("target")
-        return Pose(float(rng.uniform(-2.0, 2.0)) * DEG, _random_joints(rng, 20.0))
+        self.settle_s = Skill.settle_s
+        if options.get("flat") or rng.random() < 0.5:
+            return Pose(float(rng.uniform(-2.0, 2.0)) * DEG, _random_joints(rng, 20.0))
+        # Start already tipped (barely settled) with a matching target: a policy that only ever
+        # starts flat never visits a tilted state and settles for "stay flat" (v1: 14 %).
+        tilt = float(rng.choice([-1.0, 1.0]) * rng.uniform(5.0, 35.0))
+        self.target = float(np.clip(tilt / self.max_lean_deg, -1.0, 1.0))
+        self.next_change = float(rng.uniform(1.5, 3.0))
+        self.settle_s = 0.04
+        return Pose(tilt * DEG, _random_joints(rng, 90.0))
 
     def command(self, t: float) -> tuple[float, float, float]:
         return (self.target, 0.0, 0.0)
@@ -241,7 +250,7 @@ class Lean(Skill):
         r = 1.0 - min(abs(err) / (40.0 * DEG), 1.0) + 0.5 * math.exp(-((err / 0.06) ** 2)) - 0.02 * w * w
         r -= power_penalty(s, SERVO_BUDGET_A, 0.02) + smooth_penalty(s, 0.02)
         if fell:
-            r -= 10.0
+            r -= 3.0
         return r, fell, {}
 
     def summary(self) -> dict[str, Any]:

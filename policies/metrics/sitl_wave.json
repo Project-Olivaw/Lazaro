@@ -1,0 +1,5 @@
+{
+  "test": "sitl_wave",
+  "episodes": 30,
+  "success_rate": 1.0
+}
