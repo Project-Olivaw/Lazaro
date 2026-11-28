@@ -43,6 +43,30 @@ decisions), parameter importances and slice / contour plots — the "which knob 
 The best trial is also written to `configs/<skill>.tuned.toml` with a header saying how good it
 was and after how many steps.
 
+## Worked example: `getup_gentle` on the as-built robot
+```bash
+uv run lazaro tune getup_gentle --trials 8 --timesteps 1000000 --init runs/getup_gentle/<run>/final.zip
+```
+| Trial | eval success (20 robots) | `energy_w` | `smooth_w` | notes |
+|---|---|---|---|---|
+| 0 | 0.90 | **0.022** | 0.054 | Optuna's "best" — but it switched the gentleness off |
+| 1 | 0.85 | 0.225 | 0.134 | |
+| 2 | 0.80 | 0.272 | 0.036 | |
+| 3 | 0.90 | 0.284 | 0.170 | 200 robots: 86.5 % |
+| 4 | 0.90 | 0.233 | 0.177 | 200 robots: 90.5 % |
+| 5 | 0.90 | 0.228 | 0.001 | |
+| 6 | 0.90 | 0.239 | 0.195 | **200 robots: 91.0 % → shipped** |
+| 7 | pruned at 250 k | 0.108 | 0.013 | stopped early by the median pruner |
+
+Two lessons:
+1. **Optuna optimises what you measure.** `getup_gentle`'s success is the same as `getup`'s
+   (standing still at the end); gentleness lives only in the reward weights. So the best-scoring
+   trial simply lowered the energy penalty to plain get up's value. For a skill *defined* by its
+   weights, either keep those weights out of the search or put the property into the success
+   definition (e.g. "and peak current < 0.5 A").
+2. **20 robots cannot rank trials that tie at 0.90.** Re-evaluate the top trials on 200 robots
+   (`lazaro eval --model runs/<skill>/tune/trial-NNN/best.zip`) before choosing.
+
 ## Advice
 - Tune on a **short** budget, then train the winner on the full one: rankings at 1–1.5 M steps
   predict the final ranking well for these skills.

@@ -16,11 +16,11 @@ export type Pt = { x: number; z: number };
 
 export const GEOMETRY = {
   base: { lengthX: 50, thickness: 4 },
-  /** Servo 1 body on its riser: 12.2 wide (x), 22.8 tall (z), centred at z = 17.4. */
-  servo1: { width: 12.2, height: 22.8, centerZ: 17.4 },
+  /** Servo 1 body hanging from its wall (CAD v1): 12.2 wide (x), 22.8 tall (z), centred at z = 24.5. */
+  servo1: { width: 12.2, height: 22.8, centerZ: 24.5 },
   j1: { x: 0, z: 30 },
-  /** Bracket carrying servo 2: J1 → J2 is 40 along the link; collision box 14 wide, z −4…48. */
-  link1: { length: 40, width: 14, fromZ: -4, toZ: 48 },
+  /** Bracket carrying servo 2 (CAD v1): J1 → J2 is 40 along the link; collision box 14 wide, z −8…52. */
+  link1: { length: 40, width: 14, fromZ: -8, toZ: 52 },
   /** The arm: 110 long, 10 wide, 8 of it behind the J2 axis. */
   beam: { length: 110, width: 10, overhang: 8 },
 } as const;

@@ -32,12 +32,15 @@ and to see whether more training still helps.
 `uv run lazaro diagnose <skill>` — next chapter but one ([06](06-reward-debugging.md)).
 
 ## The bars, and what happened against them
-| Skill | Bar | Float | Integer | Firmware-in-the-loop |
-|---|---|---|---|---|
-| getup | 95 % | 96.5 % | 96.0 % | 95.5 % auto get-up (44 knock-overs) |
-| getup_gentle | 90 % | 98.5 % | 97.5 % | 30 / 30 |
-| wave | 85 % | 96.5 % | 94.0 % | 30 / 30 |
-| lie_down | 85 % | 41.5 % | 42 % | 16 / 20 lying on the right side — **experimental** |
-| lean | 80 % | 8 % | — | not exported |
+On the **as-built** robot (CAD v1 geometry, current `policies/manifest.toml`):
 
-(Original geometry. See [07](07-skill-recipes.md) for the as-built CAD numbers.)
+| Skill | Bar | Float | Integer | Firmware-in-the-loop | Catalogue |
+|---|---|---|---|---|---|
+| wave | 85 % | 97 % | 97 % | 20 / 20 | ✓ |
+| getup | 95 % | 93 % | 93.5 % | 93 % auto get-up (44 knock-overs, 0.68 s) | experimental, shipped (drives auto get-up) |
+| getup_gentle | 90 % | 91 % | 89.5 % | 30 / 30 | experimental, shipped |
+| lie_down | 85 % | 46.5 % | 45 % | 16 / 20 on the right side | experimental, shipped |
+| lean | 80 % | 8 % | — | — | not exported |
+
+On the original geometry `getup` cleared its bar (96.5 % / 96 % / 95.5 %) — the CAD changed the
+robot, and the honest numbers changed with it. [07](07-skill-recipes.md) has the history per skill.

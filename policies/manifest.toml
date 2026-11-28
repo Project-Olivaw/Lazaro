@@ -4,19 +4,19 @@
 id = 0
 title = "Get up"
 file = "getup.json"
-catalog = true
+catalog = false
 success_bar = 0.95
-success_float = 0.965
-success_quantized = 0.96
+success_float = 0.93
+success_quantized = 0.935
 
 [skills.getup_gentle]
 id = 1
 title = "Gentle get up"
 file = "getup_gentle.json"
-catalog = true
+catalog = false
 success_bar = 0.9
-success_float = 0.985
-success_quantized = 0.975
+success_float = 0.91
+success_quantized = 0.895
 
 [skills.lie_down]
 id = 2
@@ -24,8 +24,8 @@ title = "Lie down"
 file = "lie_down.json"
 catalog = false
 success_bar = 0.85
-success_float = 0.415
-success_quantized = 0.42
+success_float = 0.465
+success_quantized = 0.45
 
 [skills.wave]
 id = 3
@@ -33,5 +33,5 @@ title = "Wave"
 file = "wave.json"
 catalog = true
 success_bar = 0.85
-success_float = 0.965
-success_quantized = 0.94
+success_float = 0.97
+success_quantized = 0.97

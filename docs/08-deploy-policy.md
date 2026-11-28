@@ -15,7 +15,7 @@ crucially — **testable bit-for-bit**. The exporter (`quant.py`) stores each la
 `i64` and uses a 257-entry `tanh` table with linear interpolation. The Rust engine
 (`lazaro-policy/src/mlp.rs`) must reproduce the Python reference **exactly**
 (`fixtures/policy_<skill>.json`, test `exported_policies_match_python_bit_exact`). The quantised
-*get up* differs from the float network by at most 0.0008 and succeeds 96.0 % vs. 96.5 %. One
+*get up* differs from the float network by at most 0.0009 and succeeds 93.5 % vs. 93 % (as-built). One
 tick (observation + network + limiter) is ≈ 5 k multiply-adds: well under a millisecond.
 
 ## First contact: hardware-in-the-loop

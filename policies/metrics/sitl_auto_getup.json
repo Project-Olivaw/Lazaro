@@ -2,9 +2,9 @@
   "test": "sitl_auto_getup",
   "episodes": 60,
   "knocked_over": 44,
-  "success_rate": 0.9545454545454546,
-  "getup_ms_median": 720.0,
-  "getup_ms_p90": 1178.0,
-  "first_try_rate": 0.9545454545454546,
+  "success_rate": 0.9318181818181818,
+  "getup_ms_median": 680,
+  "getup_ms_p90": 1160.0,
+  "first_try_rate": 0.9318181818181818,
   "faults": 0
 }

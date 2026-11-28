@@ -14,13 +14,14 @@ failure modes: {'failed': 20}
 One line per episode: where it started, its tilt after 0.5 / 1 / 2 s, how it ended, the peaks, the
 final joints, and every flag of the skill summary. Read 20 of these before touching the reward.
 
-## The five bugs, in the order they happened
+## The bugs, in the order they happened
 | # | Symptom (from `diagnose`) | Cause | Fix |
 |---|---|---|---|
 | 1 | `lie_down` v1: tilt stays 0° in every episode | reward = Gaussian of the distance to 90°: **flat at the start state**, no gradient towards tipping | a linear progress term |
 | 2 | v2: ends propped on the arm at 48°, or **upside down at 178°** | progress clipped at 1.1 paid as much for flipping over as for lying on the side | reward peaked exactly at the goal |
 | 3 | v3: reaches the side, never still (|ω| 3–9 rad/s at the end) | one reward asked for two behaviours (tip, then hold); the "lying *and* still" bonus was never found | **split the job**: the policy tips (episode ends on arrival), the firmware supervisor holds |
 | 4 | `lean` v1/v2: 0° tilt for **every** target | episode ended on a fall while every step paid > 0: a fall lost the rest of the episode, so "stay flat" was the only safe policy | never terminate as a penalty; tracking reward ≤ 0 |
+| 6 | Optuna's best `getup_gentle` scored 0.90 | it lowered `energy_w` from 0.25 to 0.02 — the success metric did not measure gentleness | rejected; picked the best trial that kept the weights ([05](05-tune-with-optuna.md)) |
 | 5 | `lean` v3: still 0° | getting onto the "kickstand" from flat is a precise manoeuvre exploration does not find | open — curriculum / two-phase ideas in [docs/13](../13-next-steps.md) |
 
 Before blaming PPO for #4/#5 we checked the **physics**: a probe holding fixed joint poses from

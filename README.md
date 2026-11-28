@@ -11,9 +11,9 @@
 ## What it does
 - **Gets up by itself.** Knock it over and it detects the fall, waits until it is still, and levers
   itself back onto its base with the arm. In simulation the firmware's own code does this in
-  **0.7 s median, 95 % of the time on the first try** (see [results](#results)).
-- **A catalogue of learned skills** (each a separate policy): get up, gentle get up, lie down, wave
-  and lean (balancing on the edge of its base: tilt your phone and it leans with you).
+  **0.7 s median, 93 % of the time** on the as-built robot (see [results](#results)).
+- **A catalogue of learned skills** (each a separate policy): get up, gentle get up, wave and lie
+  down; lean (tilt mode) is built end to end but no policy has learned it yet.
 - **Phone app** (Expo, iOS/Android): live 2-D twin, skill buttons, tilt mode, a get-up stopwatch,
   stats, Wi-Fi and calibration. Works against the real robot or the simulator.
 - **Runs from your computer's USB port** — no battery for the bench build. The current budget of a
@@ -83,19 +83,23 @@ docs/       this guide
 ```
 
 ## Results
-Measured in randomised simulation (masses ±15 %, friction 0.5–1.1, servo strength ±25 %, latency
-6–26 ms, IMU noise/bias/mount error, a USB cable tugging the base). Regenerate with
-`./scripts/train-all.sh`; the numbers live in [`policies/metrics/`](policies/metrics) and
-[`policies/manifest.toml`](policies/manifest.toml).
+Measured in randomised simulation on the **as-built CAD geometry** (masses ±15 %, friction 0.5–1.1,
+servo strength ±25 %, latency 6–26 ms, IMU noise/bias/mount error, a USB cable tugging the base),
+200 robots per number. Regenerate with `./scripts/train-all.sh`; the numbers live in
+[`policies/metrics/`](policies/metrics) and [`policies/manifest.toml`](policies/manifest.toml).
 
-| Skill | Float policy | Integer policy (robot) | Firmware-in-the-loop | Notes |
+| Skill | Float policy | Integer policy (robot) | Firmware-in-the-loop | Status |
 |---|---|---|---|---|
-| Get up | 96.5 % · 0.72 s median | 96.0 % | 95.5 % auto get-up · 0.72 s median | 200 / 200 / 44 episodes, 0 brown-outs |
+| Get up | 93 % · 0.74 s median | 93.5 % | 93 % auto get-up · 0.68 s | shipped, below its 95 % bar → *experimental* |
+| Gentle get up | 91 % | 89.5 % | 30 / 30 | shipped, *experimental* (bar 90 %) |
+| Wave | 97 % | 97 % | 20 / 20 | **catalogue** |
+| Lie down | 46.5 % | 45 % | 16 / 20 | shipped, *experimental* — always the right side, often too fast |
+| Lean (tilt mode) | 8 % | — | — | not shipped — [open problem](docs/13-next-steps.md) |
 
-Other skills: see the manifest — a skill only enters the default catalogue when both its float and
-integer versions clear its success bar. **Nothing has run on a real robot yet**: the bench
-bring-up is the next step ([03](docs/03-wiring-bench.md) → [05](docs/05-calibrate.md) →
-[08](docs/08-deploy-policy.md)).
+On the geometry before the CAD, get up reached 96.5 % / 96 % / 95.5 %. Every step of how these were
+trained — including the six reward bugs — is in the [training guide](docs/training/README.md).
+**Nothing has run on a real robot yet**: the bench bring-up is next ([03](docs/03-wiring-bench.md) →
+[05](docs/05-calibrate.md) → [08](docs/08-deploy-policy.md)).
 
 ## Credits
 Inspired by a reel of a 2-servo robot teaching itself to stand (ESP32-C3 + MG90S + MPU6050).

@@ -11,10 +11,10 @@
 ## Qué hace
 - **Se levanta solo.** Lo tumbas, detecta la caída, espera a quedarse quieto y usa el brazo como
   palanca para volver a su base. En simulación, el mismo código del firmware lo logra en
-  **0,7 s de mediana, el 95 % de las veces al primer intento**.
+  **0,7 s de mediana, el 93 % de las veces** en el robot tal como quedó en el CAD.
 - **Catálogo de habilidades aprendidas** (una política por habilidad): levantarse, levantarse
-  suave, acostarse, saludar e inclinarse (equilibrio sobre el borde de la base: inclinas el
-  teléfono y el robot se inclina contigo).
+  suave, saludar y acostarse; inclinarse (modo inclinación con el teléfono) está listo de punta a
+  punta pero ninguna política lo ha aprendido todavía.
 - **App móvil** (Expo, iOS/Android): gemelo digital 2-D en vivo, botones de habilidades, modo
   inclinación, cronómetro de levantadas, estadísticas, Wi-Fi y calibración. Funciona con el robot
   real o con el simulador.
@@ -36,6 +36,13 @@ La guía completa está en inglés en [`docs/`](docs/00-overview.md): materiales
 cableado en el banco (antes de imprimir nada), flasheo, calibración, simulación, entrenamiento,
 despliegue, app, impresión y ensamblaje, identificación del sistema, solución de problemas y
 siguientes pasos (batería, Isaac Lab / MJX en GPU).
+
+## Entrenamiento
+La [guía de entrenamiento](docs/training/README.md) (en inglés) explica paso a paso cómo entrenar,
+ver el aprendizaje (TensorBoard, visor en vivo de MuJoCo, cuadrículas de robots), evaluar, ajustar
+con Optuna y depurar recompensas.
+
+![aprendiendo a levantarse](docs/images/progress-getup.gif)
 
 ## Inicio rápido (sin hardware)
 ```bash

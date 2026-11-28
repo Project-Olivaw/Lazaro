@@ -32,8 +32,8 @@ This runs **the Rust firmware core** (`firmware/lazaro-sitl` wraps `lazaro-core`
 automatically) against MuJoCo: MuJoCo sends raw IMU counts, the core decides and returns servo
 targets, exactly as on the chip. Each episode boots the robot (gyro calibration, staggered wake),
 flicks it over, and checks that it detects the fall and gets up by itself — the supervisor, the
-limiter and the integer policy together. Result on the shipped policy: 95.5 % of 44 knock-overs,
-median 0.72 s, no faults.
+limiter and the integer policy together. Result on the shipped policy and the as-built geometry:
+93 % of 44 knock-overs, median 0.68 s, no faults (95.5 % on the pre-CAD geometry).
 
 ## A simulated robot for the app
 ```bash

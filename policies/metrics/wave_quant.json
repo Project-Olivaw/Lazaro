@@ -2,10 +2,10 @@
   "brownouts": 0,
   "episodes": 200,
   "policy": "quantized",
-  "return_median": 266.9082253129385,
-  "return_p90": 344.88356761644303,
-  "rms_error_deg_median": 5.191662551536558,
-  "rms_error_deg_p90": 8.303251830474204,
+  "return_median": 266.2845005260086,
+  "return_p90": 345.5824327046746,
+  "rms_error_deg_median": 5.770972097783977,
+  "rms_error_deg_p90": 8.917384414303113,
   "skill": "wave",
-  "success_rate": 0.94
+  "success_rate": 0.97
 }

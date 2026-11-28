@@ -13,7 +13,11 @@ uv run lazaro --help
 | `check-model` | masses, COM, stability margin, torque budget from `hardware/params.toml` |
 | `codegen` | `params.toml` → `firmware/lazaro-params/src/lib.rs` |
 | `fixtures` | golden files in `fixtures/` (limiter, observation, protocol, skills) |
-| `train <skill>` | PPO (`configs/<skill>.toml`) → `runs/<skill>/<stamp>/` |
+| `train <skill> [--init zip] [--config toml]` | PPO → `runs/<skill>/<stamp>/` (TensorBoard, eval videos, `best.zip`, `run.toml`) |
+| `watch <skill>` | live viewer following the newest checkpoint (macOS: `uv run mjpython -m lazaro_sim.cli watch getup`) |
+| `grid <skill> [--progress]` | many randomised robots in one video; rows = checkpoints with `--progress` |
+| `curves` · `progress` · `diagnose` | learning curves → PNG · success vs. steps · per-episode failure modes |
+| `tune <skill> [--init zip]` | Optuna study (`runs/optuna.db`, `uv run optuna-dashboard sqlite:///runs/optuna.db`) |
 | `eval <skill> [--quantized] [--write]` | success metrics over randomised episodes → `policies/metrics/` |
 | `export [skills…] [--manifest-only]` | quantise → `policies/`, firmware module, fixture, manifest |
 | `render <skill> [--quantized] [--model zip]` | GIF/MP4 into `docs/images/` |
@@ -29,5 +33,7 @@ Layout: `params.py` (typed params) · `model.py` (MJCF) · `servo.py` `sensors.p
 `limits.py` `fixed.py` `quant.py` (the integer contract shared with Rust) · `envs/` (skills) ·
 `train.py` `evaluate.py` `export.py` `codegen.py` `fixtures.py` · `proto.py` `link.py` `sitl.py`
 `sim_server.py` `hil.py` `twin.py` `logger.py` `sysid.py` `render.py`.
+
+Full guide: [`docs/training/`](../docs/training/README.md).
 
 Gate: `uv run ruff check src tests && uv run pyright && uv run pytest`.
