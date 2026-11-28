@@ -26,9 +26,19 @@ and 14° for both joints together per 20 ms tick.
 | `wave` | standing; command = (sin φ, cos φ, amplitude) | arm J2 tracking the wave; staying up; J1 calm | no fall, RMS error < 12° |
 | `lean` | standing; command = target tilt (× 30°), changing every 1.5–3 s | tilt tracking (linear + precise term); − spin; − fall | no fall, RMS error < 8° |
 
-A lesson paid for during development: `lie_down` first used a Gaussian on the distance to 90°. At
-0° that reward is flat, so the policy never discovered that tipping pays and stood still forever.
-A linear progress term fixed it. **Look at your reward at the start state.**
+### Reward lessons paid for while building this
+1. **Check the reward at the start state.** `lie_down` v1 used a Gaussian on the distance to 90°:
+   flat at 0°, so the policy never discovered that tipping pays and stood still for 1.5 M steps.
+2. **A clipped progress term can pay for the wrong thing.** v2's progress was clipped at 1.1 —
+   flipping upside down (≈ 170°) earned as much as lying on the side, and propping itself on the
+   arm at 48° was a comfortable local optimum. The fix peaks exactly at the goal.
+3. **Reward the end state continuously.** v2 reached the side but kept flailing; the discrete
+   "lying *and* still" bonus was never found. v3 pays stillness smoothly near the goal.
+4. **Termination + positive per-step reward = survival bias.** `lean` v1/v2 ended the episode on a
+   fall while every step earned a positive reward, so a fall cost the whole rest of the episode
+   and "stay flat" was the only safe policy — it never leaned, at any target. The physics allowed
+   it (a probe found propped poses at every angle from −85° to +105°). v3 never terminates and its
+   tracking term is ≤ 0.
 
 ## Domain randomisation (`randomization.py`)
 Masses ±15 %, COM ±3 mm, friction 0.5–1.1, servo stall torque ±25 %, gain ±35 %, deadband ±60 %,
