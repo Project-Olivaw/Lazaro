@@ -125,7 +125,9 @@ class LieDown(Skill):
         # Dense progress towards the commanded side (no flat region at upright: the old Gaussian on
         # the distance to 90° had no gradient there and the policy never tipped), plus a bonus for
         # resting there. Speed is only penalised above 3 rad/s: a tip must be allowed to start.
-        progress = float(np.clip(self.side * pitch / (90.0 * DEG), -0.5, 1.1))
+        # Peaks at exactly 90° on the commanded side and falls off beyond it: an earlier clipped
+        # version paid as much for flipping upside down (≈170°) as for lying on the side.
+        progress = 1.0 - min(abs(pitch - target), math.pi) / (90.0 * DEG)
         r = progress + 0.5 * math.exp(-(((pitch - target) / 0.3) ** 2))
         if lying:
             r += 1.0
