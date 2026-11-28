@@ -180,6 +180,7 @@ def main(argv: list[str] | None = None) -> None:
     tu.add_argument("--eval-freq", type=int, default=250_000)
     tu.add_argument("--eval-episodes", type=int, default=20)
     tu.add_argument("--study", help="study name (default: the skill)")
+    tu.add_argument("--init", type=Path, help="every trial fine-tunes these weights instead of starting from scratch")
     tu.set_defaults(func=_lazy("lazaro_sim.tune", "cli"))
 
     k = sub.add_parser("check-model", help="print the model's masses, COM and support margins")

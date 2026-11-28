@@ -1,6 +1,7 @@
 """`lazaro tune <skill>` — hyper-parameter and reward-weight search with Optuna.
 
-Each trial trains a short PPO run (`--timesteps`, default 1.5 M) with sampled settings, is evaluated
+Each trial trains a short PPO run (`--timesteps`, default 1.5 M; from scratch, or fine-tuning the
+`--init` weights) with sampled settings, is evaluated
 every `--eval-freq` steps on fresh randomised robots, and reports that success rate to Optuna.
 A median pruner stops trials that are clearly worse than the others at the same point — most of
 the budget goes to promising settings. The objective is the **deterministic eval success** (what the
@@ -20,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import dataclasses
+from pathlib import Path
 from typing import Any
 
 import tomli_w
@@ -53,7 +55,9 @@ def space(trial: Any, base: TrainConfig) -> TrainConfig:
     )
 
 
-def objective_factory(skill: str, timesteps: int, eval_freq: int, eval_episodes: int, subprocess_envs: bool):
+def objective_factory(
+    skill: str, timesteps: int, eval_freq: int, eval_episodes: int, subprocess_envs: bool, init: Path | None = None
+):
     """The function Optuna calls once per trial."""
     import optuna
 
@@ -70,7 +74,15 @@ def objective_factory(skill: str, timesteps: int, eval_freq: int, eval_episodes:
                 raise optuna.TrialPruned()
 
         out = RUNS_DIR / skill / "tune" / f"trial-{trial.number:03d}"
-        train(cfg, timesteps=timesteps, out=out, report=report, subprocess_envs=subprocess_envs, mark_latest=False)
+        train(
+            cfg,
+            timesteps=timesteps,
+            out=out,
+            init=init,
+            report=report,
+            subprocess_envs=subprocess_envs,
+            mark_latest=False,
+        )
         trial.set_user_attr("run_dir", str(out))
         return best[0]
 
@@ -85,6 +97,7 @@ def tune(
     eval_episodes: int,
     study_name: str | None = None,
     subprocess_envs: bool = True,
+    init: Path | None = None,
 ) -> dict[str, Any]:
     """Run (or continue) the study; write the best config; return its summary."""
     import optuna
@@ -99,7 +112,7 @@ def tune(
         pruner=optuna.pruners.MedianPruner(n_startup_trials=3, n_warmup_steps=eval_freq),
     )
     study.optimize(
-        objective_factory(skill, timesteps, eval_freq, eval_episodes, subprocess_envs),
+        objective_factory(skill, timesteps, eval_freq, eval_episodes, subprocess_envs, init),
         n_trials=trials,
         gc_after_trial=True,
     )
@@ -119,4 +132,4 @@ def tune(
 
 def cli(a: argparse.Namespace) -> None:
     """`lazaro tune`."""
-    tune(a.skill, a.trials, a.timesteps, a.eval_freq, a.eval_episodes, a.study)
+    tune(a.skill, a.trials, a.timesteps, a.eval_freq, a.eval_episodes, a.study, init=a.init)
