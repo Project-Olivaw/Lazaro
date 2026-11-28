@@ -27,6 +27,7 @@ def test_same_seed_same_episode():
     ob, _ = b.reset(seed=42)
     assert np.array_equal(oa, ob)
     act = np.array([0.3, -0.5], dtype=np.float32)
+    ra = rb = 0.0
     for _ in range(20):
         oa, ra, *_ = a.step(act)
         ob, rb, *_ = b.step(act)

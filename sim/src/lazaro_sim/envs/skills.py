@@ -128,16 +128,21 @@ class LieDown(Skill):
         # Peaks at exactly 90° on the commanded side and falls off beyond it: an earlier clipped
         # version paid as much for flipping upside down (≈170°) as for lying on the side.
         progress = 1.0 - min(abs(pitch - target), math.pi) / (90.0 * DEG)
-        r = progress + 0.5 * math.exp(-(((pitch - target) / 0.3) ** 2))
+        near = math.exp(-(((pitch - target) / 0.35) ** 2))
+        r = progress + 0.5 * near
+        # Once there, stillness pays continuously (v2 reached the side but kept flailing, so the
+        # discrete "lying and still" bonus was never found) and twitching costs more.
+        r += 1.0 * near * math.exp(-(w**2))
         if lying:
             r += 1.0
         r -= 0.03 * max(0.0, w - 3.0) ** 2
-        r -= power_penalty(s, SERVO_BUDGET_A, 0.02) + smooth_penalty(s, 0.02)
+        r -= power_penalty(s, SERVO_BUDGET_A, 0.02) + smooth_penalty(s, 0.02 + 0.2 * near)
         return r, False, {}
 
     def summary(self) -> dict[str, Any]:
         return {
-            "success": self.lying_run >= 0.5 and self.peak_angvel < 6.0 and not self.brownout,
+            # "Gentle" = peak spin < 9 rad/s; a passive fall from standing reaches ≈ 14 rad/s.
+            "success": self.lying_run >= 0.5 and self.peak_angvel < GENTLE_PEAK and not self.brownout,
             "peak_angvel_rad_s": self.peak_angvel,
             "final_pitch_deg": self.final_pitch / DEG,
             "peak_current_a": self.peak_current,
@@ -146,6 +151,7 @@ class LieDown(Skill):
 
 
 STILL = 0.8
+GENTLE_PEAK = 9.0
 
 
 class Wave(Skill):

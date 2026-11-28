@@ -12,7 +12,7 @@ def _cmd_train(a: argparse.Namespace) -> None:
     from lazaro_sim.train import TrainConfig, train
 
     cfg = TrainConfig.load(a.skill)
-    print(train(cfg, timesteps=a.timesteps))
+    print(train(cfg, timesteps=a.timesteps, init=a.init))
 
 
 def _cmd_eval(a: argparse.Namespace) -> None:
@@ -54,6 +54,7 @@ def main(argv: list[str] | None = None) -> None:
     t = sub.add_parser("train", help="train a skill with PPO")
     t.add_argument("skill", choices=list(SKILLS))
     t.add_argument("--timesteps", type=int)
+    t.add_argument("--init", type=Path, help="fine-tune from this SB3 zip instead of starting from scratch")
     t.set_defaults(func=_cmd_train)
 
     e = sub.add_parser("eval", help="success rate + metrics over randomised episodes")

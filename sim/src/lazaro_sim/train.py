@@ -52,7 +52,7 @@ class TrainConfig:
         return TrainConfig(**raw)
 
 
-def train(cfg: TrainConfig, timesteps: int | None = None, out: Path | None = None) -> Path:
+def train(cfg: TrainConfig, timesteps: int | None = None, out: Path | None = None, init: Path | None = None) -> Path:
     """Train and return the path of the final model zip."""
     torch.set_num_threads(1)
     stamp = time.strftime("%Y%m%d-%H%M%S")
@@ -81,6 +81,9 @@ def train(cfg: TrainConfig, timesteps: int | None = None, out: Path | None = Non
         device="cpu",
         verbose=1,
     )
+    if init is not None:
+        # Fine-tune: start from an earlier run's weights (same network shape), keep this config.
+        model.set_parameters(str(init), exact_match=True, device="cpu")
     ckpt = CheckpointCallback(save_freq=max(1, 500_000 // cfg.n_envs), save_path=str(run_dir / "ckpt"))
     model.learn(total_timesteps=timesteps or cfg.total_timesteps, callback=ckpt, progress_bar=False)
     final = run_dir / "final.zip"
