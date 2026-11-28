@@ -14,8 +14,8 @@ pub const AUTO_AFTER_LIE_DOWN_MS: u32 = 3000;
 pub const GETUP_TIMEOUT_MS: u32 = 6000;
 /// Failed attempts in a row before giving up (protects the MG90S from stalling forever).
 pub const MAX_GETUP_ATTEMPTS: u8 = 3;
-/// Lie-down: lying and quiet this long ⇒ done.
-pub const LIE_DONE_MS: u32 = 500;
+/// Lie-down: tipped beyond 60° this long ⇒ done (the policy hands over to `Fallen`).
+pub const LIE_DONE_MS: u32 = 200;
 /// Lie-down gives up after this.
 pub const LIE_TIMEOUT_MS: u32 = 5000;
 /// Wave ends by itself after this.

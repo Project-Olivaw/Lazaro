@@ -1,15 +1,15 @@
 {
   "brownouts": 0,
   "episodes": 200,
-  "final_pitch_deg_median": -6.41041365147793,
-  "final_pitch_deg_p90": 94.70224311934774,
-  "peak_angvel_rad_s_median": 12.130529603061039,
-  "peak_angvel_rad_s_p90": 15.81915321007151,
-  "peak_current_a_median": 0.3353421786871293,
-  "peak_current_a_p90": 1.2710096846877348,
+  "final_pitch_deg_median": 1.0173926065132057,
+  "final_pitch_deg_p90": 99.58331211414192,
+  "peak_angvel_rad_s_median": 12.579361631450439,
+  "peak_angvel_rad_s_p90": 16.082099177937042,
+  "peak_current_a_median": 0.3221542301940371,
+  "peak_current_a_p90": 1.2912455995075502,
   "policy": "float",
-  "return_median": 154.05994359163736,
-  "return_p90": 239.17241520978902,
+  "return_median": 138.12753726918868,
+  "return_p90": 223.26640875124272,
   "skill": "lie_down",
   "success_rate": 0.0
 }

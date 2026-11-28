@@ -1,6 +1,6 @@
 # PPO hyper-parameters for one skill. Read by `uv run lazaro train getup`.
 skill = "lie_down"
-total_timesteps = 6_000_000
+total_timesteps = 4_000_000
 n_envs = 8
 n_steps = 512
 batch_size = 2048

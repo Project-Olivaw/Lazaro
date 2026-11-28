@@ -137,7 +137,9 @@ impl Core {
         };
         match skill {
             LIE_DOWN => {
-                if self.sense.tipped() && self.sense.quiet() {
+                // The policy owns the tip; once it is over (tipped this long) the supervisor holds
+                // the servos in `Fallen` and the robot settles by itself (sim: episode ends on arrival).
+                if self.sense.tipped() {
                     let t0 = *done_since.get_or_insert(now);
                     if since(now, t0) >= LIE_DONE_MS {
                         self.events.push(now, EventKind::SkillDone, i32::from(skill));

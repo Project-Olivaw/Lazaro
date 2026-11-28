@@ -94,7 +94,13 @@ class GetUpGentle(GetUp):
 
 
 class LieDown(Skill):
-    """From standing, lower itself onto the commanded side without slamming."""
+    """From standing, tip over onto the commanded side without slamming.
+
+    The policy owns only the dynamic phase: the episode ends when the robot arrives (tipped beyond
+    `ARRIVE_DEG` on the commanded side). Holding still afterwards is the firmware supervisor's job
+    (`Fallen` holds the servos). v1–v3 tried to learn "arrive *and* lie still" in one reward and
+    never stopped twitching once there (0 % three times) — see docs/07-train.md.
+    """
 
     name = "lie_down"
     title = "Lie down"
@@ -105,8 +111,10 @@ class LieDown(Skill):
         self.peak_angvel = 0.0
         self.peak_current = 0.0
         self.brownout = False
-        self.lying_run = 0.0
+        self.arrived = False
+        self.wrong_side = False
         self.final_pitch = 0.0
+        self.prev_phi: float | None = None
         return Pose(float(rng.uniform(-3.0, 3.0)) * DEG, _random_joints(rng, 30.0))
 
     def command(self, t: float) -> tuple[float, float, float]:
@@ -119,30 +127,28 @@ class LieDown(Skill):
         self.peak_current = max(self.peak_current, s.servo_current_a)
         self.brownout |= s.brownout
         self.final_pitch = pitch
-        target = self.side * 90.0 * DEG
-        lying = abs(pitch - target) < 20.0 * DEG and w < STILL
-        self.lying_run = self.lying_run + self.dt if lying else 0.0
-        # Dense progress towards the commanded side (no flat region at upright: the old Gaussian on
-        # the distance to 90° had no gradient there and the policy never tipped), plus a bonus for
-        # resting there. Speed is only penalised above 3 rad/s: a tip must be allowed to start.
-        # Peaks at exactly 90° on the commanded side and falls off beyond it: an earlier clipped
-        # version paid as much for flipping upside down (≈170°) as for lying on the side.
-        progress = 1.0 - min(abs(pitch - target), math.pi) / (90.0 * DEG)
-        near = math.exp(-(((pitch - target) / 0.35) ** 2))
-        r = progress + 0.5 * near
-        # Once there, stillness pays continuously (v2 reached the side but kept flailing, so the
-        # discrete "lying and still" bonus was never found) and twitching costs more.
-        r += 1.0 * near * math.exp(-(w**2))
-        if lying:
-            r += 1.0
-        r -= 0.03 * max(0.0, w - 3.0) ** 2
-        r -= power_penalty(s, SERVO_BUDGET_A, 0.02) + smooth_penalty(s, 0.02 + 0.2 * near)
+        # Potential-based shaping (does not change the optimum) + a time cost: every step is ≤ 0
+        # apart from progress, so arriving early is never "worse" than dawdling (no survival bias).
+        phi = float(np.clip(self.side * pitch / (ARRIVE_DEG * DEG), -1.0, 1.0))
+        r = (phi - (self.prev_phi if self.prev_phi is not None else phi)) * 5.0 - 0.05
+        self.prev_phi = phi
+        r -= 0.05 * max(0.0, w - 4.0) ** 2
+        r -= power_penalty(s, SERVO_BUDGET_A, 0.02) + smooth_penalty(s, 0.02)
+        if self.side * pitch >= ARRIVE_DEG * DEG:
+            self.arrived = True
+            r += 5.0 - 0.5 * max(0.0, w - GENTLE_PEAK)
+            return r, True, {}
+        if self.side * pitch <= -60.0 * DEG:
+            self.wrong_side = True
+            return r - 5.0, True, {}
         return r, False, {}
 
     def summary(self) -> dict[str, Any]:
         return {
             # "Gentle" = peak spin < 9 rad/s; a passive fall from standing reaches ≈ 14 rad/s.
-            "success": self.lying_run >= 0.5 and self.peak_angvel < GENTLE_PEAK and not self.brownout,
+            "success": self.arrived and self.peak_angvel < GENTLE_PEAK and not self.brownout,
+            "arrived": self.arrived,
+            "wrong_side": self.wrong_side,
             "peak_angvel_rad_s": self.peak_angvel,
             "final_pitch_deg": self.final_pitch / DEG,
             "peak_current_a": self.peak_current,
@@ -150,6 +156,7 @@ class LieDown(Skill):
         }
 
 
+ARRIVE_DEG = 70.0
 STILL = 0.8
 GENTLE_PEAK = 9.0
 
