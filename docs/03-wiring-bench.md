@@ -19,7 +19,9 @@ Schematic: [`hardware/schematics/schematic.svg`](../hardware/schematics/schemati
 ## Step 1 — the IMU
 ![step 1](../hardware/schematics/01-imu.png)
 
-- Solder headers to the S2 Mini and the IMU.
+- Solder headers to the S2 Mini and the IMU. For the printed robot the S2 Mini sits *under*
+  servo 1, so use **right-angle headers or solder the wires directly** to the board
+  ([10](10-print-and-assemble.md)); upright headers are fine for the bench.
 - **NCS → 3V3** selects I2C on the MPU-6500/9250 (floating NCS = flaky or missing IMU).
   **AD0/SDO → GND** sets address `0x68`. On a GY-91 also tie `CSB` → `3V3` (the BMP280's I2C mode).
 - Flash the firmware ([04](04-flash-firmware.md)), open `./scripts/monitor.sh`. The boot log
