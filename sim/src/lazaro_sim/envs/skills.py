@@ -252,12 +252,13 @@ class Lean(Skill):
         fell = abs(s.sim.pitch) > 70.0 * DEG
         self.fell |= fell
         w = float(np.linalg.norm(s.sim.base_angvel))
-        # Linear term keeps a gradient all the way out to ±30°; the narrow one rewards precision.
-        r = 1.0 - min(abs(err) / (40.0 * DEG), 1.0) + 0.5 * math.exp(-((err / 0.06) ** 2)) - 0.02 * w * w
+        # v1/v2 terminated on a fall while every step paid a positive reward: ending early cost the
+        # whole rest of the episode, so "stay flat" was the only safe policy and it never leaned.
+        # v3: never terminate; the tracking term is ≤ 0 (−1 per 30° of error, capped at −2), so a
+        # fall simply keeps costing until the episode ends, and staying flat is not free.
+        r = -min(abs(err), 60.0 * DEG) / (30.0 * DEG) + 0.5 * math.exp(-((err / 0.06) ** 2)) - 0.02 * w * w
         r -= power_penalty(s, SERVO_BUDGET_A, 0.02) + smooth_penalty(s, 0.02)
-        if fell:
-            r -= 3.0
-        return r, fell, {}
+        return r, False, {}
 
     def summary(self) -> dict[str, Any]:
         rms = math.sqrt(self.err_sum / max(1, self.n)) / DEG
