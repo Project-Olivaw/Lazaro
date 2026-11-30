@@ -115,11 +115,13 @@ def espflash(port: str, elf: str) -> tuple[int, str]:
         "--no-stub",
         elf,
     ]
-    say("flashing (no stub: slower but reliable over the S2's ROM USB, ~1 min)")
+    say("flashing (no stub: slower but reliable over the S2's ROM USB, ~1 min) — don't press RST meanwhile")
     p = subprocess.run(cmd, capture_output=True, text=True)
     out = p.stdout + p.stderr
+    quirk = "FlashEnd" in out  # benign with --no-stub: the image is written (see the module docstring)
     for line in out.splitlines():
-        if any(k in line for k in ("Chip type", "Flash size", "MAC address", "App/part", "Error", "×", "╰")):
+        keep = ("Chip type", "Flash size", "MAC address", "App/part")
+        if any(k in line for k in keep) or (not quirk and any(k in line for k in ("Error", "×", "╰"))):
             print("   " + line.strip())
     return p.returncode, out
 
@@ -137,7 +139,7 @@ def flash(elf: str) -> None:
     if not written:
         sys.exit("flashing failed — see the lines above (docs/04-flash-firmware.md → troubleshooting)")
     if code != 0:
-        say("image written (the ROM's final FlashEnd reply is a known quirk with --no-stub)")
+        say("image written ✓ (the ROM answered its usual harmless FlashEnd quirk — not an error)")
     say("rebooting into the new firmware (internal watchdog reset)…")
     subprocess.run(
         ["espflash", "reset", "--chip", "esp32s2", "--port", port, "--before", "no-reset", "--after", "watchdog-reset"],

@@ -55,11 +55,15 @@ While the Lázaro firmware runs, `flash.sh`:
 |---|---|---|
 | `Timeout while running MemData command` | espflash's flasher *stub* does not upload reliably over the S2's ROM USB | always `--no-stub` |
 | `Failed to connect to the device` although the port is listed | after a failed command the ROM keeps enumerating but stops answering; each reset allows one command | one espflash command per download-mode session; if the ROM is stale it asks for one fresh boot dance and retries once |
-| `Error while running FlashEnd command · Other (0x1)` at the very end | a ROM quirk with `--no-stub`; the image *is* written | treated as success, then the watchdog reset |
+| `Error while running FlashEnd command · Other (0x1)` at the very end | a ROM quirk with `--no-stub`; the image *is* written (seen on both S2 revisions, v0.0 and v1.0) | treated as success (printed as a note, not an error), then the watchdog reset |
 | robot does not reappear after flashing | it stayed in the ROM | the script asks you to press **RST** once and waits |
 
 `scripts/flash_s2.py` holds the logic (it uses USB vendor/product IDs, not port names); run it
 with `uv run --project sim python scripts/flash_s2.py <elf>`.
+
+**Don't press RST while it flashes** — only when the script says `press RST once`. A press
+mid-write leaves a half-written image (harmless: boot dance and flash again). After a manual RST the
+status says `reset poweron`; after the script's own reboot it says `reset software`.
 
 ## What you should see
 `./scripts/monitor.sh` (or `./scripts/check.sh` for a one-shot test):
