@@ -23,13 +23,20 @@ pub struct Settings {
 
 impl Default for Settings {
     fn default() -> Self {
-        Self { trims_us: [0, 0], mount_q14: MOUNT_Q14, auto_getup: true, leveled: false }
+        Self {
+            trims_us: [0, 0],
+            mount_q14: MOUNT_Q14,
+            auto_getup: true,
+            leveled: false,
+        }
     }
 }
 
 fn checksum(b: &[u8]) -> u32 {
     // FNV-1a.
-    b.iter().fold(0x811c_9dc5u32, |h, x| (h ^ u32::from(*x)).wrapping_mul(0x0100_0193))
+    b.iter().fold(0x811c_9dc5u32, |h, x| {
+        (h ^ u32::from(*x)).wrapping_mul(0x0100_0193)
+    })
 }
 
 impl Settings {
@@ -76,6 +83,11 @@ impl Settings {
                 o += 4;
             }
         }
-        Some(Self { trims_us: [i16_at(5), i16_at(7)], mount_q14: mount, auto_getup: b[o] != 0, leveled: b[o + 1] != 0 })
+        Some(Self {
+            trims_us: [i16_at(5), i16_at(7)],
+            mount_q14: mount,
+            auto_getup: b[o] != 0,
+            leveled: b[o + 1] != 0,
+        })
     }
 }

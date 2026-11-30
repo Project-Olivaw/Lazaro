@@ -3,9 +3,9 @@
 use core::fmt::{self, Write};
 
 use lazaro_imu::calib::Averager;
+use lazaro_policy::PolicyRunner;
 use lazaro_policy::catalog::{self, GETUP, GETUP_GENTLE, LEAN, LIE_DOWN, WAVE};
 use lazaro_policy::command::CommandGen;
-use lazaro_policy::PolicyRunner;
 use lazaro_proto::encode;
 use lazaro_proto::{Calib, ClientMsg, Command, ErrCode, Fault, ParseError, parse};
 
@@ -22,7 +22,12 @@ impl Core {
     /// # Errors
     ///
     /// Only if `out` overflows.
-    pub fn handle_line(&mut self, now_ms: u32, line: &[u8], out: &mut impl Write) -> Result<bool, fmt::Error> {
+    pub fn handle_line(
+        &mut self,
+        now_ms: u32,
+        line: &[u8],
+        out: &mut impl Write,
+    ) -> Result<bool, fmt::Error> {
         self.now = now_ms;
         match parse(line) {
             Ok(ClientMsg::Ping) => encode::pong(out, now_ms).map(|()| true),
@@ -32,10 +37,18 @@ impl Core {
             }
             Ok(ClientMsg::Cmd { seq, cmd }) => {
                 let err = self.command(cmd);
-                if seq == 0 { Ok(false) } else { encode::ack(out, seq, err).map(|()| true) }
+                if seq == 0 {
+                    Ok(false)
+                } else {
+                    encode::ack(out, seq, err).map(|()| true)
+                }
             }
-            Err(ParseError::UnknownOp { seq }) if seq != 0 => encode::ack(out, seq, ErrCode::UnknownOp).map(|()| true),
-            Err(ParseError::BadArg { seq }) if seq != 0 => encode::ack(out, seq, ErrCode::BadArg).map(|()| true),
+            Err(ParseError::UnknownOp { seq }) if seq != 0 => {
+                encode::ack(out, seq, ErrCode::UnknownOp).map(|()| true)
+            }
+            Err(ParseError::BadArg { seq }) if seq != 0 => {
+                encode::ack(out, seq, ErrCode::BadArg).map(|()| true)
+            }
             Err(_) => Ok(false),
         }
     }
@@ -51,7 +64,14 @@ impl Core {
 
     /// Apply a command.
     pub fn command(&mut self, cmd: Command) -> ErrCode {
-        let powered = matches!(self.state, State::Idle { .. } | State::Skill { .. } | State::Fallen { .. } | State::GettingUp { .. } | State::Hil { .. });
+        let powered = matches!(
+            self.state,
+            State::Idle { .. }
+                | State::Skill { .. }
+                | State::Fallen { .. }
+                | State::GettingUp { .. }
+                | State::Hil { .. }
+        );
         let calibrating = matches!(self.state, State::Calibrating { .. });
         match cmd {
             Command::Limp => {
@@ -71,7 +91,11 @@ impl Core {
             }
             Command::Stop => {
                 if !powered {
-                    return if matches!(self.state, State::Fault(_)) { ErrCode::Fault } else { ErrCode::Busy };
+                    return if matches!(self.state, State::Fault(_)) {
+                        ErrCode::Fault
+                    } else {
+                        ErrCode::Busy
+                    };
                 }
                 self.state = State::Idle { goal: self.targets };
             }
@@ -81,7 +105,10 @@ impl Core {
                 self.effect(Effect::SaveSettings(self.settings));
             }
             Command::Input(p) => {
-                if let State::Skill { runner, last_input, .. } = &mut self.state {
+                if let State::Skill {
+                    runner, last_input, ..
+                } = &mut self.state
+                {
                     runner.set_input(p);
                     *last_input = self.now;
                 }
@@ -90,7 +117,9 @@ impl Core {
                 if !powered {
                     return ErrCode::Busy;
                 }
-                self.state = State::Idle { goal: lazaro_policy::limits::Limits::ROBOT.clamp(t) };
+                self.state = State::Idle {
+                    goal: lazaro_policy::limits::Limits::ROBOT.clamp(t),
+                };
             }
             Command::Calib(c) => return self.calib(&c, calibrating),
             Command::Wifi { ssid, pass } => self.effect(Effect::WifiConnect { ssid, pass }),
@@ -102,7 +131,10 @@ impl Core {
                         return ErrCode::Busy;
                     }
                     let runner = PolicyRunner::new(GETUP, None, self.targets, CommandGen::default());
-                    self.state = State::Hil { runner, last_act: self.now };
+                    self.state = State::Hil {
+                        runner,
+                        last_act: self.now,
+                    };
                 } else if matches!(self.state, State::Hil { .. }) {
                     self.state = State::Idle { goal: self.targets };
                 }
@@ -117,8 +149,12 @@ impl Core {
     }
 
     fn start_skill(&mut self, name: &str, a: i32, b: i32, powered: bool) -> ErrCode {
-        let Some(id) = catalog::id_of(name) else { return ErrCode::BadSkill };
-        let Some(entry) = catalog::entry(id) else { return ErrCode::Unavailable };
+        let Some(id) = catalog::id_of(name) else {
+            return ErrCode::BadSkill;
+        };
+        let Some(entry) = catalog::entry(id) else {
+            return ErrCode::Unavailable;
+        };
         if matches!(self.state, State::Fault(_)) {
             return ErrCode::Fault;
         }
@@ -132,8 +168,14 @@ impl Core {
                 None => return ErrCode::Unavailable,
             },
             LIE_DOWN | WAVE | LEAN if upright => {
-                let runner = PolicyRunner::new(id, Some(entry.policy), self.targets, CommandGen::new(id, a, b));
-                self.state = State::Skill { runner, started: self.now, last_input: self.now, done_since: None };
+                let runner =
+                    PolicyRunner::new(id, Some(entry.policy), self.targets, CommandGen::new(id, a, b));
+                self.state = State::Skill {
+                    runner,
+                    started: self.now,
+                    last_input: self.now,
+                    done_since: None,
+                };
             }
             _ => return ErrCode::Busy,
         }
@@ -144,21 +186,37 @@ impl Core {
         if calibrating {
             return ErrCode::Busy;
         }
-        let after = if matches!(self.state, State::Limp | State::Fault(_)) { After::Limp } else { After::Idle };
+        let after = if matches!(self.state, State::Limp | State::Fault(_)) {
+            After::Limp
+        } else {
+            After::Idle
+        };
         match c {
             Calib::Level | Calib::Gyro => {
                 if !self.imu_ok() {
                     return ErrCode::Unavailable;
                 }
-                let kind = if *c == Calib::Level { CalKind::Level } else { CalKind::Gyro };
-                self.state = State::Calibrating { kind, avg: Averager::default(), after, tries: 0 };
+                let kind = if *c == Calib::Level {
+                    CalKind::Level
+                } else {
+                    CalKind::Gyro
+                };
+                self.state = State::Calibrating {
+                    kind,
+                    avg: Averager::default(),
+                    after,
+                    tries: 0,
+                };
             }
             Calib::Trim { joint, us } => {
                 self.settings.trims_us[usize::from(*joint)] = (*us).clamp(-TRIM_MAX_US, TRIM_MAX_US) as i16;
             }
             Calib::Save => self.effect(Effect::SaveSettings(self.settings)),
             Calib::Clear => {
-                self.settings = Settings { auto_getup: self.settings.auto_getup, ..Settings::default() };
+                self.settings = Settings {
+                    auto_getup: self.settings.auto_getup,
+                    ..Settings::default()
+                };
                 self.effect(Effect::SaveSettings(self.settings));
             }
         }

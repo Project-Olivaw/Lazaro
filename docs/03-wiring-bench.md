@@ -16,6 +16,12 @@ computer. Pins are named by the **silkscreen labels** on the S2 Mini (`16`, `18`
 
 Schematic: [`hardware/schematics/schematic.svg`](../hardware/schematics/schematic.svg).
 
+## Step 0 — the board alone
+Plug the S2 Mini in (data cable, directly into the computer), `./scripts/flash.sh`
+([04](04-flash-firmware.md): the very first time it asks for one boot dance), then
+`./scripts/check.sh`. The LED blinks fast (8 Hz, "no IMU" fault) and the robot answers the ping.
+Type `wake` in `./scripts/monitor.sh`: the LED drops to 1 Hz — the link works both ways.
+
 ## Step 1 — the IMU
 ![step 1](../hardware/schematics/01-imu.png)
 

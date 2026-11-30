@@ -11,11 +11,23 @@ use lazaro_core::{Effect, Settings};
 fn acks_carry_errors() {
     let mut b = Bot::boot_ready();
     b.wake();
-    assert_eq!(b.cmd(1, "\"skill\",\"skill\":\"moonwalk\""), r#"{"t":"ack","seq":1,"ok":false,"err":"bad_skill"}"#);
-    assert_eq!(b.cmd(2, "\"dance\""), r#"{"t":"ack","seq":2,"ok":false,"err":"unknown_op"}"#);
-    assert_eq!(b.cmd(3, "\"auto\""), r#"{"t":"ack","seq":3,"ok":false,"err":"bad_arg"}"#);
+    assert_eq!(
+        b.cmd(1, "\"skill\",\"skill\":\"moonwalk\""),
+        r#"{"t":"ack","seq":1,"ok":false,"err":"bad_skill"}"#
+    );
+    assert_eq!(
+        b.cmd(2, "\"dance\""),
+        r#"{"t":"ack","seq":2,"ok":false,"err":"unknown_op"}"#
+    );
+    assert_eq!(
+        b.cmd(3, "\"auto\""),
+        r#"{"t":"ack","seq":3,"ok":false,"err":"bad_arg"}"#
+    );
     assert_eq!(b.cmd(0, "\"stop\""), "", "seq 0 = no ack");
-    assert_eq!(b.send(r#"{"t":"ping"}"#), format!("{{\"t\":\"pong\",\"ms\":{}}}", b.now));
+    assert_eq!(
+        b.send(r#"{"t":"ping"}"#),
+        format!("{{\"t\":\"pong\",\"ms\":{}}}", b.now)
+    );
     assert_eq!(b.send("not json"), "");
 }
 
@@ -47,7 +59,10 @@ fn trims_shift_pulses_and_are_clamped() {
 fn level_calibration_updates_the_mount() {
     let mut b = Bot::boot_ready();
     // Chip ~3° off: the robot is flat but the sensor reads a tilt.
-    let tilted = lazaro_policy::runner::ImuRaw { accel: [429, 0, 8181], gyro: [0, 0, 0] };
+    let tilted = lazaro_policy::runner::ImuRaw {
+        accel: [429, 0, 8181],
+        gyro: [0, 0, 0],
+    };
     b.cmd(1, "\"calib\",\"what\":\"level\"");
     assert_eq!(b.mode(), "calibrating");
     assert!(b.cmd(2, "\"wake\"").contains("busy"));
@@ -62,7 +77,12 @@ fn level_calibration_updates_the_mount() {
 
 #[test]
 fn settings_round_trip_and_reject_corruption() {
-    let s = Settings { trims_us: [12, -34], auto_getup: false, leveled: true, ..Settings::default() };
+    let s = Settings {
+        trims_us: [12, -34],
+        auto_getup: false,
+        leveled: true,
+        ..Settings::default()
+    };
     let bytes = s.to_bytes();
     assert_eq!(bytes.len(), SETTINGS_LEN);
     assert_eq!(Settings::from_bytes(&bytes), Some(s));

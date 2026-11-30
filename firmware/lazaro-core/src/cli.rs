@@ -48,7 +48,9 @@ fn on(s: Option<&str>) -> Option<bool> {
 /// Only if `out` overflows.
 pub fn translate(line: &str, out: &mut impl Write) -> Result<CliLine, fmt::Error> {
     let mut w = line.split_whitespace();
-    let Some(cmd) = w.next() else { return Ok(CliLine::Unknown) };
+    let Some(cmd) = w.next() else {
+        return Ok(CliLine::Unknown);
+    };
     let (a, b) = (w.next(), w.next());
     let head = "{\"t\":\"cmd\",\"seq\":1,\"op\":";
     match cmd {
@@ -57,8 +59,17 @@ pub fn translate(line: &str, out: &mut impl Write) -> Result<CliLine, fmt::Error
         "wake" | "limp" | "stop" | "bootloader" => write!(out, "{head}\"{cmd}\"}}")?,
         "getup" => write!(out, "{head}\"skill\",\"skill\":\"getup\"}}")?,
         "gentle" => write!(out, "{head}\"skill\",\"skill\":\"getup_gentle\"}}")?,
-        "lie" => write!(out, "{head}\"skill\",\"skill\":\"lie_down\",\"a\":{}}}", int(a).unwrap_or(1))?,
-        "wave" => write!(out, "{head}\"skill\",\"skill\":\"wave\",\"a\":{},\"b\":{}}}", int(a).unwrap_or(0), int(b).unwrap_or(0))?,
+        "lie" => write!(
+            out,
+            "{head}\"skill\",\"skill\":\"lie_down\",\"a\":{}}}",
+            int(a).unwrap_or(1)
+        )?,
+        "wave" => write!(
+            out,
+            "{head}\"skill\",\"skill\":\"wave\",\"a\":{},\"b\":{}}}",
+            int(a).unwrap_or(0),
+            int(b).unwrap_or(0)
+        )?,
         "lean" => match int(a) {
             Some(p) => write!(out, "{head}\"skill\",\"skill\":\"lean\",\"a\":{p}}}")?,
             None => return Ok(CliLine::Unknown),

@@ -2,7 +2,10 @@
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| No USB port appears | charge-only cable; firmware not running | data cable; boot dance (hold 0, tap RST, release 0) |
+| No USB port appears (the LED may still glow) | charge-only cable; a hub; firmware without USB | a data cable straight into the Mac; boot dance (hold 0, tap RST, release 0); `./scripts/check.sh` |
+| `Timeout while running MemData command` | espflash's stub over the S2's ROM USB | use `./scripts/flash.sh` (it flashes with `--no-stub`) |
+| `Failed to connect` but the port is listed | the ROM answers one command per reset | one fresh boot dance; `flash.sh` retries once by itself |
+| `FlashEnd … Other (0x1)` at the end of flashing | ROM quirk with `--no-stub`; the image was written | nothing — `flash.sh` reboots the chip with a watchdog reset |
 | `imu: not found` | SDA/SCL swapped; NCS floating; no 3V3 | SDA → 33, SCL → 35; **NCS → 3V3**; AD0 → GND |
 | `imu: not found (UnknownChip(0x58))` | you wired the GY-91's BMP280 address… or a different chip | the firmware accepts WHO_AM_I 0x70 / 0x71 / 0x73 / 0x68 |
 | Robot resets when the servos move; `reset: brownout` | USB port/cable cannot supply the peak | capacitor polarity & size; shorter, thicker cable; another port (USB-C ports give more); a powered hub |

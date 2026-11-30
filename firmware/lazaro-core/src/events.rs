@@ -59,7 +59,10 @@ impl EventLog {
     /// Empty log (usable in a `static`).
     #[must_use]
     pub const fn new() -> Self {
-        Self { buf: [None; LOG_DEPTH], next_id: 1 }
+        Self {
+            buf: [None; LOG_DEPTH],
+            next_id: 1,
+        }
     }
 
     /// Append (overwrites the oldest when full).
@@ -78,6 +81,11 @@ impl EventLog {
     /// The oldest event newer than `cursor`, with its id (the reader's next cursor).
     #[must_use]
     pub fn after(&self, cursor: u32) -> Option<(u32, Event)> {
-        self.buf.iter().flatten().filter(|(id, _)| *id > cursor).min_by_key(|(id, _)| *id).copied()
+        self.buf
+            .iter()
+            .flatten()
+            .filter(|(id, _)| *id > cursor)
+            .min_by_key(|(id, _)| *id)
+            .copied()
     }
 }

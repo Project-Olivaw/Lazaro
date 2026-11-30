@@ -2,10 +2,10 @@
 
 use lazaro_imu::calib::{Averager, gyro_bias, level_mount};
 use lazaro_params::ACCEL_LSB_PER_G;
+use lazaro_policy::PolicyRunner;
 use lazaro_policy::catalog::{self, GETUP, LEAN, LIE_DOWN, SkillId, WAVE};
 use lazaro_policy::command::CommandGen;
 use lazaro_policy::limits::Limits;
-use lazaro_policy::PolicyRunner;
 use lazaro_proto::{EventKind, Fault};
 
 use crate::config::{
@@ -26,7 +26,12 @@ impl Core {
         let now = self.now;
         let mut state = core::mem::replace(&mut self.state, State::Limp);
         let next = match &mut state {
-            State::Calibrating { kind, avg, after, tries } => self.step_calibrating(*kind, avg, *after, tries),
+            State::Calibrating {
+                kind,
+                avg,
+                after,
+                tries,
+            } => self.step_calibrating(*kind, avg, *after, tries),
             State::Limp | State::Fault(_) => {
                 self.powered = [false; 2];
                 None
@@ -39,17 +44,29 @@ impl Core {
             State::Idle { goal } => {
                 self.powered = [true; 2];
                 self.targets = Limits::ROBOT.step(self.targets, *goal);
-                self.watch_fall(false)
+                if self.imu_ok() {
+                    self.watch_fall(false)
+                } else {
+                    None
+                }
             }
-            State::Skill { runner, started, last_input, done_since } => {
-                self.step_skill(runner, *started, *last_input, done_since)
-            }
-            State::Fallen { since: t0, quiet_since, after_lie_down } => {
-                self.step_fallen(*t0, quiet_since, *after_lie_down)
-            }
-            State::GettingUp { runner, started, attempt, stand_since } => {
-                self.step_getting_up(runner, *started, *attempt, stand_since)
-            }
+            State::Skill {
+                runner,
+                started,
+                last_input,
+                done_since,
+            } => self.step_skill(runner, *started, *last_input, done_since),
+            State::Fallen {
+                since: t0,
+                quiet_since,
+                after_lie_down,
+            } => self.step_fallen(*t0, quiet_since, *after_lie_down),
+            State::GettingUp {
+                runner,
+                started,
+                attempt,
+                stand_since,
+            } => self.step_getting_up(runner, *started, *attempt, stand_since),
             State::Hil { runner, last_act } => {
                 self.frame = runner.observe(self.imu, self.gyro_bias, &self.settings.mount_q14);
                 self.targets = runner.targets_cdeg;
@@ -65,7 +82,13 @@ impl Core {
         self.state = next.unwrap_or(state);
     }
 
-    fn step_calibrating(&mut self, kind: CalKind, avg: &mut Averager, after: After, tries: &mut u8) -> Option<State> {
+    fn step_calibrating(
+        &mut self,
+        kind: CalKind,
+        avg: &mut Averager,
+        after: After,
+        tries: &mut u8,
+    ) -> Option<State> {
         let sample = match kind {
             CalKind::Gyro => self.imu.gyro,
             CalKind::Level => self.imu.accel,
@@ -89,7 +112,8 @@ impl Core {
             *avg = Averager::default();
             return None;
         }
-        self.events.push(self.now, EventKind::Calibrated, if ok { kind as i32 } else { -1 });
+        self.events
+            .push(self.now, EventKind::Calibrated, if ok { kind as i32 } else { -1 });
         Some(match after {
             After::Limp => State::Limp,
             After::Idle => State::Idle { goal: self.targets },
@@ -109,7 +133,11 @@ impl Core {
         self.fall_since = None;
         self.stats.falls += 1;
         self.events.push(self.now, EventKind::Fell, self.sense.side());
-        Some(State::Fallen { since: self.now, quiet_since: None, after_lie_down: false })
+        Some(State::Fallen {
+            since: self.now,
+            quiet_since: None,
+            after_lie_down: false,
+        })
     }
 
     fn step_skill(
@@ -143,7 +171,11 @@ impl Core {
                     let t0 = *done_since.get_or_insert(now);
                     if since(now, t0) >= LIE_DONE_MS {
                         self.events.push(now, EventKind::SkillDone, i32::from(skill));
-                        return Some(State::Fallen { since: now, quiet_since: Some(now), after_lie_down: true });
+                        return Some(State::Fallen {
+                            since: now,
+                            quiet_since: Some(now),
+                            after_lie_down: true,
+                        });
                     }
                 } else {
                     *done_since = None;
@@ -174,7 +206,11 @@ impl Core {
         } else {
             *quiet_since = None;
         }
-        let wait = if after_lie_down { AUTO_AFTER_LIE_DOWN_MS } else { AUTO_DELAY_MS };
+        let wait = if after_lie_down {
+            AUTO_AFTER_LIE_DOWN_MS
+        } else {
+            AUTO_DELAY_MS
+        };
         let ready = quiet_since.is_some_and(|q| since(now, q) >= wait) && since(now, t0) >= wait;
         ready.then(|| self.start_getup(GETUP, 1)).flatten()
     }
@@ -183,7 +219,12 @@ impl Core {
     pub(crate) fn start_getup(&mut self, skill: SkillId, attempt: u8) -> Option<State> {
         let e = catalog::entry(skill)?;
         let runner = PolicyRunner::new(skill, Some(e.policy), self.targets, CommandGen::new(skill, 0, 0));
-        Some(State::GettingUp { runner, started: self.now, attempt, stand_since: None })
+        Some(State::GettingUp {
+            runner,
+            started: self.now,
+            attempt,
+            stand_since: None,
+        })
     }
 
     fn step_getting_up(

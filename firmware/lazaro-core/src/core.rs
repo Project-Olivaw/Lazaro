@@ -74,7 +74,12 @@ impl Core {
     #[must_use]
     pub fn new(settings: Settings, boot: BootInfo) -> Self {
         let state = if boot.imu.is_some() {
-            State::Calibrating { kind: CalKind::Gyro, avg: Averager::default(), after: After::Limp, tries: 0 }
+            State::Calibrating {
+                kind: CalKind::Gyro,
+                avg: Averager::default(),
+                after: After::Limp,
+                tries: 0,
+            }
         } else {
             State::Limp
         };
@@ -122,7 +127,12 @@ impl Core {
             }
             None => self.imu_misses = self.imu_misses.saturating_add(1),
         }
-        if self.imu_ok() || matches!(self.state, State::Limp | State::Fault(_)) {
+        // Bench mode: booted without an IMU, the servos may still be woken and posed (fall
+        // detection off) — wiring the servos before the IMU must be testable. An IMU that was
+        // there at boot and then disappears is still a fault (tests/safety.rs).
+        let bench =
+            self.boot.imu.is_none() && matches!(self.state, State::Waking { .. } | State::Idle { .. });
+        if self.imu_ok() || bench || matches!(self.state, State::Limp | State::Fault(_)) {
             self.step();
         } else if self.imu_misses == IMU_MISS_LIMIT {
             self.raise(Fault::Imu);

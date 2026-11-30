@@ -1,8 +1,8 @@
 //! The supervisor's states (the wire `Mode` is derived from these).
 
 use lazaro_imu::calib::Averager;
-use lazaro_policy::catalog::SkillId;
 use lazaro_policy::PolicyRunner;
+use lazaro_policy::catalog::SkillId;
 use lazaro_proto::{Fault, Mode};
 
 /// What a calibration measures.
@@ -120,6 +120,14 @@ impl State {
     /// Servos receive pulses in this state (Waking handles its own stagger).
     #[must_use]
     pub fn powered(&self) -> bool {
-        !matches!(self, Self::Limp | Self::Fault(_) | Self::Calibrating { after: After::Limp, .. })
+        !matches!(
+            self,
+            Self::Limp
+                | Self::Fault(_)
+                | Self::Calibrating {
+                    after: After::Limp,
+                    ..
+                }
+        )
     }
 }

@@ -19,10 +19,19 @@ impl Core {
         let skills = catalog::entries().iter().map(|e| SkillInfo {
             id: e.id,
             name: e.name,
-            title: catalog::SKILL_TITLES.get(e.id as usize).copied().unwrap_or(e.name),
+            title: catalog::SKILL_TITLES
+                .get(e.id as usize)
+                .copied()
+                .unwrap_or(e.name),
             catalog: e.catalog,
         });
-        encode::hello(w, self.boot.fw, self.boot.board, self.boot.imu.unwrap_or("none"), skills)
+        encode::hello(
+            w,
+            self.boot.fw,
+            self.boot.board,
+            self.boot.imu.unwrap_or("none"),
+            skills,
+        )
     }
 
     /// The current `state` message.

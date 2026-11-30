@@ -11,7 +11,9 @@ pub struct ServoOut {
 
 impl ServoOut {
     /// Both limp.
-    pub const LIMP: Self = Self { pulses_us: [None, None] };
+    pub const LIMP: Self = Self {
+        pulses_us: [None, None],
+    };
 }
 
 /// Pulse for `joint` at `cdeg` with `trim_us`, clamped to the servo's safe range.

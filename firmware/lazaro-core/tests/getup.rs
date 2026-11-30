@@ -9,7 +9,10 @@ use lazaro_policy::catalog::{self, GETUP};
 
 #[test]
 fn the_repo_ships_a_getup_policy() {
-    assert!(catalog::entry(GETUP).is_some(), "run `cd sim && uv run lazaro export getup`");
+    assert!(
+        catalog::entry(GETUP).is_some(),
+        "run `cd sim && uv run lazaro export getup`"
+    );
 }
 
 fn fallen_bot() -> Bot {
@@ -63,7 +66,10 @@ fn no_auto_getup_when_disabled() {
     if catalog::entry(GETUP).is_none() {
         return;
     }
-    let mut b = Bot::boot(Settings { auto_getup: false, ..Settings::default() });
+    let mut b = Bot::boot(Settings {
+        auto_getup: false,
+        ..Settings::default()
+    });
     b.run(UPRIGHT, 2100);
     b.wake();
     b.run(FALLEN, 3000);
