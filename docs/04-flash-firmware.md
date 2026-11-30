@@ -45,7 +45,7 @@ While the Lázaro firmware runs, `flash.sh`:
    MAC address:       70:04:1d:ff:0c:1a
    App/part. size:    771,472/4,128,768 bytes, 18.69%
 ==> rebooting into the new firmware (internal watchdog reset)…
-==> robot on /dev/cu.usbmodemlazaro_ff0c1a1: answered ping ✓
+==> robot on /dev/cu.usbmodemlazaro_ff0c1a1: ping answered
    mode limp · fault imu · reset software · tick 257 µs
 ```
 (The real output of the first bench bring-up, 2026-11-29. `fault imu` = no IMU wired yet.)

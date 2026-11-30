@@ -139,7 +139,7 @@ def flash(elf: str) -> None:
     if not written:
         sys.exit("flashing failed — see the lines above (docs/04-flash-firmware.md → troubleshooting)")
     if code != 0:
-        say("image written ✓ (the ROM answered its usual harmless FlashEnd quirk — not an error)")
+        say("image written (the ROM answered its usual harmless FlashEnd quirk, not an error)")
     say("rebooting into the new firmware (internal watchdog reset)…")
     subprocess.run(
         ["espflash", "reset", "--chip", "esp32s2", "--port", port, "--before", "no-reset", "--after", "watchdog-reset"],
@@ -170,7 +170,7 @@ def verify(port: str) -> None:
             with contextlib.suppress(json.JSONDecodeError):
                 state = json.loads(line)
         pong |= line.startswith('{"t":"pong"')
-    say(f"robot on {port}: answered ping {'✓' if pong else '✗'}")
+    say(f"robot on {port}: ping {'answered' if pong else 'NOT answered'}")
     if state:
         print(
             f"   mode {state['mode']} · fault {state['fault']} · reset {state['reset']} · tick {state['infer_us']} µs"

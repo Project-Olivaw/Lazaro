@@ -36,7 +36,7 @@ On the **as-built** robot (CAD v1 geometry, current `policies/manifest.toml`):
 
 | Skill | Bar | Float | Integer | Firmware-in-the-loop | Catalogue |
 |---|---|---|---|---|---|
-| wave | 85 % | 97 % | 97 % | 20 / 20 | ✓ |
+| wave | 85 % | 97 % | 97 % | 20 / 20 | yes |
 | getup | 95 % | 93 % | 93.5 % | 93 % auto get-up (44 knock-overs, 0.68 s) | experimental, shipped (drives auto get-up) |
 | getup_gentle | 90 % | 91 % | 89.5 % | 30 / 30 | experimental, shipped |
 | lie_down | 85 % | 46.5 % | 45 % | 16 / 20 on the right side | experimental, shipped |
