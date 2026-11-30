@@ -22,6 +22,7 @@ Usage: python flash_s2.py <elf>       flash (needs pyserial; run through `uv run
 
 from __future__ import annotations
 
+import contextlib
 import json
 import subprocess
 import sys
@@ -164,10 +165,8 @@ def verify(port: str) -> None:
     state, pong = None, False
     for line in buf.decode(errors="replace").splitlines():
         if line.startswith('{"t":"state"'):
-            try:
+            with contextlib.suppress(json.JSONDecodeError):
                 state = json.loads(line)
-            except json.JSONDecodeError:
-                pass
         pong |= line.startswith('{"t":"pong"')
     say(f"robot on {port}: answered ping {'✓' if pong else '✗'}")
     if state:
