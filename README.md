@@ -53,6 +53,7 @@ share is either generated from one file or pinned by **golden fixtures** both si
 | [11 · System identification & tuning](docs/11-sysid-and-tuning.md) | make the sim match *your* robot |
 | [12 · Troubleshooting](docs/12-troubleshooting.md) | brown-outs, IMU not found, it won't get up |
 | [13 · Next steps](docs/13-next-steps.md) | battery, Isaac Lab / MJX on a GPU, new skills |
+| [Related papers and projects](docs/papers/README.md) | a reading list: PPO, sim-to-real, get-up, integer policies on microcontrollers |
 | [Protocol](docs/protocol.md) · [Shot list](docs/shot-list.md) | the wire protocol · photos/video to take |
 | [Tutorial video](video/README.md) | the YouTube build video as code: storyboard, shot list, script, thumbnail ([draft](video/dist/lazaro-tutorial.mp4)) |
 
