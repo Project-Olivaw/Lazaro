@@ -14,6 +14,9 @@ Photos go in `docs/images/photos/` and replace the generated diagrams where it h
 9. The app: Live, Skills, Tilt mode, Stats (phone screenshots).
 
 ## Video beats
+The tutorial video now has its own project with a clip-by-clip list: [`video/SHOTLIST.md`](../video/SHOTLIST.md).
+The beats below are the ideas behind it.
+
 1. Hook (5 s): knock it over → it gets up by itself.
 2. "No hand-written moves": the MuJoCo grid of hundreds of robots learning (TensorBoard + renders
    of early vs. late checkpoints: `uv run lazaro render getup --model runs/…/ckpt/rl_model_500000_steps.zip`).

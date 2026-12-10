@@ -1,0 +1,28 @@
+{
+  "name": "lazaro-video",
+  "version": "1.0.0",
+  "description": "The 16:9 YouTube tutorial for Lázaro (see README.md)",
+  "private": true,
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@remotion/cli": "4.0.518",
+    "@remotion/google-fonts": "4.0.518",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.518"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "@types/react": "19.2.7",
+    "tsx": "4.19.2",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "./sync-footage.sh && remotion studio",
+    "sync": "./sync-footage.sh",
+    "docs": "tsx tools/docs.ts",
+    "verify": "./sync-footage.sh >/dev/null && tsc && tsx tools/docs.ts --check",
+    "sheet": "./sheet.sh",
+    "render": "./render.sh"
+  }
+}

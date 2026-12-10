@@ -1,0 +1,36 @@
+% Olivaw makerkit file. Do not edit it in a project: change it in olivaw-makerkit and run `kit apply`.
+% Cover: vertical bar, title, bottom band, as in the monitor stand build guide.
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[StandBlue] (current page.south west) rectangle ([yshift = 3.1cm]current page.south east);
+  \fill[StandRed] ([yshift = 3.1cm]current page.south west) rectangle ([yshift = 3.28cm, xshift = 14cm]current page.south west);
+  \fill[StandYellow] ([yshift = 3.1cm, xshift = 14cm]current page.south west) rectangle ([yshift = 3.28cm]current page.south east);
+  \node[anchor = west, font = \sffamily\large\bfseries, text = white]
+    at ([xshift = 2.4cm, yshift = 1.85cm]current page.south west) {\guideauthor\ · \guidehandle};
+  \node[anchor = west, font = \sffamily\normalsize, text = white]
+    at ([xshift = 2.4cm, yshift = 1.15cm]current page.south west) {Project Olivaw · \repoShort};
+  \node[anchor = east, font = \sffamily\large, text = white]
+    at ([xshift = -2.4cm, yshift = 1.5cm]current page.south east) {\placeanddate};
+  \node[anchor = south, inner sep = 0pt] at ([yshift = 4.3cm]current page.south)
+    {\includegraphics[width = 15.5cm, height = 11.5cm, keepaspectratio]{hero.png}};
+\end{tikzpicture}
+
+\vspace*{0.4cm}
+
+\begin{tikzpicture}
+  \fill[StandBlue] (0, 0) rectangle (0.16, -4.9);
+  \node[anchor = north west, text width = 14.2cm, inner sep = 0pt, align = left] at (0.6, 0) {\hyphenpenalty = 10000%
+    {\sffamily\color{StandBlueDark}\large\bfseries ASSEMBLY MANUAL · v\guideversion}\par\vspace{0.45cm}
+    {\heavyfont\fontsize{36}{40}\selectfont\color{StandInk}\guidetitle}\par\vspace{0.45cm}
+    {\sffamily\Large\color{StandMuted}\guidesubtitle}\par\vspace{0.5cm}
+    {\sffamily\large\color{StandInk}By \textbf{\guideauthor}}};
+\end{tikzpicture}
+
+\vspace{0.5cm}
+
+{\sffamily
+\begin{tabular}{@{}>{\color{StandMuted}}l@{\hspace{1.2em}}l@{}}
+\coverfacts
+\end{tabular}}
+\end{titlepage}

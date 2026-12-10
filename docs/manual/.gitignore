@@ -1,0 +1,11 @@
+latex/*.aux
+latex/*.log
+latex/*.out
+latex/*.toc
+latex/*.fls
+latex/*.fdb_latexmk
+latex/*.xdv
+latex/*.tmp
+latex/main.pdf
+steps.json.tmp
+tools/__pycache__/

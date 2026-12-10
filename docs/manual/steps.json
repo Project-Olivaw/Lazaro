@@ -1,0 +1,90 @@
+[
+ {
+  "id": "A1",
+  "title": "S2 Mini into its pocket",
+  "tag": "",
+  "need": [
+   "1 x base",
+   "1 x S2 Mini"
+  ],
+  "img": "a1",
+  "text": "Lower the board into the long pocket and press until both clips snap over its edges. The USB-C socket points to the edge with the tongue."
+ },
+ {
+  "id": "A2",
+  "title": "IMU into its pocket",
+  "tag": "",
+  "need": [
+   "1 x IMU",
+   "2 x M2 x 6 screw"
+  ],
+  "img": "a2",
+  "text": "The IMU must sit flat and must not move: the robot feels which way is up with it. The **X arrow** printed on the board points to the long edge of the plate next to it, the **Y arrow** towards the servo wall. If the holes do not line up with your board, hold it with a thin piece of double-sided tape instead."
+ },
+ {
+  "id": "A3",
+  "title": "Servo J1 on the wall",
+  "tag": "",
+  "need": [
+   "1 x MG90S servo",
+   "2 x servo mounting screw"
+  ],
+  "img": "a3",
+  "text": "Push the servo body through the window from the side **without** boards, until its tabs rest on the wall. The shaft is near the top, the cable leaves at the bottom. Two screws, snug: the plastic strips easily."
+ },
+ {
+  "id": "B1",
+  "title": "Servo J2 into the bracket",
+  "tag": "",
+  "need": [
+   "1 x bracket",
+   "1 x MG90S servo",
+   "2 x servo mounting screw"
+  ],
+  "img": "b1",
+  "text": "The servo goes through the window from the flat side, tabs on the two seats, shaft at the **bottom** (the end with the large hole)."
+ },
+ {
+  "id": "B2",
+  "title": "J1's horn into the bracket",
+  "tag": "",
+  "need": [
+   "1 x single-arm horn",
+   "2 x small horn screw"
+  ],
+  "img": "b2",
+  "text": "Turn the bracket over. Press the horn into its recess, arm pointing up along the bracket, and fix it with two small screws through the horn's holes."
+ },
+ {
+  "id": "C1",
+  "title": "J2's horn into the arm",
+  "tag": "",
+  "need": [
+   "1 x arm",
+   "1 x single-arm horn",
+   "2 x small horn screw"
+  ],
+  "img": "c1",
+  "text": "Same again: horn into the recess at the thick end of the arm, arm of the horn pointing to the tip, two small screws."
+ },
+ {
+  "id": "D1",
+  "title": "Link onto servo J1",
+  "tag": "",
+  "need": [
+   "1 x horn centre screw"
+  ],
+  "img": "d1",
+  "text": "Push the horn in the bracket onto J1's shaft with the bracket pointing **straight up**. The splines only allow steps of about 15 degrees: take the closest one. Then the centre screw through the large hole."
+ },
+ {
+  "id": "D2",
+  "title": "Arm onto servo J2",
+  "tag": "",
+  "need": [
+   "1 x horn centre screw"
+  ],
+  "img": "d2",
+  "text": "The same for the arm on J2's shaft, pointing **straight up**. Centre screw through the hole in the arm."
+ }
+]

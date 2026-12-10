@@ -49,10 +49,12 @@ share is either generated from one file or pinned by **golden fixtures** both si
 | [08 · Deploy a policy](docs/08-deploy-policy.md) | quantise → firmware, and hardware-in-the-loop first |
 | [09 · Phone app](docs/09-phone-app.md) | build it, connect, tilt mode |
 | [10 · Print and assemble](docs/10-print-and-assemble.md) | CAD prompt for Fusion, printing, assembly |
+| [Assembly manual](docs/manual/README.md) ([PDF](docs/manual/lazaro-assembly-manual.pdf)) | every assembly step with a picture, Lego style |
 | [11 · System identification & tuning](docs/11-sysid-and-tuning.md) | make the sim match *your* robot |
 | [12 · Troubleshooting](docs/12-troubleshooting.md) | brown-outs, IMU not found, it won't get up |
 | [13 · Next steps](docs/13-next-steps.md) | battery, Isaac Lab / MJX on a GPU, new skills |
 | [Protocol](docs/protocol.md) · [Shot list](docs/shot-list.md) | the wire protocol · photos/video to take |
+| [Tutorial video](video/README.md) | the YouTube build video as code: storyboard, shot list, script, thumbnail ([draft](video/dist/lazaro-tutorial.mp4)) |
 
 ## Watch it learn
 Rows are checkpoints of one training run (0.5 M steps → final), columns the same five randomised

@@ -22,6 +22,9 @@ watertight and manifold), `stl/*.step` (each part in the robot frame), `lazaro-a
 PLA, 0.2 mm, 3 walls, 25 % gyroid; base bottom-down, bracket horn-face-down, arm flat.
 
 ## Assemble
+**With pictures:** the [assembly manual](manual/README.md) ([PDF](manual/lazaro-assembly-manual.pdf)) shows every
+step below, one picture each. It puts the S2 Mini in before servo J1, which is easier: the board sits under the servo.
+
 1. **J1 on its wall.** The MG90S hangs from the vertical wall on the plate, shaft along +Y, its
    tabs on the wall's +Y face; two M2 self-tappers go in along −Y. The cable leaves at the bottom.
 2. **Electronics.** The S2 Mini pocket runs *under* J1's body (which starts 13 mm above the plate):

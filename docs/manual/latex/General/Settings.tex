@@ -1,0 +1,169 @@
+% Olivaw makerkit file. Do not edit it in a project: change it in olivaw-makerkit and run `kit apply`.
+% Settings for the assembly manual. Same look as the monitor stand build guide.
+
+% --- Metadata: General/Meta.tex is generated from tools/project.py -----------------------------
+\input{General/Meta}
+
+% --- Colours ----------------------------------------------------------------------------------
+\definecolor{StandBlue}{HTML}{1F5FBF}
+\definecolor{StandBlueDark}{HTML}{17488F}
+\definecolor{StandRed}{HTML}{D7263D}
+\definecolor{StandYellow}{HTML}{F5B700}
+\definecolor{StandInk}{HTML}{1E2830}
+\definecolor{StandMuted}{HTML}{5E6B73}
+\definecolor{StandGray}{HTML}{9AA7AF}
+\definecolor{StandTint}{HTML}{EAF1FB}
+\definecolor{StandMist}{HTML}{F4F6F7}
+\definecolor{WarnAmber}{HTML}{B86E00}
+\definecolor{WarnTint}{HTML}{FFF4E0}
+\definecolor{OkGreen}{HTML}{2E7D32}
+\definecolor{OkTint}{HTML}{E8F4E9}
+% screw lengths, the same colours as in the pictures (tools/scene.py)
+\definecolor{Scr6}{HTML}{D84F9F}
+\definecolor{Scr8}{HTML}{2F7DE1}
+\definecolor{Scr10}{HTML}{7A52C7}
+\definecolor{Scr12}{HTML}{2E9E4F}
+\definecolor{Scr16}{HTML}{F0A500}
+\definecolor{Scr20}{HTML}{D7263D}
+\definecolor{Brass}{HTML}{D9A514}
+
+\color{StandInk}
+
+% --- Links and PDF ----------------------------------------------------------------------------
+\hypersetup{
+    colorlinks = true, linkcolor = StandBlueDark, urlcolor = StandBlueDark, citecolor = StandBlueDark,
+    pdftitle = {\guidetitle\ - Assembly manual}, pdfsubject = {\guidesubtitle}, pdfauthor = {\guideauthor},
+    pdfkeywords = {\guidekeywords}, bookmarksnumbered = true,
+}
+\urlstyle{same}
+
+% --- Text -------------------------------------------------------------------------------------
+\setlength\parindent{0pt}
+\setlength\parskip{0.55em}
+\setstretch{1.08}
+\renewcommand{\arraystretch}{1.25}
+\frenchspacing
+\setlength\emergencystretch{1.5em}
+
+\setlist{itemsep = 0.15em, topsep = 0.3em}
+\setlist[itemize,1]{label = {\scriptsize\textcolor{StandBlue}{$\blacksquare$}}}
+\setlist[itemize,2]{label = {\scriptsize\textcolor{StandGray}{$\square$}}}
+\setlist[enumerate,1]{label = {\textbf{\textcolor{StandBlueDark}{\arabic*.}}}}
+\setlist[enumerate,2]{label = {\textbf{\textcolor{StandBlueDark}{\alph*)}}}}
+
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\DeclareCaptionFont{stand}{\color{StandBlueDark}}
+\captionsetup{labelfont = {stand, bf}, font = {small}, textfont = {color = StandMuted}, labelsep = period, skip = 6pt}
+
+% --- Header and footer ------------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\bfseries\color{StandInk}\guidetitle}
+\fancyhead[R]{\small\color{StandMuted}\guideshort}
+\fancyfoot[L]{\footnotesize\color{StandMuted}\guidehandle\ · v\guideversion}
+\fancyfoot[R]{\footnotesize\color{StandMuted}Page \thepage\ of \pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{\hbox to\headwidth{%
+  \color{StandBlue}\leaders\hrule height \headrulewidth\hskip 0.6\headwidth
+  \color{StandRed}\leaders\hrule height \headrulewidth\hskip 0.25\headwidth
+  \color{StandYellow}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
+
+% --- Titles: "N | Title" ----------------------------------------------------------------------
+\titleformat{\section}{\sffamily\color{StandBlueDark}\LARGE\bfseries}
+  {\thesection\enskip\color{StandGray}\textbar\enskip}{0pt}{}
+  [{\color{StandBlue}\titlerule[1.2pt]}]
+\titleformat{\subsection}{\sffamily\color{StandInk}\Large\bfseries}
+  {\color{StandBlueDark}\thesubsection\enskip\color{StandGray}\textbar\enskip}{0pt}{}
+\titleformat{\subsubsection}{\sffamily\color{StandBlueDark}\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{1.1em}
+\titlespacing*{\subsection}{0pt}{1.3em}{0.5em}
+\titlespacing*{\subsubsection}{0pt}{1em}{0.3em}
+\newcommand{\sectionbreak}{\clearpage}
+
+\setcounter{tocdepth}{2}
+\titlecontents{section}[1.8em]{\addvspace{0.3em}\bfseries\color{StandInk}}
+  {\contentslabel[\color{StandBlueDark}\thecontentslabel]{1.8em}}{}{\titlerule*[0.6pc]{.}\contentspage}
+\titlecontents{subsection}[4.2em]{\color{StandMuted}}
+  {\contentslabel{2.4em}}{}{\titlerule*[0.6pc]{.}\contentspage}
+
+% --- Tables -----------------------------------------------------------------------------------
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcommand{\thd}[1]{\textcolor{StandBlueDark}{\textbf{#1}}}
+\newcommand{\zebra}{\rowcolors{2}{StandTint}{white}}
+
+% --- Reusable boxes ---------------------------------------------------------------------------
+\newtcolorbox{kpi}[1][]{enhanced, colback = white, colframe = StandGray!45, boxrule = 0.5pt,
+  borderline north = {2.4pt}{0pt}{StandBlue}, arc = 2pt, left = 7pt, right = 7pt, top = 6pt,
+  bottom = 6pt, valign = top, #1}
+\newcommand{\kpicard}[3]{%
+  \begin{kpi}\RaggedRight\setstretch{1}\hyphenpenalty = 10000\exhyphenpenalty = 10000
+    {\heavyfont\fontsize{19}{21}\selectfont\color{StandBlueDark}#1}\par\vspace{3pt}
+    {\footnotesize\bfseries #2}\par\vspace{1pt}
+    {\scriptsize\color{StandMuted}#3}
+  \end{kpi}}
+
+\newtcolorbox{step}[1]{enhanced, breakable, colback = StandMist, colframe = StandMist,
+  borderline west = {3pt}{0pt}{StandBlue}, arc = 0pt, left = 10pt, right = 8pt, top = 6pt,
+  bottom = 5pt, before skip = 6pt, after skip = 6pt,
+  title = {#1}, fonttitle = \bfseries\large\color{StandInk}, coltitle = StandInk,
+  colbacktitle = StandMist, attach title to upper = {\par\vspace{3pt}}}
+
+\newtcolorbox{nota}[1][]{enhanced, breakable, colback = StandTint, colframe = StandTint, arc = 2pt,
+  left = 9pt, right = 9pt, top = 6pt, bottom = 6pt, before skip = 8pt, after skip = 8pt, #1}
+\newtcolorbox{aviso}[1][]{enhanced, breakable, colback = WarnTint, colframe = WarnTint, arc = 2pt,
+  borderline west = {3pt}{0pt}{WarnAmber}, left = 9pt, right = 9pt, top = 6pt, bottom = 6pt,
+  before skip = 8pt, after skip = 8pt, #1}
+
+\newtcolorbox{goodbox}[1][]{enhanced, breakable, colback = OkTint, colframe = OkTint, arc = 2pt,
+  borderline west = {3pt}{0pt}{OkGreen}, left = 9pt, right = 9pt, top = 6pt, bottom = 6pt,
+  before skip = 8pt, after skip = 8pt, #1}
+
+% --- Build steps ------------------------------------------------------------------------------
+% Hardware drawn at its real size: 1 unit = 1 mm.
+\newcommand{\screwpic}[2]{\tikz[x = 1mm, y = 1mm, baseline = -0.6ex]{
+  \fill[#2, draw = StandInk, line width = 0.3pt, rounded corners = 0.5mm] (0, -2.85) rectangle (1.65, 2.85);
+  \fill[#2, draw = StandInk, line width = 0.3pt] (1.65, -1.5) rectangle (1.65 + #1, 1.5);}}
+\newcommand{\washerpic}{\tikz[x = 1mm, y = 1mm, baseline = -0.6ex]{
+  \filldraw[fill = StandGray!35, draw = StandInk, line width = 0.3pt, even odd rule] (0, 0) circle (3.5) (0, 0) circle (1.6);}}
+\newcommand{\insertpic}{\tikz[x = 1mm, y = 1mm, baseline = -0.6ex]{
+  \filldraw[fill = Brass, draw = StandInk, line width = 0.3pt] (0, -2.3) rectangle (5.7, 2.3);
+  \foreach \x in {1.4, 2.85, 4.3} \draw[StandInk, line width = 0.3pt] (\x, -2.3) -- (\x, 2.3);}}
+\newcommand{\pinpic}{\tikz[x = 1mm, y = 1mm, baseline = -0.6ex]{
+  \filldraw[fill = white, draw = StandInk, line width = 0.3pt, rounded corners = 0.3mm] (0, -0.875) rectangle (10, 0.875);}}
+\newcommand{\thumb}[1]{\raisebox{-0.38\height}{\includegraphics[width = 1.25cm, height = 0.95cm, keepaspectratio]{#1}}}
+
+% \need{qty}{picture}{name}: one line of the "you need" box.
+\newcommand{\need}[3]{\makebox[1.9em][r]{\heavyfont\large #1}\,{\small\color{StandMuted}×}\enskip
+  \makebox[2.4cm][l]{#2}\par\vspace{-1pt}\hspace{2.6em}{\footnotesize\color{StandMuted}#3}\par\vspace{3pt}}
+\newtcolorbox{needbox}{enhanced, colback = StandTint, colframe = StandBlue!55, boxrule = 0.6pt, arc = 5pt,
+  left = 4pt, right = 4pt, top = 5pt, bottom = 2pt}
+
+% \buildstep{id}{title}{tag}{needs}{picture}{text}{picture height}
+\newcommand{\buildstep}[7]{%
+\begin{tcolorbox}[enhanced, colback = white, colframe = StandGray!70, boxrule = 0.6pt, arc = 5pt, left = 8pt,
+  right = 8pt, top = 7pt, bottom = 7pt, before skip = 9pt, after skip = 9pt]
+  \tikz[baseline = (n.base)]\node[fill = StandBlue, text = white, rounded corners = 4pt, inner xsep = 8pt,
+    inner ysep = 5pt, font = \heavyfont\LARGE] (n) {#1};\hspace{0.7em}%
+  {\Large\bfseries #2}\hfill{\heavyfont\Large\color{StandRed}#3}\par\vspace{5pt}
+  \begin{minipage}[c]{0.27\linewidth}\RaggedRight
+    \def\needs{#4}\ifx\needs\empty\else\begin{needbox}#4\end{needbox}\vspace{5pt}\fi
+    {\small #6}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.70\linewidth}\centering
+    \includegraphics[width = \linewidth, height = #7, keepaspectratio]{#5}
+  \end{minipage}
+\end{tcolorbox}}
+
+% One cell of the parts pages: picture, quantity, name.
+\newcommand{\partcell}[3]{\begin{minipage}[b]{0.235\linewidth}\centering
+  \includegraphics[width = 0.86\linewidth, height = 2.4cm, keepaspectratio]{#2}\par\vspace{2pt}
+  {\heavyfont\large #1\,{\small\color{StandMuted}×}}\enskip{\small #3}\end{minipage}\hfill}
+
+% Screw key, drawn at real size.
+\newcommand{\code}[1]{\texttt{#1}}
+\DeclareUrlCommand\ruta{\urlstyle{tt}}
+\newcommand{\piece}[1]{\textbf{\color{StandBlueDark}#1}}

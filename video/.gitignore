@@ -1,0 +1,7 @@
+node_modules/
+# Your recordings and everything derived from them stay out of git.
+footage/*
+!footage/README.md
+public/footage/
+public/manual/
+out/
