@@ -5,6 +5,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 out="$1"; shift
+mkdir -p "$(dirname "$out")"
+[[ $# -ge 2 ]] || { echo "give at least two times" >&2; exit 1; }
 tmp="$(mktemp -d)"
 ./node_modules/.bin/remotion bundle --out-dir="$tmp/bundle" --log=error >/dev/null
 i=0

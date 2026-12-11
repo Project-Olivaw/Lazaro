@@ -151,7 +151,7 @@ def main():
         f.write("\\newcommand\\coverfacts{%\n" + "".join("  %s & %s \\\\\n" % (esc(a), b) for a, b in facts) + "}\n")
     mods = " and ".join(r"\code{tools/%s.py}" % esc(m) for m in PJ.CONTENT_MODULES)
     with open(L("Chapters", "About.tex"), "w") as f:
-        f.write(gen + "\\section{About this manual}\nThe pictures are drawn from \\code{%s} by the scripts in\n"
+        f.write(gen + "\\section{About this manual}\n\\sloppy\\raggedright\nThe pictures are drawn from \\code{%s} by the scripts in\n"
                 "\\code{docs/manual/tools/}; the text lives in %s. To rebuild\nthe pictures, this PDF and the Markdown "
                 "version after a CAD change, run \\code{./build.sh} in \\code{docs/manual/}.\n\n"
                 "\\begin{tabularx}{\\linewidth}{@{}lY@{}}\n  \\toprule\n  \\thd{Where} & \\thd{What} \\\\ \\midrule\n"
