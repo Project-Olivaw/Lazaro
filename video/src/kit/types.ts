@@ -35,13 +35,21 @@ export type Card = {
   kind: "card";
   id: string;
   chapter: string;
-  /** "title" | "chapter" | "parts" | "pairs" | "end", or the name of a scene in src/scenes/index.ts */
+  /** "title" | "chapter" | "parts" | "pairs" | "end" | "figure", or the name of a scene in src/scenes/index.ts */
   card: string;
   title: string;
   sub: string;
   say: string;
   secs: number;
   pairs?: Pairs;
+  /**
+   * For card "figure": the id of an anatomy figure. Its clip is public/figures/<id>.mp4, built by
+   * docs/figures/build.sh and copied by sync-footage.sh. `secs` 0 plays the whole clip; a longer
+   * card holds the clip's last frame.
+   */
+  figure?: string;
+  /** seconds into the figure's clip to start from */
+  figureFrom?: number;
 };
 export type Seg = Slot | Card;
 

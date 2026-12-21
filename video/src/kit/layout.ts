@@ -4,13 +4,18 @@ import manifestJson from "../footage.json";
 import { TIMELINE } from "../timeline";
 import { Seg } from "./types";
 
-export type Manifest = { clips: Record<string, number>; stills: string[]; audio: string[] };
+/** What sync-footage.sh found: clip lengths, stills, audio, and figure clip lengths (seconds). */
+export type Manifest = { clips: Record<string, number>; stills: string[]; audio: string[]; figures?: Record<string, number> };
 export const MANIFEST = manifestJson as Manifest;
 
 export type Placed = { seg: Seg; from: number; dur: number; hasClip: boolean };
 
 export const durationOf = (seg: Seg, m: Manifest = MANIFEST): number => {
-  if (seg.kind === "card") return seg.secs;
+  if (seg.kind === "card") {
+    const clip = seg.figure ? m.figures?.[seg.figure] : undefined;
+    if (seg.secs > 0 || clip === undefined) return seg.secs > 0 ? seg.secs : 6;
+    return Math.max(1, clip - (seg.figureFrom ?? 0));
+  }
   const clip = m.clips[seg.id];
   if (clip === undefined) return seg.secs;
   return Math.max(1, (seg.out ?? clip) - (seg.in ?? 0));

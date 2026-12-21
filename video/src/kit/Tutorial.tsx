@@ -5,6 +5,7 @@ import { AbsoluteFill, Audio, Sequence, staticFile, useVideoConfig } from "remot
 
 import { SCENES } from "../scenes";
 import { ChapterCard, EndCard, PairsCard, PartsCard, TitleCard } from "./cards";
+import { FigureCard } from "./FigureCard";
 import { MANIFEST, chapters, place, totalSeconds } from "./layout";
 import { useT } from "./motion";
 import { ChapterBar } from "./overlays";
@@ -17,6 +18,7 @@ const BUILT_IN: Record<string, React.FC<{ card: Card; dur: number }>> = {
   parts: PartsCard,
   pairs: PairsCard,
   end: EndCard,
+  figure: FigureCard,
 };
 
 const CardScene: React.FC<{ card: Card; dur: number }> = ({ card, dur }) => {

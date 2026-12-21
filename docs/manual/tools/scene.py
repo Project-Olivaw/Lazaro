@@ -5,6 +5,7 @@ import fnmatch, json, os
 import numpy as np
 import pyvista as pv
 from PIL import Image, ImageDraw, ImageFont
+import kit_colors
 import project
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -19,12 +20,56 @@ COLORS = list(getattr(project, "COLORS", [])) + [
     ("scr20_", "#d7263d"), ("wsh", "#e9edf1"), ("ins_", "#d9a514"), ("nut_", "#aab3bb"), ("brg_", "#cfd6dc"),
 ]
 
+# Sub-components of a detailed bought part (kit/cad, olivaw_parts) are named <part>/<finish> or
+# <part>/<finish>.<detail> (pcb_esp32_1/shield) and take the finish's colour from kit_colors.FINISHES.
+# A project changes a finish with project.FINISHES = {"mask_black": "#..."}, or one part's piece with
+# a COLORS entry that contains "/" ("pcb_esp32_1/mask_black", "#..."). A colour may also be a brand
+# name ("print_white", kit_colors.BRAND). Names without "/" and "#rrggbb" colours draw as before.
+FINISH_COLORS = {k: v[0] for k, v in kit_colors.FINISHES.items()}
+FINISH_COLORS.update(getattr(project, "FINISHES", {}))
+SUB_COLORS = [(pre, c) for pre, c in COLORS if "/" in pre]
 
-def color_of(name):
+
+def _finish(name):
+    """The finish of a sub-component name (<part>/<finish>[.<detail>]), or None for a plain name."""
+    if "/" not in name:
+        return None
+    f = name.rsplit("/", 1)[1].split(".", 1)[0]
+    return f if f in FINISH_COLORS else None
+
+
+def _named(name):
+    """The colour as written (hex, brand name or finish name) for a mesh name."""
+    f = _finish(name)
+    if f is not None:
+        for pre, c in SUB_COLORS:
+            if name.startswith(pre):
+                return c
+        return FINISH_COLORS[f]
     for pre, c in COLORS:
         if name.startswith(pre):
             return c
     return "#999999"
+
+
+def color_of(name):
+    return kit_colors.resolve(_named(name))
+
+
+def is_light(name):
+    """True for parts in a light brand colour (print_white): they get the light material."""
+    return _named(name) in kit_colors.LIGHT
+
+
+def weight_of(name):
+    """"body" (full outline) or "detail" (thin outline, for pins, chips, wires)."""
+    f = _finish(name)
+    return kit_colors.FINISHES.get(f, ("", "body"))[1] if f else "body"
+
+
+def part_of(name):
+    """The placed part a mesh belongs to: `pcb_esp32_1` for `pcb_esp32_1/shield`."""
+    return name.split("/", 1)[0]
 
 
 def load(meshdir):
@@ -50,14 +95,24 @@ def _pale(hexc, k=0.62):
     return tuple(c + (1 - c) * k)
 
 
-def _add(pl, mesh, color, edges=True):
+def _pale_light(hexc):
+    """An old (already placed) light part: a cool light grey, so it still differs from the page."""
+    c = np.array(pv.Color(hexc).float_rgb)
+    return tuple(c * 0.55 + np.array(pv.Color("#c7d0d8").float_rgb) * 0.45)
+
+
+def _add(pl, mesh, color, edges=True, weight="body", light=False):
+    sil, edge = (2.2, 0.9) if weight == "body" else (1.0, 0.45)
+    # Light parts (print_white): more ambient and less diffuse, so every face stays white but darker
+    # than the page (top about 176, sides about 223 of 255 on the default view), never paper white.
+    amb, dif, spec = (0.62, 0.36, 0.05) if light else (0.38, 0.72, 0.12)
     pl.add_mesh(mesh, color=color, smooth_shading=True, split_sharp_edges=True, feature_angle=35,
-                ambient=0.38, diffuse=0.72, specular=0.12,
-                silhouette=dict(color="#1e2830", line_width=2.2 * SS, feature_angle=None))
+                ambient=amb, diffuse=dif, specular=spec,
+                silhouette=dict(color="#1e2830", line_width=sil * SS, feature_angle=None))
     if edges:
         e = mesh.extract_feature_edges(feature_angle=38, boundary_edges=False, manifold_edges=False)
         if e.n_cells:
-            pl.add_mesh(e, color="#1e2830", line_width=0.9 * SS)
+            pl.add_mesh(e, color="#1e2830", line_width=edge * SS)
 
 
 def _arrow(d, a, b, color=BLUE, w=7):
@@ -110,7 +165,7 @@ def shot(parts, out, new=(), old="", view=(1, -1.2, 0.8), up=(0, 0, 1), size=(15
     pl = pv.Plotter(off_screen=True, window_size=(size[0] * SS, size[1] * SS))
     pl.set_background("white")
     pl.enable_parallel_projection()
-    newnames, auto = set(), []
+    newnames, auto, lit = set(), [], []
     for item in new:
         pats, off = item[0], np.array(item[1], float)
         shift = np.array(item[2], float) if len(item) > 2 else np.zeros(3)
@@ -118,12 +173,20 @@ def shot(parts, out, new=(), old="", view=(1, -1.2, 0.8), up=(0, 0, 1), size=(15
         newnames.update(names)
         group = [tf(parts[n], shift) for n in names]
         for n, m in zip(names, group):
-            _add(pl, m.translate(off, inplace=False), color_of(n))
+            _add(pl, m.translate(off, inplace=False), color_of(n), weight=weight_of(n), light=is_light(n))
+            lit.append(is_light(n))
         mode = item[3] if len(item) > 3 else "one"
         dist = np.linalg.norm(off)
         if dist > 0 and group and mode != "none":
             u = off / dist
-            for g in ([group] if mode == "one" else [[m] for m in group]):
+            if mode == "one":
+                groups = [group]
+            else:                                   # one arrow per placed part, not per sub-component
+                byp = {}
+                for n, m in zip(names, group):
+                    byp.setdefault(part_of(n), []).append(m)
+                groups = list(byp.values())
+            for g in groups:
                 pts = np.vstack([m.points for m in g])
                 t = pts @ u
                 c = pts.mean(axis=0)
@@ -131,10 +194,16 @@ def shot(parts, out, new=(), old="", view=(1, -1.2, 0.8), up=(0, 0, 1), size=(15
                 auto.append((c + u * (t.min() + dist - 1.0), c + u * (t.max() + 1.0)))
     for n in pick(parts, old):
         if n not in newnames:
-            _add(pl, tf(parts[n]), _pale(color_of(n)) if pale else color_of(n))
+            lt = is_light(n)
+            c = (_pale_light(color_of(n)) if lt else _pale(color_of(n))) if pale else color_of(n)
+            _add(pl, tf(parts[n]), c, weight=weight_of(n), light=lt)
+            lit.append(lt)
     for n in pick(parts, ghost):
         pl.add_mesh(tf(parts[n]), color="#c9d3dc", opacity=0.25)
     pl.remove_all_lights()
+    if any(lit):                  # shade the creases where white parts meet (ambient occlusion)
+        diag = float(np.linalg.norm(np.array(pl.bounds[1::2]) - np.array(pl.bounds[::2])))
+        pl.enable_ssao(radius=diag * 0.02, bias=diag * 0.002, kernel_size=64, blur=True)
     for pos, inten in (((1, -1.5, 2.2), 0.95), ((-1.5, -0.4, 0.8), 0.45), ((0.3, 1.5, 0.6), 0.3)):
         light = pv.Light(position=pos, focal_point=(0, 0, 0), intensity=inten, light_type="camera light")
         light.positional = False

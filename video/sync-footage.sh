@@ -5,18 +5,26 @@
 #   footage/thumb.jpg|png      -> public/footage/thumb.jpg  (real photo for the thumbnail)
 #   footage/vo/<id>.m4a|wav|mp3, footage/music.*  -> public/footage/vo/<id>.m4a
 #   ../docs/manual/img/*.png   -> public/manual/         (when the project has an assembly manual)
+#   ../docs/figures/out/video/*.mp4 -> public/figures/   (figure clips: run docs/figures/build.sh first)
 # and writes src/footage.json (what exists and how long it is). Run it after adding clips.
 # Phones record variable frame rate, which stalls the renderer: every clip is re-encoded once.
 # A portrait clip is centred over a blurred copy of itself instead of black bars.
 set -euo pipefail
 cd "$(dirname "$0")"
-mkdir -p public/footage/vo public/manual footage/vo
+mkdir -p public/footage/vo public/manual public/figures footage/vo
 # A project can fill footage/ with clips it already has (simulator renders, screen captures).
 if [[ -x ./prepare.sh ]]; then ./prepare.sh; fi
 if compgen -G "../docs/manual/img/*.png" >/dev/null; then cp ../docs/manual/img/*.png public/manual/; fi
 
-clips=""; stills=""; audio=""
+clips=""; stills=""; audio=""; figures=""
 shopt -s nullglob nocaseglob
+for f in ../docs/figures/out/video/*.mp4; do
+  [[ -f "public/figures/$(basename "$f")" && ! "$f" -nt "public/figures/$(basename "$f")" ]] || cp "$f" public/figures/
+done
+for f in public/figures/*.mp4; do
+  secs="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")"
+  figures="$figures\"$(basename "${f%.*}")\": $(printf '%.2f' "$secs"), "
+done
 for f in footage/*.mp4 footage/*.mov footage/*.m4v; do
   id="$(basename "${f%.*}" | tr '[:upper:]' '[:lower:]')"
   out="public/footage/$id.mp4"
@@ -39,5 +47,5 @@ for f in footage/vo/*.m4a footage/vo/*.wav footage/vo/*.mp3 footage/music.*; do
   [[ -f "$out" && ! "$f" -nt "$out" ]] || ffmpeg -v error -y -i "$f" -vn -c:a aac -b:a 192k "$out"
   audio="$audio\"$id\", "
 done
-printf '{ "clips": { %s }, "stills": [%s], "audio": [%s] }\n' "${clips%, }" "$stills" "${audio%, }" > src/footage.json
+printf '{ "clips": { %s }, "stills": [%s], "audio": [%s], "figures": { %s } }\n' "${clips%, }" "$stills" "${audio%, }" "${figures%, }" > src/footage.json
 cat src/footage.json

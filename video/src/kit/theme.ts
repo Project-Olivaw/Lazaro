@@ -1,6 +1,8 @@
 // Olivaw makerkit file. Do not edit it in a project: change it in olivaw-makerkit and run `kit apply`.
-/** One look for the whole video: the colours of the assembly manual. */
+/** One look for the whole video: the Project Olivaw brand (olivaw-makerkit/docs/brand.md). */
 import { loadFont } from "@remotion/google-fonts/SourceSans3";
+
+import { BRAND } from "./brand/tokens";
 
 export const W = 1920;
 export const H = 1080;
@@ -8,20 +10,29 @@ export const FPS = 30;
 
 export const { fontFamily: FONT } = loadFont("normal", { weights: ["400", "600", "700", "900"], subsets: ["latin"] });
 
+/**
+ * Colours. The kit's cards use the brand names (paper, orange, iceblue ...). The older names stay so
+ * project scenes keep working: `blue` is now the ice blue for lines and text, a second series next to
+ * orange in a plot; `blueDark` the same, deeper; `tint` the orange tint.
+ */
 export const C = {
-  ink: "#1E2830",
-  slate: "#39424E",
-  muted: "#5E6B73",
-  gray: "#9AA7AF",
-  mist: "#F4F6F7",
-  paper: "#FFFFFF",
-  blue: "#1F5FBF",
-  blueDark: "#17488F",
-  tint: "#EAF1FB",
-  red: "#D7263D",
-  yellow: "#F5B700",
-  orange: "#F28C28",
-  green: "#2E9E4F",
+  ink: BRAND.ink,
+  slate: "#3D3934", // between ink and grey
+  muted: BRAND.grey,
+  gray: "#A8A298", // light warm grey for inactive lines
+  mist: BRAND.mist,
+  paper: BRAND.paper,
+  white: BRAND.white,
+  black: BRAND.black,
+  orange: BRAND.orange,
+  orangeInk: BRAND.orangeInk,
+  iceblue: BRAND.iceblue,
+  red: BRAND.red,
+  yellow: BRAND.yellow,
+  blue: BRAND.iceblueInk,
+  blueDark: "#195A72",
+  tint: BRAND.orangeTint,
+  green: BRAND.ok,
 } as const;
 
 /** Screw colours, the same code as in the manual. */

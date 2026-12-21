@@ -16,7 +16,7 @@ const Placeholder: React.FC<{ slot: Slot; t: number; dur: number }> = ({ slot, t
       <div style={{ fontSize: 76, fontWeight: 900, marginTop: 18, fontFamily: "monospace" }}>footage/{slot.id}.mp4</div>
       <div style={{ fontSize: 42, fontWeight: 600, marginTop: 20, lineHeight: 1.25 }}>{slot.film}</div>
       {slot.say && (
-        <div style={{ fontSize: 34, marginTop: 26, lineHeight: 1.3, color: "#cfd8e0", borderLeft: `8px solid ${C.blue}`, paddingLeft: 22 }}>
+        <div style={{ fontSize: 34, marginTop: 26, lineHeight: 1.3, color: "#cfd8e0", borderLeft: `8px solid ${C.orange}`, paddingLeft: 22 }}>
           <b style={{ color: C.paper }}>Say:</b> “{slot.say}”
         </div>
       )}

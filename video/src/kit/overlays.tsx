@@ -9,13 +9,13 @@ import { picSrc } from "./types";
 
 const shadow = "0 10px 34px rgba(0,0,0,0.28)";
 
-/** Top-left: the step number in a blue block and its title on a white pill. */
+/** Top-left: the step number in an orange block and its title on a paper pill. */
 export const StepBadge: React.FC<{ t: number; dur: number; badge: string; title: string }> = ({ t, dur, badge, title }) => {
   if (!badge && !title) return null;
   const s = spring(t, 0.15);
   return (
     <div style={{ position: "absolute", left: SAFE.x, top: SAFE.top, display: "flex", alignItems: "stretch", opacity: presence(t, 0.1, dur, 0.25), transform: `scale(${0.8 + 0.2 * s})`, transformOrigin: "left top", boxShadow: shadow, borderRadius: 18, overflow: "hidden", fontFamily: FONT }}>
-      {badge && <div style={{ background: C.blue, color: C.paper, fontWeight: 900, fontSize: 64, padding: "6px 28px", lineHeight: 1.15 }}>{badge}</div>}
+      {badge && <div style={{ background: C.orange, color: C.white, fontWeight: 900, fontSize: 64, padding: "6px 28px", lineHeight: 1.15 }}>{badge}</div>}
       {title && (
         <div style={{ background: C.paper, color: C.ink, fontWeight: 700, fontSize: 46, padding: "0 30px", display: "flex", alignItems: "center", clipPath: `inset(0 ${(1 - easeOut(seg(t, 0.3, 0.8))) * 100}% 0 0)` }}>{title}</div>
       )}
@@ -56,7 +56,7 @@ export const ManualPic: React.FC<{ t: number; dur: number; pic: string; big?: bo
   const w = big ? 900 : 520;
   const s = spring(t, 0.4, 13, 0.8);
   return (
-    <div style={{ position: "absolute", right: SAFE.x, bottom: SAFE.bottom, width: w, height: w * 0.62, background: C.paper, borderRadius: 22, boxShadow: shadow, border: `3px solid ${C.blue}`, opacity: presence(t, 0.35, dur, 0.25), transform: `scale(${0.85 + 0.15 * s})`, transformOrigin: "right bottom", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
+    <div style={{ position: "absolute", right: SAFE.x, bottom: SAFE.bottom, width: w, height: w * 0.62, background: C.paper, borderRadius: 22, boxShadow: shadow, border: `3px solid ${C.orange}`, opacity: presence(t, 0.35, dur, 0.25), transform: `scale(${0.85 + 0.15 * s})`, transformOrigin: "right bottom", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
       <Img src={picSrc(pic)} style={{ maxWidth: "92%", maxHeight: "90%", objectFit: "contain" }} />
     </div>
   );
@@ -67,7 +67,7 @@ export const ChapterBar: React.FC<{ T: number; chapters: { name: string; from: n
   <div style={{ position: "absolute", left: 0, top: 0, width: W, height: 10, display: "flex", gap: 4, background: "rgba(0,0,0,0.25)" }}>
     {chapters.map((c) => (
       <div key={c.name + c.from} style={{ width: `${(c.dur / total) * 100}%`, background: "rgba(255,255,255,0.45)" }}>
-        <div style={{ height: "100%", width: `${seg(T, c.from, c.from + c.dur) * 100}%`, background: C.yellow }} />
+        <div style={{ height: "100%", width: `${seg(T, c.from, c.from + c.dur) * 100}%`, background: C.orange }} />
       </div>
     ))}
   </div>
@@ -77,7 +77,7 @@ export const ChapterBar: React.FC<{ T: number; chapters: { name: string; from: n
 export const LowerThird: React.FC<{ t: number; from: number; to: number; name: string; line: string }> = ({ t, from, to, name, line }) => (
   <div style={{ position: "absolute", left: SAFE.x, bottom: SAFE.bottom, fontFamily: FONT, ...rise(t, from, to) }}>
     <div style={{ display: "flex", boxShadow: shadow, borderRadius: 14, overflow: "hidden" }}>
-      <div style={{ width: 14, background: C.yellow }} />
+      <div style={{ width: 14, background: C.orange }} />
       <div style={{ background: C.paper, padding: "12px 28px" }}>
         <div style={{ fontSize: 40, fontWeight: 900, color: C.ink }}>{name}</div>
         <div style={{ fontSize: 28, fontWeight: 600, color: C.muted }}>{line}</div>

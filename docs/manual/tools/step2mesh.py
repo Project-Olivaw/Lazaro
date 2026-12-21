@@ -1,4 +1,13 @@
-"""Read the STEP assembly; write one mesh per occurrence in assembled position."""
+# Olivaw makerkit file. Do not edit it in a project: change it in olivaw-makerkit and run `kit apply`.
+"""Read the STEP assembly; write one mesh per occurrence in assembled position.
+
+    step2mesh.py <assembly.step> <out dir>
+
+Names are the occurrence path below the root, joined with "/": a plain part is `chassis_1`; a
+bought part placed as a sub-assembly (kit/cad, olivaw_parts) gives `pcb_esp32_1/shield`,
+`pcb_esp32_1/gold` ... CadQuery writes no name on a sub-assembly's occurrence, only on its
+product, so an occurrence without a name (or with only the reader's number) takes its product's.
+"""
 import json, os, sys
 import numpy as np
 import pyvista as pv
@@ -17,17 +26,15 @@ from OCP.TopAbs import TopAbs_FACE, TopAbs_REVERSED
 from OCP.TopoDS import TopoDS
 from OCP.IFSelect import IFSelect_RetDone
 
-src, out = sys.argv[1], sys.argv[2]
-os.makedirs(out, exist_ok=True)
-doc = TDocStd_Document(TCollection_ExtendedString("x"))
-r = STEPCAFControl_Reader(); r.SetNameMode(True)
-assert r.ReadFile(src) == IFSelect_RetDone
-r.Transfer(doc)
-st = XCAFDoc_DocumentTool.ShapeTool_s(doc.Main())
 
 def name(l):
     n = TDataStd_Name()
     return n.Get().ToExtString() if l.FindAttribute(TDataStd_Name.GetID_s(), n) else "?"
+
+
+def _unnamed(s):
+    return s in ("?", "") or s.isdigit()
+
 
 def mesh(shape):
     BRepMesh_IncrementalMesh(shape, 0.05, False, 0.3, True)
@@ -48,26 +55,46 @@ def mesh(shape):
         ex.Next()
     return pv.PolyData(np.array(V), np.array(F).ravel()).clean()
 
-index = []
-def walk(label, loc, path):
-    if st.IsReference_s(label):
-        ref = TDF_Label(); st.GetReferredShape_s(label, ref)
-        l2 = loc.Multiplied(st.GetLocation_s(label))
-        walk_def(ref, l2, path + [name(label)])
-    else:
-        walk_def(label, loc, path + [name(label)])
-def walk_def(label, loc, path):
-    if st.IsAssembly_s(label):
-        seq = TDF_LabelSequence(); st.GetComponents_s(label, seq)
-        for i in range(1, seq.Length() + 1): walk(seq.Value(i), loc, path)
-    else:
-        shp = st.GetShape_s(label).Moved(loc)
-        m = mesh(shp)
-        nm = "/".join(path[1:]).replace(":", "_")
-        fn = nm.replace("/", "__") + ".vtp"
-        m.save(f"{out}/{fn}")
-        index.append({"name": nm, "file": fn, "bounds": [round(b, 2) for b in m.bounds], "n": m.n_cells})
-roots = TDF_LabelSequence(); st.GetFreeShapes(roots)
-for i in range(1, roots.Length() + 1): walk(roots.Value(i), TopLoc_Location(), [])
-json.dump(index, open(f"{out}/index.json", "w"), indent=1)
-for e in index: print(e["name"], e["bounds"], e["n"])
+
+def convert(src, out):
+    """Mesh every leaf occurrence of `src` into `out`; returns the index (also written as index.json)."""
+    os.makedirs(out, exist_ok=True)
+    doc = TDocStd_Document(TCollection_ExtendedString("x"))
+    r = STEPCAFControl_Reader(); r.SetNameMode(True)
+    assert r.ReadFile(src) == IFSelect_RetDone
+    r.Transfer(doc)
+    st = XCAFDoc_DocumentTool.ShapeTool_s(doc.Main())
+    index = []
+
+    def walk(label, loc, path):
+        if st.IsReference_s(label):
+            ref = TDF_Label(); st.GetReferredShape_s(label, ref)
+            l2 = loc.Multiplied(st.GetLocation_s(label))
+            nm = name(label)
+            if _unnamed(nm) and not _unnamed(name(ref)):
+                nm = name(ref)
+            walk_def(ref, l2, path + [nm])
+        else:
+            walk_def(label, loc, path + [name(label)])
+
+    def walk_def(label, loc, path):
+        if st.IsAssembly_s(label):
+            seq = TDF_LabelSequence(); st.GetComponents_s(label, seq)
+            for i in range(1, seq.Length() + 1): walk(seq.Value(i), loc, path)
+        else:
+            shp = st.GetShape_s(label).Moved(loc)
+            m = mesh(shp)
+            nm = "/".join(path[1:]).replace(":", "_")
+            fn = nm.replace("/", "__") + ".vtp"
+            m.save(f"{out}/{fn}")
+            index.append({"name": nm, "file": fn, "bounds": [round(b, 2) for b in m.bounds], "n": m.n_cells})
+
+    roots = TDF_LabelSequence(); st.GetFreeShapes(roots)
+    for i in range(1, roots.Length() + 1): walk(roots.Value(i), TopLoc_Location(), [])
+    json.dump(index, open(f"{out}/index.json", "w"), indent=1)
+    return index
+
+
+if __name__ == "__main__":
+    for e in convert(sys.argv[1], sys.argv[2]):
+        print(e["name"], e["bounds"], e["n"])
