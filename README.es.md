@@ -1,14 +1,21 @@
+<a href="https://github.com/Project-Olivaw"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/olivaw-lockup-project-dark.png">
+  <img src="docs/brand/olivaw-lockup-project-light.png" alt="Project Olivaw" width="300">
+</picture></a>
+
 # Lázaro — el robot que aprendió solo a levantarse
 
 > *«Lázaro, levántate y anda.»* Dos micro servos, una IMU y un ESP32-S2. Sin movimientos
 > programados a mano: cada comportamiento es una red neuronal entrenada con **aprendizaje por
 > refuerzo en MuJoCo** y convertida a **aritmética entera** para correr en un chip sin FPU.
 
-![Lázaro levantándose en simulación](docs/images/sim-getup.gif)
+<p align="center"><img src="docs/manual/img/hero.png" alt="Lázaro, cuerpo blanco y brazo naranja" width="320"></p>
 
-**[English](README.md)** · Parte de Project Olivaw · Licencia MIT
+**[English](README.md)** · Parte de [Project Olivaw](https://github.com/Project-Olivaw) ([marca](https://github.com/Project-Olivaw/.github/blob/main/brand/README.md)) · Licencia MIT. **Estado:** diseñado y verificado en simulación; falta la puesta en marcha en el banco.
 
 ## Qué hace
+![Lázaro levantándose en simulación](docs/images/sim-getup.gif)
+
 - **Se levanta solo.** Lo tumbas, detecta la caída, espera a quedarse quieto y usa el brazo como
   palanca para volver a su base. En simulación, el mismo código del firmware lo logra en
   **0,7 s de mediana, el 93 % de las veces** en el robot tal como quedó en el CAD.
@@ -54,7 +61,7 @@ uv run lazaro sim-server                # robot simulado para la app
 
 ## Materiales (≈ 25 USD)
 Lolin S2 Mini · 2× MG90S · GY-6500 (MPU-6500) o GY-91 (MPU-9250) o GY-521 (MPU-6050) ·
-condensador 1000 µF + 100 nF · cable USB-C de datos · cables Dupont · tornillos M2 · ≈ 35 g de PLA.
+condensador 1000 µF + 100 nF · cable USB-C de datos · cables Dupont · tornillos M2 · ≈ 35 g de PLA+ (blanco el cuerpo, naranja el brazo).
 Detalle en [`hardware/bom.md`](hardware/bom.md).
 
 **Estado honesto:** todo está verificado en simulación y con pruebas; todavía no ha corrido en un

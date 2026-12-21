@@ -16,6 +16,12 @@ computer. Pins are named by the **silkscreen labels** on the S2 Mini (`16`, `18`
 
 Schematic: [`hardware/schematics/schematic.svg`](../hardware/schematics/schematic.svg).
 
+![the bench build: S2 Mini, IMU, perfboard rail with the capacitors, two servos](manual/img/fig-wiring.png)
+
+The whole bench build in one picture (pad positions and wire colours are illustrative; the table
+and the silkscreen are what count). Its animated version, with the staggered `wake`, is built by
+[`docs/figures/`](figures/).
+
 ## Step 0 — the board alone
 Plug the S2 Mini in (data cable, directly into the computer), `./scripts/flash.sh`
 ([04](04-flash-firmware.md): the very first time it asks for one boot dance), then

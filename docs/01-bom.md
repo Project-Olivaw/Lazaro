@@ -11,7 +11,8 @@ The full list with prices and notes is [`hardware/bom.md`](../hardware/bom.md)
   (0x70 / 0x71 / 0x73 / 0x68) and configures itself.
 - **1000 µF electrolytic + 100 nF ceramic** capacitors for the servo rail.
 - A **short, thick, data-capable USB-C cable**. It powers the servos too.
-- Dupont wires, header pins, M2 screws, ≈ 35 g of PLA.
+- Dupont wires, header pins, M2 screws, ≈ 35 g of PLA+: white for the base and the bracket, orange
+  for the arm.
 
 ## Why these parts
 - *S2 Mini*: native USB (one cable for power, flashing, console and telemetry), Wi-Fi, 4 MB

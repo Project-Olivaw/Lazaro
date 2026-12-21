@@ -1,14 +1,21 @@
+<a href="https://github.com/Project-Olivaw"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/olivaw-lockup-project-dark.png">
+  <img src="docs/brand/olivaw-lockup-project-light.png" alt="Project Olivaw" width="300">
+</picture></a>
+
 # Lázaro — the robot that taught itself to stand up
 
 > *«Lázaro, levántate y anda.»* Two micro servos, an IMU and an ESP32-S2. No hand-written moves:
 > every behaviour is a neural network trained by **reinforcement learning in MuJoCo**, then
 > squeezed into **integer maths** so it runs on a chip without a floating-point unit.
 
-![Lázaro getting up in simulation](docs/images/sim-getup.gif)
+<p align="center"><img src="docs/manual/img/hero.png" alt="Lázaro, white body and orange arm" width="320"></p>
 
-**[Español](README.es.md)** · Part of Project Olivaw · MIT licence
+**[Español](README.es.md)** · Part of [Project Olivaw](https://github.com/Project-Olivaw) ([brand](https://github.com/Project-Olivaw/.github/blob/main/brand/README.md)) · MIT licence. **Status:** designed and verified in simulation; bench bring-up next.
 
 ## What it does
+![Lázaro getting up in simulation](docs/images/sim-getup.gif)
+
 - **Gets up by itself.** Knock it over and it detects the fall, waits until it is still, and levers
   itself back onto its base with the arm. In simulation the firmware's own code does this in
   **0.7 s median, 93 % of the time** on the as-built robot (see [results](#results)).
