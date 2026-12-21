@@ -32,7 +32,7 @@ export const PROJECT: Project = {
     ],
     about:
       "Two micro servos, an IMU and an ESP32-S2. Nobody wrote its moves: a neural network learned them in a simulator, then got squeezed into integer maths to run on a chip with no floating point.\nEverything is free and open: models, firmware, simulator, training code and the phone app.",
-    partsLine: "Parts: Lolin S2 Mini (ESP32-S2), 2 x MG90S, MPU-6500 IMU, 1000 uF capacitor, USB-C cable, about 35 g of PLA.",
+    partsLine: "Parts: Lolin S2 Mini (ESP32-S2), 2 x MG90S, MPU-6500 IMU, 1000 uF capacitor, USB-C cable, about 35 g of PLA+ (white body, orange arm).",
     tags: "reinforcement learning, mujoco, esp32, sim to real, 3d printed robot, mg90s, robot learns, ppo, rust embedded, tinyml",
   },
 };
