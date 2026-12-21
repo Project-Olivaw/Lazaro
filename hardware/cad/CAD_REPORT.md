@@ -12,7 +12,8 @@ below. Change a number and recompute, or edit the list at the top of the script 
 | `stl/*.step` | each printed part in the **robot base frame**, at the zero pose |
 | `lazaro-assembly.step` | everything, including the reference servos and horns |
 | `lazaro.f3d` | Fusion archive: parameters, components, J1 and J2 joints |
-| `renders/` | upright, side (XZ), back, and a push-up pose (J1 = 60°, J2 = −90°) |
+| `renders/` | upright, side (XZ), back, and a push-up pose (J1 = 60°, J2 = −90°); `lazaro-mark-*.png`, the lettering |
+| `stl/arm-plain.*`, `marks/` | the arm as Fusion exported it, and the CadQuery scripts that add the family mark to it |
 
 ## Checks
 
@@ -86,3 +87,69 @@ mass_g = 6.0                         # arm ~5.6 + horn ~0.3; COM (0, 5.8, 45.0) 
 | `tongue_*`, `pad_*`, `tip_chamfer`, `base_fillet`, `pivot_chamfer` | see script | details |
 
 The IMU hole positions (`imu_hole_dx`, `imu_hole_dy`) are placeholders. Measure your breakout.
+
+## Family mark on the arm
+
+Added on 2026-12-21 with CadQuery, as booleans on the exported arm ([`marks/`](marks/)): `marks/build.py` reads
+`stl/arm-plain.step` and writes `stl/arm.step`, `stl/arm.stl`, the arm in `lazaro-assembly.step` and in
+`3D-Print/model.3mf`; `marks/check.py` prints the checks below; `marks/render.py` draws the close-ups.
+Base and bracket are unchanged. The same feature is written into [`FUSION_PROMPT.md`](FUSION_PROMPT.md) (Part 3,
+step 4) for a future Fusion rebuild; `lazaro.f3d` and `fusion/build_lazaro.py` do not have it yet.
+
+| Name, on the front face | Model plate, on the back face |
+| :---: | :---: |
+| ![LÁZARO](renders/lazaro-mark-name.png) | ![PROJECT OLIVAW, P12](renders/lazaro-mark-plate.png) |
+
+![The arm as it lies on the bed](renders/lazaro-mark-print.png)
+
+**Where, and why there.** The arm is the big flat part, the first thing you see, and the only printed part with
+free flat faces: the base's top carries the boards and the perfboard, its −Y edge is 4 mm tall, the J1 wall and
+the bracket are mostly window with a servo in it, and the base's underside and the arm's ±X faces and tip touch
+the table. So the name goes on the arm's **front face** (+Y, the face on the cover) and the model plate on its
+**back face** (−Y, the face you see from behind, above servo J2). Both run along the arm and read from the horn
+end to the tip, so standing up they read bottom to top, like the spine of a book.
+
+| | Name | Model plate |
+|---|---|---|
+| Text | `LÁZARO` | `PROJECT OLIVAW` and `P12`, split by a 0.9 mm slot |
+| Font | Saira Expanded ExtraBold, size 7.8 mm | the same, 5.75 mm and 7.18 mm |
+| Letters | caps 5.4 mm, the Á 7.1 mm; strokes 1.2 to 1.8 mm, the accent 1.0 mm | caps 4.0 mm and 5.0 mm; strokes 0.86 mm and up |
+| Kind | sunk 0.6 mm into the face that lies on the bed | a raised 0.6 mm plate, 77.5 x 8.6 mm, two corners cut 2 mm, letters cut through it |
+| Place | centred across the 8 mm flat, centre 64.25 mm from the horn end | 27 to 104.5 mm from the horn end, centred across the bar |
+| Prints | crisp, no supports: the bed face, with 0.6 mm bridges over each stroke | last, on the face that looks up: change to white before layer 31 (above 6.0 mm) and the plate is white with orange letters |
+
+**Below the brief's 6 mm letter height, on purpose.** The front face is flat for only 8 mm between its 1 mm edge
+chamfers, and a 6 mm cap with Saira's acute accent needs 7.8 mm, so the name is as big as fits with 0.47 mm to
+spare (caps 5.4 mm, the Á 7.1 mm). "PROJECT OLIVAW" at 6 mm caps is 83 mm long, longer than the 77.5 mm free on
+the back face, so the plate's letters are 4.0 mm (P12 5.0 mm). Saira ExtraBold's strokes keep both printable:
+1.0 mm and wider in the name (the accent; the letters 1.2 mm), 0.86 mm and wider on the plate (the brief's minimum is 0.8 mm). Bigger letters would
+need a wider arm, which the simulator and the policies would have to follow.
+
+**Checks** (`marks/check.py`, all passed):
+
+- `arm.step` is one valid solid; `arm.stl` and `arm-plain.stl` are watertight with consistent winding. The print
+  transform used for `arm.stl` reproduces `arm-plain.stl` from `arm-plain.step` exactly (0.000 mm).
+- Print orientation unchanged: same bed footprint (x −4…4, y −55…54 mm); the part is 6.6 mm tall instead of 6.0.
+  Seen from above in the slicer the plate reads normally; the name reads normally from below, through the bed,
+  and therefore mirrored in the slicer's top view: that is correct.
+- Wall under the name 5.4 mm (the arm is solid there). Nearest other feature to the name: the edge chamfer, 0.47 mm;
+  the nearest hole is 23.2 mm away. Plate to the horn recess 3.2 mm (it starts 2.8 mm past it, so the horn
+  screws stay reachable).
+- The plate is the only added material. Over J1 and J2 from −90° to +90° in 15° steps it never comes closer than
+  10.7 mm to the base, 11.1 mm to the bracket, 12.3 mm to servo J2 and 29.4 mm to J1's horn. Neither face ever meets
+  the table: the arm swings in the XZ plane and touches the ground with its ±X faces and tip.
+- `3D-Print/model.3mf` (Bambu Studio project): only the arm object's mesh is replaced (watertight, 6 294.3 mm³), in
+  the same place on the plate. Its thumbnails and any saved slice are stale: open it and slice again. That project
+  prints all three parts together in one filament; for the white plate, print the arm on its own plate.
+
+| Solid PLA, 1.24 g/cm³ | Volume | Mass | COM (base frame, zero pose) |
+|---|---|---|---|
+| plain arm | 6 070.0 mm³ | 7.527 g | (0.00, 33.00, 117.55) mm |
+| name cut out | −69.4 mm³ | −0.086 g | |
+| plate added | +293.7 mm³ | +0.364 g | |
+| marked arm | 6 294.3 mm³ | 7.805 g | (0.01, 32.82, 117.92) mm |
+
+The lettering sits in solid skin layers, so the printed arm gains about the same **+0.28 g** (about 5.9 g instead of
+5.6 g printed) and its centre of mass moves 0.4 mm towards the tip. That is under half a gram, inside what weighing
+the real arm corrects anyway (`[beam] mass_g = 6.0` in `params.toml`, "weigh it"): no change to `params.toml`, the
+simulator or the policies now. Weigh the printed arm with its horn as before.

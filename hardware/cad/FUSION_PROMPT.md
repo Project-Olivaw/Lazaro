@@ -98,6 +98,24 @@ straight up (+Z); positive rotation is right-handed about +Y (tips the link towa
    that tip is the "hand" that pushes against the table. Optional: a 0.8 mm-deep pocket for a
    rubber pad (bicycle inner tube) on both faces of the last 15 mm for grip.
 3. Target mass ≈ 7 g (lighten with slots if needed, but keep it stiff).
+4. Family mark (do it last, after every other feature, as two separate features so either can be
+   suppressed). Font: Saira Expanded ExtraBold (OFL; the file is in the repository at
+   docs/manual/latex/fonts/SairaExpanded-ExtraBold.ttf; install it first). Both texts run along
+   the arm and read from the horn end towards the tip.
+   a. Name: "LÁZARO" (capitals, with the acute accent), text height 7.8 mm (Fusion's text height
+      is the font size: caps 5.4 mm, the Á 7.1 mm), centred across the arm's +Y face (the face
+      away from the horn recess) and centred at 64.25 mm from the horn end of the bar, so 56.25 mm
+      from the J2 axis; cut 0.6 mm deep. Letter tops point to +X at the zero pose. It must stay
+      on the flat between the 1 mm edge chamfers and clear of the horn screw holes.
+   b. Model plate on the -Y face (the face with the horn recess): a 0.6 mm raised plate 77.5 x 8.6 mm
+      centred across the arm, from 27 mm to 104.5 mm from the horn end (so it starts 2.8 mm past the
+      horn recess and ends 0.5 mm before the round tip), with two opposite corners cut at 2 x 2 mm.
+      Cut through it (0.6 mm, down to the arm's face): "PROJECT OLIVAW" at text height 5.75 mm,
+      then a 0.9 x 6 mm slot, then "P12" at 7.18 mm, 2.4 mm gaps on both sides of the slot, the
+      group centred on the plate. Letter tops point to -X.
+   The raised plate is printed last (the arm lies with the -Y face up) so a filament change at
+   arm_thk turns it white. Check: no lettering within 0.5 mm of a hole, the horn recess or an edge
+   chamfer, and the plate clears servo J2 over the whole J2 range.
 
 ## Assembly and checks
 - Insert two MG90S bodies (simple boxes with the tab geometry are fine) and two horns as
@@ -114,11 +132,18 @@ straight up (+Z); positive rotation is right-handed about +Y (tips the link towa
 ## Exports
 Export each printed part as STEP and STL (mm, high refinement) named:
 base.step / base.stl, bracket.step / bracket.stl, arm.step / arm.stl
-(and servo_clamp.* if you added one). Orientation for printing: base bottom-down, bracket with the
+(and servo_clamp.* if you added one), and the arm once more with the two mark features
+suppressed as arm-plain.step / arm-plain.stl. Orientation for printing: base bottom-down, bracket with the
 horn face down, arm flat. Save them into the repository folder `hardware/cad/stl/`.
 ```
 
 ---
+
+> **The mark is not in `lazaro.f3d` yet.** The current Fusion archive and `fusion/build_lazaro.py`
+> predate step 4 of Part 3: the lettering was added afterwards with CadQuery on the exported arm
+> ([`marks/`](marks/)), which writes `stl/arm.*` from `stl/arm-plain.step`. A Fusion rebuild that
+> follows the prompt above makes the same part; until then, re-run `marks/build.py` after every
+> new Fusion export of the arm.
 
 ## After Fusion
 1. Put the exports in [`stl/`](stl/).

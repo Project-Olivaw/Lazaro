@@ -24,9 +24,9 @@ CONTENT_MODULES = ["content"]
 SHOT_MODULES = ["shots"]
 
 # part-name prefix -> colour, first match wins. Printed parts in the brand spools they are printed in
-# (white body, orange arm); bought parts in their real colours; screws keep the step code below.
+# (white body, orange arm with its white model plate); bought parts in their real colours; screws keep the step code below.
 COLORS = [
-    ("base", "print_white"), ("bracket", "print_white"), ("arm", "print_orange"),
+    ("base", "print_white"), ("bracket", "print_white"), ("arm_plate", "print_white"), ("arm", "print_orange"),
     ("ref_servo", "plastic_black"), ("ref_horn", "plastic_ivory"),
     ("pcb_mcu", "mask_blue"), ("pcb_imu", "mask_purple"), ("blk_usb", "shield"), ("blk_mcu", "shield"), ("blk_", "chip"),
     ("tap_", "#d7263d"), ("m2_", "#2e9e4f"), ("hs_", "#f0a500"), ("ctr_", "#d84f9f"),

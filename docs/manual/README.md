@@ -31,6 +31,8 @@ In every picture the **coloured** parts are the ones you add in that step. **Pal
 
 Printed parts, in PLA+: the base and the bracket in **white** (ELEGOO PLA+ white), the arm in **orange** (ELEGOO PLA+ orange). 0.2 mm layers, 3 walls, 25 % gyroid. Base bottom-down, bracket horn-face-down, arm flat. Files: [`hardware/cad/stl`](../../hardware/cad/stl).
 
+> The arm carries Lázaro's name, sunk into the face on the bed, and a **PROJECT OLIVAW | P12** plate on the face that looks up. Print the arm on its own and change to **white** before layer 31 (the first above 6.0 mm): the plate comes out white. `arm-plain.stl` has no lettering.
+
 | <img src="img/part-base.png" width="150"> | <img src="img/part-bracket.png" width="150"> | <img src="img/part-arm.png" width="150"> |
 | :---: | :---: | :---: |
 | **1 x** base | **1 x** bracket | **1 x** arm |

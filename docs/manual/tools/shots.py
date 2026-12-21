@@ -8,11 +8,11 @@ BACK = (1.0, -1.25, 0.8)       # looking at the servo side (-Y): boards and serv
 BOARDS = "pcb_mcu blk_usb blk_mcu_can"
 IMU = "pcb_imu blk_imu_chip"
 LINK = "bracket_1 ref_servo_j2_1 tap_j2_* ref_horn_j1_1 hs_j1_*"
-ARM = "arm_1 ref_horn_j2_1 hs_j2_*"
+ARM = "arm_1 arm_plate_1 ref_horn_j2_1 hs_j2_*"
 BASE = "base_1 ref_servo_j1_1 tap_j1_* m2_imu_* " + BOARDS + " " + IMU
 
 THUMBS = {   # catalogue picture -> (parts, view)
-    "base": ("base_1", BACK), "bracket": ("bracket_1", BACK), "arm": ("arm_1", (1, -1.3, 0.3)),
+    "base": ("base_1", BACK), "bracket": ("bracket_1", BACK), "arm": ("arm_1 arm_plate_1", (1, -1.3, 0.3)),
     "servo": ("ref_servo_j1_1", BACK), "horn": ("ref_horn_j1_1", FRONT),
     "s2mini": (BOARDS, BACK), "imu": (IMU, BACK),
     "tap": ("tap_j1_1", (1, 0.6, 0.5)), "m2": ("m2_imu_1", (1, 0.6, 0.5)),
@@ -41,7 +41,7 @@ def render(P, out, root):
          labels=[("shaft at the bottom", (0, 62, 70), (-270, 60))], **big)
     shot(P, o("b2"), old="bracket_1 ref_servo_j2_1 tap_j2_*", new=[("ref_horn_j1_1", (0, -30, 0)), ("hs_j1_*", (0, -50, 0))], view=BACK,
          labels=[("horn arm points up", (0, -17, 46), (230, -40))], **big)
-    shot(P, o("c1"), old="arm_1", new=[("ref_horn_j2_1", (0, -30, 0)), ("hs_j2_*", (0, -50, 0))], view=BACK,
+    shot(P, o("c1"), old="arm_1 arm_plate_1", new=[("ref_horn_j2_1", (0, -30, 0)), ("hs_j2_*", (0, -50, 0))], view=BACK,
          labels=[("horn arm points to the tip", (0, 0, 86), (300, -30))], size=(1500, 1500))
     done_a = BASE
     shot(P, o("d1"), old=done_a, new=[(LINK, (0, 40, 0), (0, 0, 0), "one"), ("ctr_j1", (0, 78, 0))], view=FRONT,

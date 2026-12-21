@@ -14,7 +14,7 @@ rough USD (2026) and vary by shop; buy from any electronics store or marketplace
 | 7 | Dupont jumpers (F-F, M-F) + 2.54 mm male headers | 1 set | 3 | servo plugs are female 3-pin |
 | 8 | Perfboard 30 × 40 mm *(optional)* | 1 | 1 | a tidy 5 V/GND rail with the capacitors |
 | 9 | M2 × 6 screws + nuts | 8 | — | board, IMU, bracket |
-| 10 | PLA+ filament, **white** and **orange** | ≈ 35 g | 1 | base and bracket in white, the arm (≈ 6 g) in orange (see `cad/`) |
+| 10 | PLA+ filament, **white** and **orange** | ≈ 35 g | 1 | base and bracket in white, the arm (≈ 6 g) in orange with a change to white at 6.0 mm for its model plate (see `cad/stl/README.md`) |
 | 11 | Double-sided foam tape *(optional)* | — | 1 | the IMU must still be **rigid** and flat |
 | 12 | Powered USB hub, 5 V ≥ 2 A *(only if needed)* | 1 | 15 | if your computer's port browns out (see troubleshooting) |
 | 13 | 2S LiPo (7.4 V, about 1200 mAh) + 5 V/3 A buck such as an MP1584EN *(future)* | 1 | 20 | untethered version, `docs/13-next-steps.md` |

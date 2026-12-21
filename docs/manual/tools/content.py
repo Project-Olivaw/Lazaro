@@ -27,6 +27,9 @@ BLOCKS = [
     ("p", "Printed parts, in PLA+: the base and the bracket in **white** (ELEGOO PLA+ white), the arm in **orange** "
           "(ELEGOO PLA+ orange). 0.2 mm layers, 3 walls, 25 % gyroid. Base bottom-down, bracket horn-face-down, "
           "arm flat. Files: [`hardware/cad/stl`](../../hardware/cad/stl)."),
+    ("note", "The arm carries Lázaro's name, sunk into the face on the bed, and a **PROJECT OLIVAW | P12** "
+             "plate on the face that looks up. Print the arm on its own and change to **white** before layer 31 "
+             "(the first above 6.0 mm): the plate comes out white. `arm-plain.stl` has no lettering."),
     ("parts", [(1, "base"), (1, "bracket"), (1, "arm")]),
     ("p", "Bought parts. Full list with prices: [`hardware/bom.md`](../../hardware/bom.md)."),
     ("parts", [(2, "servo"), (2, "horn"), (1, "s2mini"), (1, "imu"), (4, "tap"), (2, "m2"), (4, "hornscrew"), (2, "centre")]),

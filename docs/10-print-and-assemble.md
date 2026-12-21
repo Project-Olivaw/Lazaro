@@ -21,6 +21,17 @@ watertight and manifold), `stl/*.step` (each part in the robot frame), `lazaro-a
 ## Print
 PLA, 0.2 mm, 3 walls, 25 % gyroid; base bottom-down, bracket horn-face-down, arm flat.
 
+The arm carries the family mark: "LÁZARO" sunk into its front face (the face on the bed) and a
+"PROJECT OLIVAW | P12" plate raised on its back face. Print it in orange on its own plate and
+change to white filament before layer 31 (the first layer above 6.0 mm): the plate comes out
+white. `stl/arm-plain.stl` is the same arm without lettering. Details and checks:
+[`hardware/cad/stl/README.md`](../hardware/cad/stl/README.md) and the
+[CAD report](../hardware/cad/CAD_REPORT.md#family-mark-on-the-arm).
+
+| Name (front face) | Model plate (back face) |
+| :---: | :---: |
+| ![LÁZARO on the arm](../hardware/cad/renders/lazaro-mark-name.png) | ![PROJECT OLIVAW, P12](../hardware/cad/renders/lazaro-mark-plate.png) |
+
 ## Assemble
 **With pictures:** the [assembly manual](manual/README.md) ([PDF](manual/lazaro-assembly-manual.pdf)) shows every
 step below, one picture each. It puts the S2 Mini in before servo J1, which is easier: the board sits under the servo.
