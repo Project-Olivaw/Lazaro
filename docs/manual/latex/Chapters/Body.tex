@@ -21,7 +21,7 @@ In every picture the \textbf{coloured} parts are the ones you add in that step. 
 
 \section{Parts}
 
-Printed parts, in PLA: 0.2 mm layers, 3 walls, 25 \% gyroid. Base bottom-down, bracket horn-face-down, arm flat. Files: \href{https://github.com/Project-Olivaw/Lazaro/blob/master/hardware/cad/stl}{\code{hardware/cad/stl}}.
+Printed parts, in PLA+: the base and the bracket in \textbf{white} (ELEGOO PLA+ white), the arm in \textbf{orange} (ELEGOO PLA+ orange). 0.2 mm layers, 3 walls, 25 \% gyroid. Base bottom-down, bracket horn-face-down, arm flat. Files: \href{https://github.com/Project-Olivaw/Lazaro/blob/master/hardware/cad/stl}{\code{hardware/cad/stl}}.
 
 \begin{center}
 \partcell{1}{part-base}{base}\partcell{1}{part-bracket}{bracket}\partcell{1}{part-arm}{arm}
@@ -34,7 +34,7 @@ Bought parts. Full list with prices: \href{https://github.com/Project-Olivaw/Laz
 \partcell{4}{part-tap}{servo mounting screw}\partcell{2}{part-m2}{M2\,×\,6 screw}\partcell{4}{part-hornscrew}{small horn screw}\partcell{2}{part-centre}{horn centre screw}
 \end{center}
 
-Tools: small Phillips screwdriver, soldering iron, side cutters, one zip tie.
+Tools: soldering iron (lead-free Sn99.3Cu0.7 solder melts at 227 C: run the tip at about 350 C), wire stripper, multimeter, small Phillips screwdriver, side cutters, one zip tie.
 
 \section{Before you build}
 
@@ -43,11 +43,15 @@ Lázaro is wired and tested \textbf{on the bench first}, loose on the table, and
 {\small\zebra\begin{tabularx}{\linewidth}{@{}lYY@{}}
 \toprule
 \thd{Do} & \thd{Guide} & \thd{You are ready when} \\ \midrule
-Wire the boards and servos & \href{https://github.com/Project-Olivaw/Lazaro/blob/master/03-wiring-bench.md}{03 Wiring on the bench} & it matches the diagram \\
+Wire the boards and servos & \href{https://github.com/Project-Olivaw/Lazaro/blob/master/03-wiring-bench.md}{03 Wiring on the bench} & it matches the picture below \\
 Flash the firmware & \href{https://github.com/Project-Olivaw/Lazaro/blob/master/04-flash-firmware.md}{04 Flash the firmware} & the console shows \code{imu: MPU6500} \\
 Send \code{wake} & \href{https://github.com/Project-Olivaw/Lazaro/blob/master/05-calibrate.md}{05 Calibrate} & both servos move to their centre and hold \\
 \bottomrule
 \end{tabularx}}
+
+\begin{center}\includegraphics[width=0.98\linewidth]{fig-wiring}\end{center}
+
+The bench build, all on the USB cable. VBUS and GND go to a rail on a piece of perfboard with the 1000 uF capacitor (stripe to GND) and a 100 nF one; both servos take power from the rail and their signal from pins \code{16} (J1) and \code{18} (J2); the IMU takes \code{3V3}, \code{GND}, \code{33} (SDA) and \code{35} (SCL), plus NCS to \code{3V3} and AD0 to \code{GND}. Pad positions in the picture are illustrative: follow the silkscreen. After \code{wake}, J1 moves to its centre first and J2 follows 400 ms later, so the two never start together.
 
 \begin{aviso}Solder the wires \textbf{straight to the S2 Mini}, or use right-angle headers. The board sits under servo J1: upright pins do not fit.\end{aviso}
 
@@ -90,6 +94,16 @@ Send \code{wake} & \href{https://github.com/Project-Olivaw/Lazaro/blob/master/05
 \buildstep{D2}{Arm onto servo J2}{}{\need{1}{\thumb{part-centre}}{horn centre screw}}{d2}{The same for the arm on J2's shaft, pointing \textbf{straight up}. Centre screw through the hole in the arm.}{8.2cm}
 
 \begin{goodbox}Move both joints gently by hand through their range (power off). Nothing should touch. Plug in and send \code{wake}: the robot stands straight, as on the cover.\end{goodbox}
+
+\section{What it does}
+
+Knocked over, Lázaro pushes itself back up with its two servos, the arm levering it off the table. A trained policy decides how: here a simulated get-up, slowed down four times, from lying flat to standing in 0.64 seconds.
+
+\begin{center}\includegraphics[width=0.80\linewidth]{fig-getup}\end{center}
+
+\begin{center}\includegraphics[width=0.80\linewidth]{fig-policy}\end{center}
+
+The policy is a small neural network that runs on the S2 Mini 50 times a second in whole numbers only. 39 numbers go in (the last three frames of IMU readings, joint targets and actions), two layers of 64 work on them, and out come the two servo targets: 6 720 multiply-adds per tick.
 
 \section{After the build}
 

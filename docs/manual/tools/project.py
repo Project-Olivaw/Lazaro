@@ -18,16 +18,17 @@ LINKS = [
     ("Build guide", REPO + "/tree/master/docs", "The full guide: wiring, flashing, calibration, training"),
     ("Project Olivaw", "https://github.com/Project-Olivaw", "Everything else in Project Olivaw"),
 ]
-FACTS = [("Pieces", "3 printed (PLA), 2 MG90S servos, S2 Mini, IMU, 12 screws")]
+FACTS = [("Pieces", "3 printed (white and orange PLA+), 2 MG90S servos, S2 Mini, IMU, 12 screws")]
 
 CONTENT_MODULES = ["content"]
 SHOT_MODULES = ["shots"]
 
-# part-name prefix -> colour, first match wins
+# part-name prefix -> colour, first match wins. Printed parts in the brand spools they are printed in
+# (white body, orange arm); bought parts in their real colours; screws keep the step code below.
 COLORS = [
-    ("base", "#8d99a6"), ("bracket", "#f28c28"), ("arm", "#3b4652"),
-    ("ref_servo", "#4a8fe0"), ("ref_horn", "#e9cf6a"),
-    ("pcb_mcu", "#2b3340"), ("pcb_imu", "#7a52c7"), ("blk_usb", "#cfd6dc"), ("blk_", "#aab3bb"),
+    ("base", "print_white"), ("bracket", "print_white"), ("arm", "print_orange"),
+    ("ref_servo", "plastic_black"), ("ref_horn", "plastic_ivory"),
+    ("pcb_mcu", "mask_blue"), ("pcb_imu", "mask_purple"), ("blk_usb", "shield"), ("blk_mcu", "shield"), ("blk_", "chip"),
     ("tap_", "#d7263d"), ("m2_", "#2e9e4f"), ("hs_", "#f0a500"), ("ctr_", "#d84f9f"),
 ]
 

@@ -24,20 +24,28 @@ BLOCKS = [
              "ones come in the bag with each servo."),
 
     ("h", "Parts"),
-    ("p", "Printed parts, in PLA: 0.2 mm layers, 3 walls, 25 % gyroid. Base bottom-down, bracket horn-face-down, "
+    ("p", "Printed parts, in PLA+: the base and the bracket in **white** (ELEGOO PLA+ white), the arm in **orange** "
+          "(ELEGOO PLA+ orange). 0.2 mm layers, 3 walls, 25 % gyroid. Base bottom-down, bracket horn-face-down, "
           "arm flat. Files: [`hardware/cad/stl`](../../hardware/cad/stl)."),
     ("parts", [(1, "base"), (1, "bracket"), (1, "arm")]),
     ("p", "Bought parts. Full list with prices: [`hardware/bom.md`](../../hardware/bom.md)."),
     ("parts", [(2, "servo"), (2, "horn"), (1, "s2mini"), (1, "imu"), (4, "tap"), (2, "m2"), (4, "hornscrew"), (2, "centre")]),
-    ("p", "Tools: small Phillips screwdriver, soldering iron, side cutters, one zip tie."),
+    ("p", "Tools: soldering iron (lead-free Sn99.3Cu0.7 solder melts at 227 C: run the tip at about 350 C), "
+          "wire stripper, multimeter, small Phillips screwdriver, side cutters, one zip tie."),
 
     ("h", "Before you build"),
     ("p", "Lázaro is wired and tested **on the bench first**, loose on the table, and only then moved into the "
           "printed parts. It is much easier to find a bad solder joint that way."),
     ("table", ["Do", "Guide", "You are ready when"], [
-        ["Wire the boards and servos", "[03 Wiring on the bench](../03-wiring-bench.md)", "it matches the diagram"],
+        ["Wire the boards and servos", "[03 Wiring on the bench](../03-wiring-bench.md)", "it matches the picture below"],
         ["Flash the firmware", "[04 Flash the firmware](../04-flash-firmware.md)", "the console shows `imu: MPU6500`"],
         ["Send `wake`", "[05 Calibrate](../05-calibrate.md)", "both servos move to their centre and hold"]]),
+    ("img", "fig-wiring", 0.98),
+    ("p", "The bench build, all on the USB cable. VBUS and GND go to a rail on a piece of perfboard with the 1000 uF "
+          "capacitor (stripe to GND) and a 100 nF one; both servos take power from the rail and their signal from "
+          "pins `16` (J1) and `18` (J2); the IMU takes `3V3`, `GND`, `33` (SDA) and `35` (SCL), plus NCS to `3V3` "
+          "and AD0 to `GND`. Pad positions in the picture are illustrative: follow the silkscreen. After `wake`, "
+          "J1 moves to its centre first and J2 follows 400 ms later, so the two never start together."),
     ("warn", "Solder the wires **straight to the S2 Mini**, or use right-angle headers. The board sits under "
              "servo J1: upright pins do not fit."),
     ("good", "Leave the servos at their centre (after `wake`) and unplug. The horns go on in that position, so "
@@ -78,6 +86,16 @@ BLOCKS = [
      "The same for the arm on J2's shaft, pointing **straight up**. Centre screw through the hole in the arm.", 8.2),
     ("good", "Move both joints gently by hand through their range (power off). Nothing should touch. "
              "Plug in and send `wake`: the robot stands straight, as on the cover."),
+
+    ("h", "What it does"),
+    ("p", "Knocked over, Lázaro pushes itself back up with its two servos, the arm levering it off the table. A trained policy "
+          "decides how: here a simulated get-up, slowed down four times, from lying flat to standing in 0.64 seconds."),
+    ("img", "fig-getup", 0.8),
+    ("img", "fig-policy", 0.8),
+    ("p", "The policy is a small neural network that runs on the S2 Mini 50 times a second in whole numbers only. "
+          "39 numbers go in (the last three frames of IMU readings, joint targets and actions), two layers of 64 "
+          "work on them, and out come the "
+          "two servo targets: 6 720 multiply-adds per tick."),
 
     ("h", "After the build"),
     ("table", ["Do", "Guide"], [
