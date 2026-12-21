@@ -57,7 +57,7 @@ export default {
     },
   },
   scene(sc, s) {
-    sc.add("bench", (P) => benchPlate(P, { at: [6, -14, 0], w: 108, d: 140 }));
+    sc.add("bench", (P) => benchPlate(P, { at: [10, -18, 0], w: 96, d: 122 }));
     sc.add("board", (P) => esp32S2Mini(P, { at: BOARD }));
     sc.add("imu", (P) => gy6500(P, { at: [-1.7, 30, 1.6] }));
     sc.add("perf", (P) => perfboard(P, { ...PERF, name: "perf" }));
