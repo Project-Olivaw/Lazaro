@@ -94,7 +94,8 @@ Added on 2026-12-21 with CadQuery, as booleans on the exported arm ([`marks/`](m
 `stl/arm-plain.step` and writes `stl/arm.step`, `stl/arm.stl`, the arm in `lazaro-assembly.step` and in
 `3D-Print/model.3mf`; `marks/check.py` prints the checks below; `marks/render.py` draws the close-ups.
 Base and bracket are unchanged. The same feature is written into [`FUSION_PROMPT.md`](FUSION_PROMPT.md) (Part 3,
-step 4) for a future Fusion rebuild; `lazaro.f3d` and `fusion/build_lazaro.py` do not have it yet.
+step 4) and, since 2026-12-21, built by `fusion/build_lazaro.py` and in `lazaro.f3d`: see
+[Family mark in Fusion](#family-mark-in-fusion). The print files `stl/arm.*` still come from `marks/`.
 
 | Name, on the front face | Model plate, on the back face |
 | :---: | :---: |
@@ -153,3 +154,39 @@ The lettering sits in solid skin layers, so the printed arm gains about the same
 5.6 g printed) and its centre of mass moves 0.4 mm towards the tip. That is under half a gram, inside what weighing
 the real arm corrects anyway (`[beam] mass_g = 6.0` in `params.toml`, "weigh it"): no change to `params.toml`, the
 simulator or the policies now. Weigh the printed arm with its horn as before.
+
+## Family mark in Fusion
+
+Added on 2026-12-21 to [`fusion/build_lazaro.py`](fusion/build_lazaro.py); `lazaro.f3d` and `lazaro-assembly.step`
+were exported from that build. Not touched: `stl/arm.*`, `stl/arm-plain.*`, `3D-Print/model.3mf`.
+
+- **Two features, suppressed one by one:** `Name mark` (a cut in `arm`) and `Model plate` (body `arm_plate`). With the
+  name off, the arm is the plain 6 070.0 mm³ again; with the plate off, nothing of it is left.
+- **`arm_plate` is a component of its own**, rigidly joined to the arm, because `docs/manual/tools` and `marks/`
+  look for the occurrence `arm_plate:1`. The insides of its letters (P, R, O, O, A, P) are six loose islands, so the
+  component holds `arm_plate` plus `arm_plate_island_1` to `_6`.
+
+| Against the CadQuery arm (`stl/arm.step`) | Fusion | CadQuery | |
+|---|---|---|---|
+| arm + arm_plate | 6 294.29 mm³ | 6 294.35 mm³ | −0.001 % (limit 0.5 %) |
+| bed footprint | x −4…4, z 62…171 mm, 728.76 mm² | the same, 728.77 mm² | |
+| letter outlines | | | within 0.01 mm (name) and 0.02 mm (plate) |
+
+- **Clearances:** plate to horn recess 3.18 mm; plate letters to the plate's edge 1.30 mm; name to the nearest hole
+  more than 23 mm. **The name is 0.467 mm from the edge chamfer, not 0.5 mm:** that follows from the 7.8 mm font size
+  in the prompt (the Á is 7.07 mm tall on an 8 mm flat) and is the same in the CadQuery part. It was left as specified.
+- **Interference:** none over the 7 x 7 grid of J1 and J2 (−90…+90° in 30° steps), arm and plate against base, bracket and both
+  servos.
+- **Manual tools:** `docs/manual/tools/step2mesh.py` reads the new assembly with the same eight names and the same
+  bounds. The manual's pictures were not drawn again.
+
+Two things Fusion does with this font:
+
+1. **Its text height is the cap height, not the font size.** Typing 7.8 mm gives a name 49.9 mm wide instead of
+   34.4 mm. The script converts (font size x 0.688) and checks the width, which also catches a wrong weight.
+2. **It fills the counter of the R**, whose outline crosses itself. The script draws Fusion's own glyph curves in the
+   sketch and picks the regions by the font's non-zero winding rule. So the letters do not follow a parameter change
+   live: after changing a mark parameter, or anything that moves the arm's faces, run the script again.
+
+The font must be installed (here: `~/Library/Fonts/SairaExpanded-ExtraBold.ttf`, listed by Fusion as "Saira
+Expanded"); without it the build stops with a message.

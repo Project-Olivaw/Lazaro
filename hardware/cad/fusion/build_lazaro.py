@@ -7,6 +7,13 @@ components (two MG90S, two horns), as-built joints J1 and J2 (revolute about +Y,
 rigid joints for the references. Every sketch point is dimensioned with an expression, so changing
 a User Parameter and recomputing updates the parts.
 
+The family mark (FUSION_PROMPT.md, Part 3 step 4) is two features that can be suppressed one by one:
+"Name mark" (the debossed LÁZARO, a cut in arm) and "Model plate" (the raised PROJECT OLIVAW | P12
+plate, body arm_plate in a component of its own, so the assembly STEP keeps an arm_plate:1). It needs
+the font Saira Expanded ExtraBold installed (docs/manual/latex/fonts/SairaExpanded-ExtraBold.ttf); the
+build stops if Fusion cannot use it. The letters are outlines taken from the font when the script
+runs: after changing a mark parameter, or anything that moves the arm's faces, run the script again.
+
 Frame: origin at the centre of the base plate's bottom face, +Z up, +X plane of motion,
 +Y towards the servo horns. Zero pose: link and arm straight up.
 
@@ -86,6 +93,18 @@ PARAMS = [
     ('pad_len', '15 mm', 'grip-pad pocket length at the arm tip'),
     ('pad_depth', '0.8 mm', 'grip-pad pocket depth'),
     ('tip_chamfer', '1 mm', 'chamfer on the arm tip'),
+    ('mark_depth', '0.6 mm', 'family mark: depth of the name, height of the model plate'),
+    ('name_size', '7.8 mm', 'name: font size (rerun the script after a change)'),
+    ('name_from_horn', '64.25 mm', 'name: centre, from the horn end of the arm (rerun)'),
+    ('plate_from_horn', '27 mm', 'model plate: start, from the horn end of the arm (rerun)'),
+    ('plate_len', '77.5 mm', 'model plate length (rerun)'),
+    ('plate_wid', '8.6 mm', 'model plate width'),
+    ('plate_cut', '2 mm', 'model plate: the two cut corners'),
+    ('plate_text_size', '5.75 mm', 'model plate: font size of PROJECT OLIVAW (rerun)'),
+    ('plate_id_size', '7.18 mm', 'model plate: font size of P12 (rerun)'),
+    ('plate_slot_w', '0.9 mm', 'model plate: divider slot width (rerun)'),
+    ('plate_slot_h', '6 mm', 'model plate: divider slot height'),
+    ('plate_gap', '2.4 mm', 'model plate: gap on both sides of the slot (rerun)'),
     ('j1_body_top_z', 'j1_z + servo_shaft_offset', 'derived'),
     ('j1_body_bot_z', 'j1_body_top_z - servo_len', 'derived'),
     ('j1_body_mid_z', 'j1_body_top_z - servo_len / 2', 'derived'),
@@ -107,7 +126,16 @@ PARAMS = [
     ('br_top_z', 'j2_body_mid_z + servo_tab_span / 2 + tab_margin', 'derived'),
     ('arm_y0', 'j2_seat_y + horn_h - horn_recess', 'derived: arm horn-side face'),
     ('arm_tip_z', 'j2_z - arm_overhang + arm_len', 'derived'),
+    ('arm_y1', 'arm_y0 + arm_thk', 'derived: arm front face'),
+    ('arm_z0', 'j2_z - arm_overhang', 'derived: horn end of the arm'),
+    ('plate_z0', 'arm_z0 + plate_from_horn', 'derived'),
+    ('plate_z1', 'plate_z0 + plate_len', 'derived'),
 ]
+
+NAME, PLATE_TEXT, PLATE_ID = 'L\u00c1ZARO', 'PROJECT OLIVAW', 'P12'
+FONT = 'Saira Expanded'     # how Fusion lists it; ExtraBold is the only weight in the installed file
+FONT_CAP = 0.688            # cap height / font size. Fusion's text height is the CAP height, not the font size
+FONT_CHECK = 34.351 / 7.8   # width of the name / font size, measured from the font file: catches another weight
 
 AX = {'X': (1, 0, 0), 'Y': (0, 1, 0), 'Z': (0, 0, 1)}
 PLANES = {'XY': ('X', 'Y', 'Z'), 'XZ': ('X', 'Z', 'Y'), 'YZ': ('Y', 'Z', 'X')}
@@ -213,9 +241,10 @@ class B:
         sk.sketchDimensions.addDiameterDimension(c, adsk.core.Point3D.create(g.x + 0.5, g.y + 0.5, 0)).parameter.expression = dia
         return c
 
-    def extrude(self, comp, sk, dist, world_sign, op, body=None, name=None):
-        coll = adsk.core.ObjectCollection.create()
-        for i in range(sk.profiles.count): coll.add(sk.profiles.item(i))
+    def extrude(self, comp, sk, dist, world_sign, op, body=None, name=None, profiles=None):
+        coll = profiles or adsk.core.ObjectCollection.create()
+        if profiles is None:
+            for i in range(sk.profiles.count): coll.add(sk.profiles.item(i))
         pl, base, off = self._m(sk)
         n = pl.geometry.normal; a = AX[PLANES[base][2]]
         s = (n.x * a[0] + n.y * a[1] + n.z * a[2]) * world_sign
@@ -361,6 +390,146 @@ def build_arm(b, c):
     return arm
 
 
+def _strokes(g):
+    """A curve as sketch-space points (cm), from its start to its end."""
+    ev = g.evaluator
+    _, t0, t1 = ev.getParameterExtents()
+    _, pts = ev.getStrokes(t0, t1, 0.0005)
+    return [(p.x, p.y) for p in pts]
+
+
+def glyph_curves(sk, text, size_mm):
+    """Outlines of `text` set in the brand font at font size `size_mm`, as curves in reading order,
+    plus their bounding box (cm). The text object itself is only a means and is deleted again."""
+    P = adsk.core.Point3D.create
+    inp = sk.sketchTexts.createInput3("'%s'" % text, VI('%.6f mm' % (size_mm * FONT_CAP)))
+    try:
+        inp.fontName = FONT
+    except RuntimeError:
+        raise RuntimeError('font "%s" is not installed: open docs/manual/latex/fonts/SairaExpanded-ExtraBold.ttf, '
+                           'install it and run again (do not substitute another font)' % FONT)
+    inp.setAsMultiLine(P(0, 0, 0), P(30, 3, 0), adsk.core.HorizontalAlignments.CenterHorizontalAlignment,
+                       adsk.core.VerticalAlignments.MiddleVerticalAlignment, 0)
+    t = sk.sketchTexts.add(inp)
+    curves = [c.copy() for c in t.asCurves()]
+    t.deleteMe()
+    pts = [p for c in curves for p in _strokes(c)]
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    return curves, (min(xs), min(ys), max(xs), max(ys))
+
+
+def draw_text(b, sk, text, size_mm, centre, up_x):
+    """Draw `text` in an XZ sketch, reading along +Z, letter tops towards up_x (+1 or -1) times X,
+    its bounding box centred on `centre` = (x, z) in mm. Returns the outlines as directed point
+    lists (sketch space, cm), for filled()."""
+    curves, (x0, y0, x1, y1) = glyph_curves(sk, text, size_mm)
+    if text == NAME and abs((x1 - x0) * 10 / size_mm - FONT_CHECK) > 0.02:
+        raise RuntimeError('"%s" is not the ExtraBold weight: the name is %.2f mm wide' % (FONT, (x1 - x0) * 10))
+    mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+    pl, base, off = b._m(sk)
+    y = b.mm(off) / 10
+
+    def at(px, py):
+        w = adsk.core.Point3D.create(centre[0] / 10 + up_x * (py - my), y, centre[1] / 10 + (px - mx))
+        return sk.modelToSketchSpace(w)
+    o, ex, ey = at(0, 0), at(1, 0), at(0, 1)
+    m = adsk.core.Matrix3D.create()
+    m.setWithCoordinateSystem(o, o.vectorTo(ex), o.vectorTo(ey), adsk.core.Vector3D.create(0, 0, 1))
+    out = []
+    for c in curves:
+        c.transformBy(m)
+        if isinstance(c, adsk.core.Line3D):
+            sk.sketchCurves.sketchLines.addByTwoPoints(c.startPoint, c.endPoint)
+        else:
+            sk.sketchCurves.sketchFittedSplines.addByNurbsCurve(c)
+        out.append(_strokes(c))
+    return out
+
+
+def _winding(polys, x, y):
+    n = 0
+    for pts in polys:
+        for (xa, ya), (xb, yb) in zip(pts, pts[1:]):
+            if (ya > y) != (yb > y) and xa + (y - ya) * (xb - xa) / (yb - ya) > x:
+                n += 1 if yb > ya else -1
+    return n
+
+
+def _inside_point(prof):
+    """A point well inside a profile: the middle of the widest span over a few scan lines."""
+    loops = [_strokes(pc.geometry) for lp in prof.profileLoops for pc in lp.profileCurves]
+    ys = [p[1] for l in loops for p in l]
+    best = (0, None)
+    for k in range(1, 8):
+        y = min(ys) + (max(ys) - min(ys)) * (k / 8.0 + 0.00137)
+        xs = sorted(xa + (y - ya) * (xb - xa) / (yb - ya) for l in loops
+                    for (xa, ya), (xb, yb) in zip(l, l[1:]) if (ya > y) != (yb > y))
+        for xa, xb in zip(xs[0::2], xs[1::2]):
+            if xb - xa > best[0]:
+                best = (xb - xa, ((xa + xb) / 2, y))
+    return best[1]
+
+
+def filled(sk, glyphs, want):
+    """Profiles inside the letters (want=True) or outside them (want=False). The font's rule is
+    non-zero winding. Fusion's own text extrude fills the counter of this font's R, whose outline
+    crosses itself, so the regions are picked here instead."""
+    coll = adsk.core.ObjectCollection.create()
+    for i in range(sk.profiles.count):
+        pr = sk.profiles.item(i)
+        x, y = _inside_point(pr)
+        if (_winding(glyphs, x, y) != 0) == want:
+            coll.add(pr)
+    return coll
+
+
+def build_name(b, c, arm):
+    """LÁZARO, sunk into the arm's front face (+Y): one feature, "Name mark"."""
+    sk = b.sketch(c, 'XZ', 'arm_y1', 'Name letters')
+    sk.isComputeDeferred = True
+    g = draw_text(b, sk, NAME, b.mm('name_size'), (0.0, b.mm('arm_z0 + name_from_horn')), +1)
+    sk.isComputeDeferred = False
+    b.extrude(c, sk, 'mark_depth', -1, 'cut', arm, 'Name mark', profiles=filled(sk, g, True))
+    sk.isVisible = False
+
+
+def build_plate(b, c):
+    """PROJECT OLIVAW | P12, a raised plate on the arm's back face (-Y), letters cut through it:
+    one feature, "Model plate". The insides of the letters O, P, R and A are loose islands that
+    stand on the arm, so the feature gives the plate, arm_plate, and one small body per island."""
+    sk = b.sketch(c, 'XZ', 'arm_y0', 'Plate outline and letters')
+    hw, z0, z1 = 'plate_wid / 2', 'plate_z0', 'plate_z1'
+    b.poly(sk, [('plate_wid / 2', 'plate_z0 + plate_cut'), ('plate_wid / 2 - plate_cut', z0), ('-(%s)' % hw, z0),
+                ('-(%s)' % hw, 'plate_z1 - plate_cut'), ('-(plate_wid / 2 - plate_cut)', z1), (hw, z1)])
+    size_t, size_i = b.mm('plate_text_size'), b.mm('plate_id_size')
+    probe = c.sketches.add(c.xYConstructionPlane)
+    wt, wi = [(bb[2] - bb[0]) * 10 for bb in (glyph_curves(probe, PLATE_TEXT, size_t)[1], glyph_curves(probe, PLATE_ID, size_i)[1])]
+    probe.deleteMe()
+    gap, slot = b.mm('plate_gap'), b.mm('plate_slot_w')
+    total, mid = wt + 2 * gap + slot + wi, b.mm('plate_z0 + plate_len / 2')
+    if total > b.mm('plate_len') - 3.2:
+        raise RuntimeError('model plate text needs %.2f mm plus 1.6 mm at each end' % total)
+    a = mid - total / 2
+    zs = a + wt + gap + slot / 2
+    b.rect(sk, '-(plate_slot_h / 2)', 'plate_slot_h / 2', '%.4f mm - plate_slot_w / 2' % zs, '%.4f mm + plate_slot_w / 2' % zs)
+    sk.isComputeDeferred = True
+    g = draw_text(b, sk, PLATE_TEXT, size_t, (0.0, a + wt / 2), -1)
+    g += draw_text(b, sk, PLATE_ID, size_i, (0.0, a + total - wi / 2), -1)
+    sk.isComputeDeferred = False
+    keep = adsk.core.ObjectCollection.create()
+    outside = filled(sk, g, False)
+    for i in range(outside.count):
+        w = sk.sketchToModelSpace(adsk.core.Point3D.create(*_inside_point(outside.item(i)), 0))
+        if abs(w.z * 10 - zs) > slot / 2 or abs(w.x * 10) > b.mm('plate_slot_h') / 2:      # not the slot itself
+            keep.add(outside.item(i))
+    f = b.extrude(c, sk, 'mark_depth', -1, 'new', name='Model plate', profiles=keep)
+    sk.isVisible = False
+    bodies = sorted(f.bodies, key=lambda x: -x.volume)
+    for i, bd in enumerate(bodies):
+        bd.name = 'arm_plate' if i == 0 else 'arm_plate_island_%d' % i
+    return bodies[0]
+
+
 def build_servo(b, c, name, j):
     """MG90S reference: body box, tabs, output boss. j = 'j1' or 'j2'."""
     shaft_z = 'j1_z' if j == 'j1' else 'j2_z'
@@ -384,6 +553,36 @@ def build_horn(b, c, name, seat_y, cz):
     return hb
 
 
+# the brand's print colours (olivaw-makerkit/brand/tokens.json): white body, orange arm, white plate
+SPOOL = {'base': (243, 241, 236), 'bracket': (243, 241, 236), 'arm': (249, 91, 22), 'arm_plate': (243, 241, 236)}
+
+
+def _appearance(coll, name):
+    """itemByName raises for an unknown name; return None instead."""
+    try:
+        return coll.itemByName(name)
+    except RuntimeError:
+        return None
+
+
+def colour(design, occ):
+    """Give the printed parts their spool's colour; it also goes into the exported STEP."""
+    base = None
+    for lib in adsk.core.Application.get().materialLibraries:
+        base = base or _appearance(lib.appearances, 'Plastic - Matte (White)')
+    if not base:
+        print('no plastic appearance in the libraries: parts left grey')
+        return
+    for name, rgb in SPOOL.items():
+        nm = 'Olivaw %02X%02X%02X' % rgb
+        a = _appearance(design.appearances, nm) or design.appearances.addByCopy(base, nm)
+        for pr in a.appearanceProperties:
+            if isinstance(pr, adsk.core.ColorProperty) and pr.id in ('opaque_albedo', 'generic_diffuse'):
+                pr.value = adsk.core.Color.create(rgb[0], rgb[1], rgb[2], 255)
+        for bd in occ[name].component.bRepBodies:
+            bd.appearance = a
+
+
 def build(design):
     b = B(design)
     up = design.userParameters
@@ -393,15 +592,17 @@ def build(design):
         else: up.add(n, VI(e), 'mm', cm)
     root = design.rootComponent
     occ = {}
-    for name in ('base', 'bracket', 'arm', 'ref_servo_j1', 'ref_horn_j1', 'ref_servo_j2', 'ref_horn_j2'):
+    for name in ('base', 'bracket', 'arm', 'arm_plate', 'ref_servo_j1', 'ref_horn_j1', 'ref_servo_j2', 'ref_horn_j2'):
         o = root.occurrences.addNewComponent(adsk.core.Matrix3D.create()); o.component.name = name; occ[name] = o
     build_base(b, occ['base'].component, b.mm('base_len_x'), b.mm('base_wid_y'))
     build_bracket(b, occ['bracket'].component)
-    build_arm(b, occ['arm'].component)
+    arm = build_arm(b, occ['arm'].component)
     build_servo(b, occ['ref_servo_j1'].component, 'ref_servo_j1', 'j1')
     build_servo(b, occ['ref_servo_j2'].component, 'ref_servo_j2', 'j2')
     build_horn(b, occ['ref_horn_j1'].component, 'ref_horn_j1', 'j1_y', 'j1_z')
     build_horn(b, occ['ref_horn_j2'].component, 'ref_horn_j2', 'j2_seat_y', 'j2_z')
+    build_name(b, occ['arm'].component, arm)            # the marks come last, after every other feature
+    build_plate(b, occ['arm_plate'].component)
 
     def joint_point(cname, y, z):
         c = occ[cname].component
@@ -425,9 +626,10 @@ def build(design):
 
     j1 = revolute('J1', 'bracket', 'base', joint_point('bracket', 'j1_y', 'j1_z'))
     j2 = revolute('J2', 'arm', 'bracket', joint_point('arm', 'j2_seat_y', 'j2_z'))
-    for o1, o2 in (('ref_servo_j1', 'base'), ('ref_horn_j1', 'bracket'), ('ref_servo_j2', 'bracket'), ('ref_horn_j2', 'arm')):
+    for o1, o2 in (('ref_servo_j1', 'base'), ('ref_horn_j1', 'bracket'), ('ref_servo_j2', 'bracket'), ('ref_horn_j2', 'arm'), ('arm_plate', 'arm')):
         ji = root.asBuiltJoints.createInput(occ[o1], occ[o2], None); ji.setAsRigidJointMotion()
         root.asBuiltJoints.add(ji).name = 'Rigid ' + o1
+    colour(design, occ)
     print('dimensions implied by alignment (skipped):', b.skipped)
     return occ, j1, j2
 

@@ -102,17 +102,17 @@ straight up (+Z); positive rotation is right-handed about +Y (tips the link towa
    suppressed). Font: Saira Expanded ExtraBold (OFL; the file is in the repository at
    docs/manual/latex/fonts/SairaExpanded-ExtraBold.ttf; install it first). Both texts run along
    the arm and read from the horn end towards the tip.
-   a. Name: "LÁZARO" (capitals, with the acute accent), text height 7.8 mm (Fusion's text height
-      is the font size: caps 5.4 mm, the Á 7.1 mm), centred across the arm's +Y face (the face
-      away from the horn recess) and centred at 64.25 mm from the horn end of the bar, so 56.25 mm
+   a. Name: "LÁZARO" (capitals, with the acute accent), font size 7.8 mm (caps 5.4 mm, the Á
+      7.1 mm; Fusion's text height is the cap height, so enter font size x 0.688 = 5.366 mm),
+      centred across the arm's +Y face (the face away from the horn recess) and centred at 64.25 mm from the horn end of the bar, so 56.25 mm
       from the J2 axis; cut 0.6 mm deep. Letter tops point to +X at the zero pose. It must stay
       on the flat between the 1 mm edge chamfers and clear of the horn screw holes.
    b. Model plate on the -Y face (the face with the horn recess): a 0.6 mm raised plate 77.5 x 8.6 mm
       centred across the arm, from 27 mm to 104.5 mm from the horn end (so it starts 2.8 mm past the
       horn recess and ends 0.5 mm before the round tip), with two opposite corners cut at 2 x 2 mm.
-      Cut through it (0.6 mm, down to the arm's face): "PROJECT OLIVAW" at text height 5.75 mm,
-      then a 0.9 x 6 mm slot, then "P12" at 7.18 mm, 2.4 mm gaps on both sides of the slot, the
-      group centred on the plate. Letter tops point to -X.
+      Cut through it (0.6 mm, down to the arm's face): "PROJECT OLIVAW" at font size 5.75 mm,
+      then a 0.9 x 6 mm slot, then "P12" at font size 7.18 mm, 2.4 mm gaps on both sides of the
+      slot, the group centred on the plate. Letter tops point to -X.
    The raised plate is printed last (the arm lies with the -Y face up) so a filament change at
    arm_thk turns it white. Check: no lettering within 0.5 mm of a hole, the horn recess or an edge
    chamfer, and the plate clears servo J2 over the whole J2 range.
@@ -139,11 +139,10 @@ horn face down, arm flat. Save them into the repository folder `hardware/cad/stl
 
 ---
 
-> **The mark is not in `lazaro.f3d` yet.** The current Fusion archive and `fusion/build_lazaro.py`
-> predate step 4 of Part 3: the lettering was added afterwards with CadQuery on the exported arm
-> ([`marks/`](marks/)), which writes `stl/arm.*` from `stl/arm-plain.step`. A Fusion rebuild that
-> follows the prompt above makes the same part; until then, re-run `marks/build.py` after every
-> new Fusion export of the arm.
+> **The mark is in `lazaro.f3d`** and in `fusion/build_lazaro.py` since 2026-12-21 (`CAD_REPORT.md`, "Family mark in
+> Fusion"). The print files `stl/arm.*` still come from CadQuery: [`marks/`](marks/) writes them from
+> `stl/arm-plain.step`, so re-run `marks/build.py` after every new Fusion export of the plain arm. Fusion fills the
+> hole of this font's R; the script works around it, a hand-made text extrude does not.
 
 ## After Fusion
 1. Put the exports in [`stl/`](stl/).
