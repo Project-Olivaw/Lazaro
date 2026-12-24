@@ -28,3 +28,6 @@ app/dist/
 # Secrets
 secrets.toml
 .env
+# Print files: the .3mf are kept, the scratch bed is not
+hardware/print/olivaw_print/__pycache__/
+*.tmp.3mf

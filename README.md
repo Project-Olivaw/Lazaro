@@ -64,6 +64,11 @@ share is either generated from one file or pinned by **golden fixtures** both si
 | [Protocol](docs/protocol.md) · [Shot list](docs/shot-list.md) | the wire protocol · photos/video to take |
 | [Tutorial video](video/README.md) | the YouTube build video as code: storyboard, shot list, script, thumbnail ([draft](video/dist/lazaro-tutorial.mp4)) |
 
+## Print it
+
+[hardware/print/PRINT.md](hardware/print/PRINT.md) lists ready OrcaSlicer files, in printing order: open one, slice, upload, print.
+The settings are inside. Sliced, not printed yet. Then assemble with the [manual](docs/manual/README.md).
+
 ## Watch it learn
 Rows are checkpoints of one training run (0.5 M steps → final), columns the same five randomised
 robots — `uv run lazaro grid getup --progress`. More in the [training guide](docs/training/README.md).

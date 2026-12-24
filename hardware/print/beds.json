@@ -1,0 +1,37 @@
+[
+ {
+  "file": "white-pla/01-base-and-bracket.3mf",
+  "step": "1 base and bracket",
+  "spool": "white PLA+",
+  "use": "strong",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "base",
+   "bracket"
+  ],
+  "ok": true,
+  "grams": 16.0,
+  "hours": 0.86,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "orange-pla/02-arm-pause-for-white.3mf",
+  "step": "2 arm",
+  "spool": "orange PLA+",
+  "use": "strong",
+  "swap_mm": 6.0,
+  "swap_to": "white",
+  "parts": [
+   "arm"
+  ],
+  "ok": true,
+  "grams": 5.5,
+  "hours": 0.32,
+  "warnings": [],
+  "pause": [
+   6.2
+  ]
+ }
+]

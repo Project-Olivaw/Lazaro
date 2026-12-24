@@ -1,0 +1,41 @@
+# What to print, in which plastic, with which care. `./print.sh` turns this into ready OrcaSlicer files and PRINT.md.
+# use:   fast (big shells, chassis) | strong (carries load) | fine (small visible detail) | fit (bearings, shafts, test pieces) | flex (TPU)
+# Optional per part: qty, optional, supports, infill, walls, brim, turn (degrees), swap_mm and swap_to, note. Meanings: olivaw-makerkit/starter/print/print.toml
+# 0.2 mm, 3 walls, 25 % gyroid come from cad/stl/README.md: the masses in ../params.toml, which the policies were trained with, assume them.
+# cad/stl/arm-plain.stl is the same arm without the lettering: print one of the two, never both.
+
+max_hours = 7
+status = "**Sliced, not printed yet.** Measure your servos and the IMU board first."
+
+[steps]
+"1 base and bracket" = "White."
+"2 arm" = "Orange, with one change to white near the end."
+
+[[part]]
+stl = "cad/stl/base.stl"
+spool = "white PLA+"
+use = "strong"
+step = "1 base and bracket"
+walls = "3"
+infill = "25%"
+note = "Weigh it and write the mass into `[base] mass_g` in `hardware/params.toml`, as `docs/10-print-and-assemble.md` says."
+
+[[part]]
+stl = "cad/stl/bracket.stl"
+spool = "white PLA+"
+use = "strong"
+step = "1 base and bracket"
+walls = "3"
+infill = "25%"
+note = "Prints with the horn face down. Weigh it for `[link1] mass_g`."
+
+[[part]]
+stl = "cad/stl/arm.stl"
+spool = "orange PLA+"
+use = "strong"
+step = "2 arm"
+walls = "3"
+infill = "25%"
+swap_mm = 6.0
+swap_to = "white"
+note = "The name lies on the bed and looks mirrored from above: that is right. Without the change to white it is all orange and still reads. For an arm without lettering, put `arm-plain.stl` in `print.toml` and delete the two swap lines. Weigh it for `[beam] mass_g`."
