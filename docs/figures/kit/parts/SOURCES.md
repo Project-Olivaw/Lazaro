@@ -87,3 +87,8 @@ right, not to a drawing, and is not listed.
 | M3 nut | 5.5 across flats, 2.4 high | **[measure]** |
 | 608 bearing | 8 x 22 x 7 | SKF 608 via RS Components |
 | 623 bearing | 3 x 10 x 4 | **[measure]** |
+
+## Step-stick (`stepstick.mjs`)
+
+- TMC2209 module 15.24 x 20.32 mm, header rows 12.7 mm apart: `kit/cad/SOURCES.md` (TMC2209 entry).
+- Heat sink size: `[measure]`.

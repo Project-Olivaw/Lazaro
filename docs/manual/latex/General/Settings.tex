@@ -15,6 +15,8 @@
 \colorlet{InfoRule}{OlivawIceblue}\colorlet{InfoTint}{OlivawIceblueTint}
 \colorlet{WarnRule}{OlivawRed}\colorlet{WarnTint}{OlivawRedTint}
 \colorlet{OkRule}{OlivawOk}\colorlet{OkTint}{OlivawOkTint}
+\colorlet{OptRule}{OlivawYellow}\colorlet{OptTint}{OlivawYellowTint}
+\colorlet{StepTile}{Accent}          % the tile with a step's name; black inside an option
 % screw lengths, the same colours as in the pictures (tools/scene.py): a code, not brand colours
 \definecolor{Scr6}{HTML}{D84F9F}
 \definecolor{Scr8}{HTML}{2F7DE1}
@@ -118,6 +120,17 @@
   borderline west = {3pt}{0pt}{OkRule}, left = 9pt, right = 9pt, top = 6pt, bottom = 6pt,
   before skip = 8pt, after skip = 8pt, #1}
 
+% \begin{optionbox}{anchor}{name}{state}: something the normal build does without. Yellow, and it also stands
+% out in a black and white print: the only box with a frame, dashed, and a black OPTIONAL tag on every page.
+\newcommand{\opttag}{\colorbox{OlivawBlack}{\color{white}\heavyfont\small\strut\,OPTIONAL\,}}
+\newtcolorbox{optionbox}[3]{enhanced, breakable, colback = OptTint, colframe = OptTint, boxrule = 0pt, arc = 0pt,
+  borderline = {1.8pt}{0pt}{OptRule}, borderline = {0.7pt}{2.6pt}{Ink, dashed}, left = 11pt, right = 11pt, top = 6pt,
+  bottom = 9pt, toptitle = 9pt, bottomtitle = 1pt, before skip = 11pt, after skip = 11pt,
+  colbacktitle = OptTint, coltitle = Ink, titlerule = 0pt, fonttitle = \normalfont,
+  title = {\raisebox{2.4\baselineskip}[0pt][0pt]{\hypertarget{#1}{}}\opttag\enskip{\large\bfseries #2}\hfill{\small\color{Muted}#3}},
+  title after break = {\opttag\enskip{\bfseries #2}\enskip{\small\color{Muted}continued}},
+  before upper = {\colorlet{StepTile}{OlivawBlack}\setlength{\parskip}{0.55em}\def\stepleft{0.32}\def\stepright{0.655}}}
+
 % --- Build steps ------------------------------------------------------------------------------
 % Hardware drawn at its real size: 1 unit = 1 mm.
 \newcommand{\screwpic}[2]{\tikz[x = 1mm, y = 1mm, baseline = -0.6ex]{
@@ -139,19 +152,34 @@
   left = 4pt, right = 4pt, top = 5pt, bottom = 2pt}
 
 % \buildstep{id}{title}{tag}{needs}{picture}{text}{picture height}
+\newcommand{\stepleft}{0.27}
+\newcommand{\stepright}{0.70}
 \newcommand{\buildstep}[7]{%
 \begin{tcolorbox}[enhanced, colback = white, colframe = Muted!40, boxrule = 0.6pt, arc = 5pt, left = 8pt,
   right = 8pt, top = 7pt, bottom = 7pt, before skip = 9pt, after skip = 9pt]
-  \tikz[baseline = (n.base)]\node[fill = Accent, text = white, rounded corners = 4pt, inner xsep = 8pt,
+  \tikz[baseline = (n.base)]\node[fill = StepTile, text = white, rounded corners = 4pt, inner xsep = 8pt,
     inner ysep = 5pt, font = \heavyfont\LARGE] (n) {#1};\hspace{0.7em}%
   {\Large\bfseries #2}\hfill{\heavyfont\Large\color{OlivawRed}#3}\par\vspace{5pt}
-  \begin{minipage}[c]{0.27\linewidth}\RaggedRight
+  \begin{minipage}[c]{\stepleft\linewidth}\RaggedRight
     \def\needs{#4}\ifx\needs\empty\else\begin{needbox}#4\end{needbox}\vspace{5pt}\fi
     {\small #6}
   \end{minipage}\hfill
-  \begin{minipage}[c]{0.70\linewidth}\centering
+  \begin{minipage}[c]{\stepright\linewidth}\centering
     \includegraphics[width = \linewidth, height = #7, keepaspectratio]{#5}
   \end{minipage}
+\end{tcolorbox}}
+
+% The same for a drawing that is read line by line: parts in a row, text, then the picture over the whole width.
+\newcommand{\widestep}[6]{%
+\begin{tcolorbox}[enhanced, colback = white, colframe = Muted!40, boxrule = 0.6pt, arc = 5pt, left = 8pt,
+  right = 8pt, top = 7pt, bottom = 7pt, before skip = 9pt, after skip = 9pt]
+  \tikz[baseline = (n.base)]\node[fill = StepTile, text = white, rounded corners = 4pt, inner xsep = 8pt,
+    inner ysep = 5pt, font = \heavyfont\LARGE] (n) {#1};\hspace{0.7em}%
+  {\Large\bfseries #2}\hfill{\heavyfont\Large\color{OlivawRed}#3}\par\vspace{5pt}
+  \def\needs{#4}\ifx\needs\empty\else\begin{needbox}\renewcommand{\need}[3]{\begin{minipage}[t]{0.162\linewidth}\centering
+    {\heavyfont\large ##1}\,{\small\color{Muted}×}\,##2\par\vspace{2pt}{\footnotesize\color{Muted}##3}\end{minipage}}#4\end{needbox}\vspace{5pt}\fi
+  {\small #6\par}\vspace{6pt}
+  \includegraphics[width = \linewidth]{#5}
 \end{tcolorbox}}
 
 % One cell of the parts pages: picture, quantity, name.

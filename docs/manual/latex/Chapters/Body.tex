@@ -45,9 +45,9 @@ Lázaro is wired and tested \textbf{on the bench first}, loose on the table, and
 {\small\zebra\begin{tabularx}{\linewidth}{@{}lYY@{}}
 \toprule
 \thd{Do} & \thd{Guide} & \thd{You are ready when} \\ \midrule
-Wire the boards and servos & \href{https://github.com/Project-Olivaw/Lazaro/blob/master/03-wiring-bench.md}{03 Wiring on the bench} & it matches the picture below \\
-Flash the firmware & \href{https://github.com/Project-Olivaw/Lazaro/blob/master/04-flash-firmware.md}{04 Flash the firmware} & the console shows \code{imu: MPU6500} \\
-Send \code{wake} & \href{https://github.com/Project-Olivaw/Lazaro/blob/master/05-calibrate.md}{05 Calibrate} & both servos move to their centre and hold \\
+Wire the boards and servos & \href{https://github.com/Project-Olivaw/Lazaro/blob/master/docs/03-wiring-bench.md}{03 Wiring on the bench} & it matches the picture below \\
+Flash the firmware & \href{https://github.com/Project-Olivaw/Lazaro/blob/master/docs/04-flash-firmware.md}{04 Flash the firmware} & the console shows \code{imu: MPU6500} \\
+Send \code{wake} & \href{https://github.com/Project-Olivaw/Lazaro/blob/master/docs/05-calibrate.md}{05 Calibrate} & both servos move to their centre and hold \\
 \bottomrule
 \end{tabularx}}
 
@@ -112,17 +112,17 @@ The policy is a small neural network that runs on the S2 Mini 50 times a second 
 {\small\zebra\begin{tabularx}{\linewidth}{@{}YY@{}}
 \toprule
 \thd{Do} & \thd{Guide} \\ \midrule
-Trim both servos so straight is really straight, level the IMU, \code{save} & \href{https://github.com/Project-Olivaw/Lazaro/blob/master/05-calibrate.md}{05 Calibrate} \\
-Weigh the base, the link and the arm and write the numbers into \code{hardware/params.toml} & \href{https://github.com/Project-Olivaw/Lazaro/blob/master/10-print-and-assemble.md}{10 Print and assemble} \\
-Make the simulator match your robot & \href{https://github.com/Project-Olivaw/Lazaro/blob/master/11-sysid-and-tuning.md}{11 System identification} \\
-Knock it over & \href{https://github.com/Project-Olivaw/Lazaro/blob/master/08-deploy-policy.md}{08 Deploy a policy} \\
+Trim both servos so straight is really straight, level the IMU, \code{save} & \href{https://github.com/Project-Olivaw/Lazaro/blob/master/docs/05-calibrate.md}{05 Calibrate} \\
+Weigh the base, the link and the arm and write the numbers into \code{hardware/params.toml} & \href{https://github.com/Project-Olivaw/Lazaro/blob/master/docs/10-print-and-assemble.md}{10 Print and assemble} \\
+Make the simulator match your robot & \href{https://github.com/Project-Olivaw/Lazaro/blob/master/docs/11-sysid-and-tuning.md}{11 System identification} \\
+Knock it over & \href{https://github.com/Project-Olivaw/Lazaro/blob/master/docs/08-deploy-policy.md}{08 Deploy a policy} \\
 \bottomrule
 \end{tabularx}}
 
 {\small\zebra\begin{tabularx}{\linewidth}{@{}YY@{}}
 \toprule
 \thd{If} & \thd{Fix} \\ \midrule
-the board resets when a servo moves & thicker, shorter USB cable; check the 1000 uF capacitor (\href{https://github.com/Project-Olivaw/Lazaro/blob/master/12-troubleshooting.md}{12}) \\
+the board resets when a servo moves & thicker, shorter USB cable; check the 1000 uF capacitor (\href{https://github.com/Project-Olivaw/Lazaro/blob/master/docs/12-troubleshooting.md}{12}) \\
 the arm is a few degrees off at zero & servo trim in calibration; if more than 10 degrees, move the horn one spline \\
 it falls and does not notice & the IMU is loose or its arrows point the wrong way \\
 \bottomrule

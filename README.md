@@ -11,7 +11,7 @@
 
 <p align="center"><img src="docs/manual/img/hero.png" alt="Lázaro, white body and orange arm" width="320"></p>
 
-**[Español](README.es.md)** · Part of [Project Olivaw](https://github.com/Project-Olivaw) ([brand](https://github.com/Project-Olivaw/.github/blob/main/brand/README.md)) · MIT licence. **Status:** designed and verified in simulation; bench bring-up next.
+**[Español](README.es.md)** · Part of [Project Olivaw](https://github.com/Project-Olivaw) ([brand](https://github.com/Project-Olivaw/.github/blob/main/brand/README.md)) · [CERN-OHL-P v2](#licence-and-credit). **Status:** designed and verified in simulation; bench bring-up next.
 
 ## What it does
 ![Lázaro getting up in simulation](docs/images/sim-getup.gif)
@@ -115,6 +115,19 @@ On the geometry before the CAD, get up reached 96.5 % / 96 % / 95.5 %. Every ste
 trained — including the six reward bugs — is in the [training guide](docs/training/README.md).
 **Nothing has run on a real robot yet**: the bench bring-up is next ([03](docs/03-wiring-bench.md) →
 [05](docs/05-calibrate.md) → [08](docs/08-deploy-policy.md)).
+
+## Licence and credit
+
+You may build it, change it, share it and sell it, under the [CERN Open Hardware Licence v2, permissive](LICENSE). In short, the licence itself decides:
+
+- **Keep the credit.** The [`NOTICE`](NOTICE) stays with copies and with changed versions, and you add a line that says what you changed and when.
+- **Products too.** Whoever gets a product made from this must be able to find that notice: on the product's page, in its manual or on the box.
+
+The line to copy:
+
+> Based on Lázaro by Juan Manuel Young Hoyos, Project Olivaw: https://github.com/Project-Olivaw/Lazaro
+
+If you post a video or a remix, please put the line where people see it.
 
 ## Credits
 Inspired by a reel of a 2-servo robot teaching itself to stand (ESP32-C3 + MG90S + MPU6050).

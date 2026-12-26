@@ -1,0 +1,23 @@
+Lázaro, a small robot that learns to get up
+Copyright (c) 2026 Juan Manuel Young Hoyos (Youngermaster), Project Olivaw
+Source: https://github.com/Project-Olivaw/Lazaro
+
+This source describes Open Hardware and is licensed under the CERN-OHL-P v2.
+You may redistribute and modify this source and make products using it under the
+terms of the CERN-OHL-P v2 (https://cern.ch/cern-ohl; full text in LICENSE).
+It covers everything here: design, print files, firmware, software and documents.
+
+This source is distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING OF
+MERCHANTABILITY, SATISFACTORY QUALITY AND FITNESS FOR A PARTICULAR PURPOSE.
+Please see the CERN-OHL-P v2 for applicable conditions.
+
+Acknowledgement, to be kept with copies, changed versions and products:
+
+    Based on Lázaro by Juan Manuel Young Hoyos, Project Olivaw
+    https://github.com/Project-Olivaw/Lazaro
+
+Not covered by this licence, because it is not ours or has its own terms:
+- docs/figures/kit/vendor/: MIT, see the LICENSE file there
+- the fonts in docs/manual/latex/fonts/ and video/src/kit/brand/: SIL Open Font License 1.1
+- the Olivaw name and logo (docs/brand/ and wherever they appear): use them to give
+  credit, not as the brand of your own product

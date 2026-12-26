@@ -24,7 +24,7 @@ exclude = ["lazaro-board", "lazaro-fw"]
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
-license = "MIT"
+license = "CERN-OHL-P-2.0"
 repository = "https://github.com/Project-Olivaw/lazaro"
 
 [workspace.dependencies]

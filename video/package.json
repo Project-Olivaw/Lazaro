@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "The 16:9 YouTube tutorial for Lázaro (see README.md)",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "CERN-OHL-P-2.0",
   "dependencies": {
     "@remotion/cli": "4.0.518",
     "@remotion/google-fonts": "4.0.518",

@@ -3,10 +3,13 @@
 ../latex/General/Meta.tex, ../latex/Chapters/Body.tex and About.tex, and ../steps.json (the steps as
 data, read by the tutorial video).
 
-Block types: h, p, img, imgs, table, step, parts, screws, note, good, warn.
-Inline markup in text: **bold**, `code`, [text](link).
+Block types: h, p, img, imgs, table, step, parts, screws, note, good, warn, and option: a yellow square
+for something the normal build does without, ("option", anchor, name, state, [blocks]). Its steps are
+called <section>-opt <number>, are not counted with the normal ones and are not in steps.json. "wide" instead of a step's picture height
+puts the picture over the whole width, for drawings with small letters.
+Inline markup in text: **bold**, `code`, [text](link). [text](#anchor) goes to an option or a section.
 """
-import importlib, json, os, re
+import importlib, json, os, re, sys
 import project as PJ
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -30,8 +33,11 @@ def tex(s):
         else:
             url = m.group(4)
             if url.startswith("../"):
-                url = PJ.REPO + "/blob/%s/" % getattr(PJ, "BRANCH", "master") + url.replace("../", "")
-            out.append(r"\href{%s}{%s}" % (url.replace("_", r"\_").replace("%", r"\%"), tex(m.group(3))))
+                url = PJ.REPO + "/blob/%s/" % getattr(PJ, "BRANCH", "master") + os.path.normpath(os.path.join("docs/manual", url))
+            if url.startswith("#"):
+                out.append(r"\hyperlink{%s}{%s}" % (url[1:], tex(m.group(3))))
+            else:
+                out.append(r"\href{%s}{%s}" % (url.replace("_", r"\_").replace("%", r"\%"), tex(m.group(3))))
         pos = m.end()
     out.append(esc(s[pos:]))
     return "".join(out)
@@ -73,13 +79,28 @@ def table_md(head, rows):
     return "\n".join(out + ["| " + " | ".join(r) + " |" for r in rows]) + "\n"
 
 
+def slug(title):
+    """The anchor GitHub gives a heading."""
+    return re.sub(r"[^\w\- ]", "", title.lower()).replace(" ", "-")
+
+
 def emit(b):
     """One block -> (latex, markdown)."""
     k = b[0]
     if k == "h":
-        return "\\section{%s}\n" % esc(b[1]), "## %s\n" % b[1]
+        goal = "\\hypertarget{%s}{}" % slug(b[1]) if slug(b[1]) in LINKED else ""
+        return "\\section{%s}%s\n" % (esc(b[1]), goal), "## %s\n" % b[1]
+    if k == "option":
+        _, anchor, name, state, inner = b
+        ts, ms = zip(*[emit(x) for x in inner])
+        t = "\\begin{optionbox}{%s}{%s}{%s}\n%s\\end{optionbox}\n" % (anchor, esc(name), tex(state), "\n".join(ts))
+        md = '<a id="%s"></a>\n\n<table><tr><td>\n\n<img src="img/optional.svg" alt="OPTIONAL" height="26">\n\n' % anchor + \
+             "### Optional: %s\n\n*%s*\n\n" % (name, state) + "\n".join(re.sub(r"^### ", "#### ", m) for m in ms) + "\n</td></tr></table>\n"
+        return t, md
     if k == "p":
         return tex(b[1]) + "\n", b[1] + "\n"
+    if k == "page":                       # the PDF starts a new page here; the Markdown has no pages
+        return "\\clearpage\n", ""
     if k == "img":
         return "\\begin{center}\\includegraphics[width=%.2f\\linewidth]{%s}\\end{center}\n" % (b[2], b[1]), \
                '<p align="center"><img src="img/%s.png" width="%d%%"></p>\n' % (b[1], int(b[2] * 100))
@@ -96,7 +117,9 @@ def emit(b):
     if k == "step":
         _, sid, title, tag, parts, img, text, h = b
         needs = "\n".join(need_tex(q, key) for q, key in parts)
-        t = "\\buildstep{%s}{%s}{%s}{%s}{%s}{%s}{%.1fcm}\n" % (sid, esc(title), tex(tag).replace("x ", "×\\,", 1) if tag.startswith("x ") else tex(tag), needs, img, tex(text), h)
+        wide = h == "wide"                # a drawing over the whole width, under the text
+        t = "\\%s{%s}{%s}{%s}{%s}{%s}{%s}%s\n" % ("widestep" if wide else "buildstep", sid, esc(title), tex(tag).replace("x ", "×\\,", 1) if tag.startswith("x ") else tex(tag), needs, img, tex(text),
+                                                           "" if wide else "{%.1fcm}" % h)
         md = "### %s  %s%s\n\n" % (sid, title, "  (%s)" % tag if tag else "")
         if parts:
             md += "**You need:** " + ", ".join(need_md(q, key) for q, key in parts) + "\n\n"
@@ -132,7 +155,33 @@ def emit(b):
     return "\\begin{%s}%s\\end{%s}\n" % (env, tex(b[1]), env), mark + b[1] + "\n"
 
 
+OPTIONS = [b for b in BLOCKS if b[0] == "option"]
+LINKED = set(re.findall(r"\]\(#([^)]+)\)", json.dumps(BLOCKS)))
+TAG = """<svg xmlns="http://www.w3.org/2000/svg" width="156" height="32" viewBox="0 0 156 32" role="img" aria-label="Optional">
+<rect x="1.5" y="1.5" width="153" height="29" fill="#FDC507" stroke="#1E2830" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="78" y="22" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="2" fill="#1E2830">OPTIONAL</text>
+</svg>
+"""
+
+
+def check_options():
+    """An option that can be mixed up with the normal build, or a link to nowhere, stops the build."""
+    normal = [b[1] for b in BLOCKS if b[0] == "step"]
+    ids = [x[1] for b in OPTIONS for x in b[4] if x[0] == "step"]
+    goals = [b[1] for b in OPTIONS] + [slug(b[1]) for b in BLOCKS if b[0] == "h"]
+    wrong = ["option step without '-opt ' in its name: " + i for i in ids if "-opt " not in i]
+    wrong += ["used twice: " + i for i in {i for i in ids + goals + normal if (ids + goals + normal).count(i) > 1}]
+    wrong += ["a link goes to #%s, which does not exist" % x for x in sorted(LINKED - set(goals))]
+    if wrong:
+        sys.exit("manual: " + "; ".join(wrong))
+
+
 def main():
+    if OPTIONS or LINKED:
+        check_options()
+    if OPTIONS:
+        with open(os.path.join(HERE, "..", "img", "optional.svg"), "w") as f:
+            f.write(TAG)
     L = lambda *p: os.path.join(HERE, "..", "latex", *p)
     os.makedirs(L("Chapters"), exist_ok=True)
     gen = "% Generated by tools/build_docs.py from tools/project.py and the content modules. Do not edit.\n"

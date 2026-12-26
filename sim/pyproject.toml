@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "MuJoCo simulation, RL training and policy export for Lázaro, the 2-servo robot that teaches itself to get up"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
-license = "MIT"
+license = "CERN-OHL-P-2.0"
 dependencies = [
     "mujoco>=3.3",
     "gymnasium>=1.0",

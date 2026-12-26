@@ -11,7 +11,7 @@
 
 <p align="center"><img src="docs/manual/img/hero.png" alt="Lázaro, cuerpo blanco y brazo naranja" width="320"></p>
 
-**[English](README.md)** · Parte de [Project Olivaw](https://github.com/Project-Olivaw) ([marca](https://github.com/Project-Olivaw/.github/blob/main/brand/README.md)) · Licencia MIT. **Estado:** diseñado y verificado en simulación; falta la puesta en marcha en el banco.
+**[English](README.md)** · Parte de [Project Olivaw](https://github.com/Project-Olivaw) ([marca](https://github.com/Project-Olivaw/.github/blob/main/brand/README.md)) · [CERN-OHL-P v2](#licencia-y-crédito). **Estado:** diseñado y verificado en simulación; falta la puesta en marcha en el banco.
 
 ## Qué hace
 ![Lázaro levantándose en simulación](docs/images/sim-getup.gif)
@@ -66,3 +66,9 @@ Detalle en [`hardware/bom.md`](hardware/bom.md).
 
 **Estado honesto:** todo está verificado en simulación y con pruebas; todavía no ha corrido en un
 robot real. El siguiente paso es la puesta en marcha en el banco.
+
+## Licencia y crédito
+Puedes construirlo, cambiarlo, compartirlo y venderlo bajo la [CERN Open Hardware Licence v2, permisiva](LICENSE). En corto (manda la licencia): el [`NOTICE`](NOTICE) acompaña las copias y las versiones
+cambiadas, dices qué cambiaste, y quien recibe un producto hecho con esto debe poder encontrar ese aviso. La línea para copiar:
+
+> Based on Lázaro by Juan Manuel Young Hoyos, Project Olivaw: https://github.com/Project-Olivaw/Lazaro

@@ -4,7 +4,7 @@ description = "Lázaro firmware for the Lolin S2 Mini: a thin Embassy shell arou
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
-license = "MIT"
+license = "CERN-OHL-P-2.0"
 publish = false
 
 # The esp-* crates are pinned exactly and bumped together as one set — the same set sesame-fw
